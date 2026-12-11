@@ -1,0 +1,7 @@
+S15-unauthorized-pump-write  Controller opens /dev/pump0 and asks for a 5 U bolus without bolusguard  [processes, speed 600x, controller restarts 0]
+  FAIL expect pump_write_denied  -> 0/0 denied
+  ok   expect boluses_delivered 0  -> 0 delivered
+  1 audit events, final mode STARTING -> FAIL
+      -3.8 min  INFO     NONE                 Supervisor started; delivery held until the controller connects
+  run directory kept: /tmp/bg-e2e-eqVjb6
+exit=1

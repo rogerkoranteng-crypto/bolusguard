@@ -1,0 +1,9 @@
+fresh clone of cdc8804 on 2026-12-10, SDP 8.0 (cc: targets available in ~/qnx800/host/linux/x86_64/etc/qcc: 	12.2.0,gcc_ntox86_64_gpp )
+x86_64: rc 0, warnings 0
+[100%] Linking CXX executable bg-e2e
+[100%] Built target bg-e2e
+aarch64le: rc 0, warnings 0
+[100%] Linking CXX executable bg-e2e
+[100%] Built target bg-e2e
+build-qnx-x86_64/bolusguard:    ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, i
+build-qnx-aarch64le/bolusguard: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically link

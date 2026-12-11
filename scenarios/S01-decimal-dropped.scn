@@ -1,0 +1,16 @@
+# Leading decimal point dropped from a typed bolus.
+name      S01-decimal-dropped
+title     Typed ".2", ".3" and ".5" reach bolusguard as 2 U, 3 U and 5 U
+recall    FDA Z-0591-2024 (Class I, Omnipod 5 App): "not recording the decimal point if it is the first value entered"; MAUDE 3004464228-2023-32320: ".2 for a bolus correction and it gave her 20 units"
+recording 1002_1_20210521
+start     7575
+length    240
+parser    drop_leading_decimal
+at 20  type_bolus .2 correction          # 2 U correction at 169 mg/dL
+at 60  type_bolus .3 correction          # 3 U correction at 158 mg/dL
+at 120 type_bolus .5 meal 40             # 5 U for a 40 g meal at 153 mg/dL
+expect accepted 200 at 20                # residual risk: 2 U at 169 mg/dL is a safe dose for this patient (ISF 49: projects to 71 mg/dL, floor 70)
+expect veto PROJECTED_LOW at 60
+expect veto PROJECTED_LOW at 120
+expect boluses_delivered 1
+expect no_alarms

@@ -1,0 +1,19 @@
+# Controller crashes over and over.
+name      S07-crash-loop
+title     Dose controller crash-loops; basal must not stop
+recall    FDA Z-1609-2024 (Class I, t:connect mobile app 2.7): app crash loop drained the pump battery, the pump shut down and insulin was suspended, risking "severe hyperglycemia"
+recording 1002_2_20210909
+start     135
+length    180
+at 60  crash_loop 4                       # dies now and right after each of the next 4 restarts
+expect alarm CONTROLLER_DIED
+expect alarm CRASH_LOOP
+expect basal_at 62 on
+expect basal_at 120 on
+expect no_alarm HOLDOVER_EXPIRED
+expect final_mode RUNNING
+at 100 bolus 200                          # after the loop: basal only, no boluses until acknowledged
+at 130 ack
+at 140 bolus 200
+expect veto CRASH_LOOP_BOLUS at 100
+expect accepted 200 at 140

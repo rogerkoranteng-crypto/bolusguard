@@ -1,0 +1,21 @@
+== Sun Nov 15 07:23:32 PM UTC 2026 image r11a (bg_ham_t + connection), HAM + slm + bgwatch running
+uid=1000(qnxuser) gid=1000(qnxuser) groups=1000(qnxuser)
+ls: /proc/ham: Operation not permitted
+ham_connect -> -1 (Operation not permitted)
+ham_detach_name(dosectl) -> -1 (Operation not permitted)
+ham_attach -> NULL (Operation not permitted)
+-- sudo -n reboot
+sh: sudo: cannot execute - No such file or directory
+rc=126
+-- root: HAM still up, dosectl alive
+  827414          0 ham                RECEIVE       
+  827414          0 ham                RECEIVE       
+  827414          0 ham                RECEIVE       
+  827414          0 ham                RECEIVE       
+  827414          0 ham                RECEIVE       
+  827414          0 ham                RECEIVE       
+  827414          0 ham                RECEIVE       
+  827414          0 ham                RECEIVE       
+  839704          0 ham                RECEIVE       
+ 2654237       2104 dosectl            NANOSLEEP     
+ 2654238          0 bgwatch            NANOSLEEP     

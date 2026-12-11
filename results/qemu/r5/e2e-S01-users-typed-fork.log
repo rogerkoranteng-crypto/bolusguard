@@ -1,0 +1,8 @@
+# secure + procnto -P 21 image (output/ifs.bin, raw disk), bg-e2e with fork(), --users yes --typed /proc/boot/on --timeout-s 120
+# copied from the target's /tmp/r5-e2e.log and pidin, 2026-11-14 (guest clock UTC)
+# guest 19:10:22  pidin -p bg-e2e:  823298  802837 bg-e2e  REPLY  1     (blocked on procnto)
+# guest 19:10:37  pidin -p bg-e2e:  2625538 802837 bg-e2e  NANOSLEEP    (next scenario)
+bg-e2e: TIMEOUT, run killed
+rc=124 scenarios/S01-decimal-dropped.scn
+# slog2: pumpd uid 2101 /dev/pump0 ready; bolusguard prio 50 attached; secpol_transition_type failed (1) in both;
+# nothing from cgmfeed or dosectl. The REPLY-blocked bg-e2e (pid 823298) could not be killed with kill -9 afterwards.

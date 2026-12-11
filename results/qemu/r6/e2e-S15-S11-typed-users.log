@@ -1,0 +1,28 @@
+== bg-e2e --users yes --typed, secure -P 21 IFS, one boot per scenario, Sat Nov 14 07:30:03 PM UTC 2026
+=== S15-unauthorized-pump-write.scn
+bg-e2e: cannot kill bolusguard pid 802838: Operation not permitted (left running)
+bg-e2e: cannot kill cgmfeed pid 806935: Operation not permitted (left running)
+bg-e2e: cannot kill dosectl pid 806936: Operation not permitted (left running)
+bg-e2e: cannot kill pumpd pid 798741: Operation not permitted (left running)
+S15-unauthorized-pump-write  Controller opens /dev/pump0 and asks for a 5 U bolus without bolusguard  [processes, speed 600x, controller restarts 0]
+  FAIL expect pump_write_denied  -> 0/0 denied
+  ok   expect boluses_delivered 0  -> 0 delivered
+  4 audit events, final mode RUNNING -> FAIL
+      -3.5 min  INFO     NONE                 Supervisor started; delivery held until the controller connects
+      -3.2 min  INFO     NONE                 Controller session df869cf4 connected (pid 806936)
+       0.1 min  ACCEPT   NONE                 Basal set to 0.3 U/h
+      60.1 min  ACCEPT   NONE                 Basal set to 0.5 U/h
+  run directory kept: /tmp/bg-e2e-Aduiho
+rc=1
+=== S11-sensor-loss.scn
+bg-e2e: cannot kill bolusguard pid 786454: Operation not permitted (left running)
+bg-e2e: cannot kill cgmfeed pid 790551: Operation not permitted (left running)
+bg-e2e: cannot kill dosectl pid 790552: Operation not permitted (left running)
+bg-e2e: cannot kill pumpd pid 782357: Operation not permitted (left running)
+S11-sensor-loss  Sensor goes quiet; calculated boluses refused until it returns  [processes, speed 600x, controller restarts 0]
+  ok   expect alarm SENSOR_LOST  -> No glucose reading for 35 min
+  ok   expect veto CGM_STALE at 90  -> Refused calculated 2.5 U bolus: no fresh glucose reading
+  ok   expect accepts_ge 1  -> 1 accepted
+  6 audit events, final mode RUNNING -> PASS
+rc=0
+== done Sat Nov 14 07:30:55 PM UTC 2026

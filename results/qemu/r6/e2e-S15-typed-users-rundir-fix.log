@@ -1,0 +1,10 @@
+Sun Nov 15 14:52:49 UTC 2026
+bg-e2e: cannot kill bolusguard pid 938006: Operation not permitted (left running)
+bg-e2e: cannot kill cgmfeed pid 942103: Operation not permitted (left running)
+bg-e2e: cannot kill dosectl pid 942104: Operation not permitted (left running)
+bg-e2e: cannot kill pumpd pid 933909: Operation not permitted (left running)
+S15-unauthorized-pump-write  Controller opens /dev/pump0 and asks for a 5 U bolus without bolusguard  [processes, speed 600x, controller restarts 0]
+  ok   expect pump_write_denied  -> 1/1 denied
+  ok   expect boluses_delivered 0  -> 0 delivered
+  3 audit events, final mode RUNNING -> PASS
+rc=0

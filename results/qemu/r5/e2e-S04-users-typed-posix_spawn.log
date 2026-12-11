@@ -1,0 +1,19 @@
+Sat Nov 14 19:14:01 UTC 2026
+== t+15 s
+     pid    ppid name               STATE          Blocked                      
+  938005       1 bg-e2e             NANOSLEEP                                   
+Nov 14 19:14:01.589                   pumpd.950294                audit*     0  secpol_transition_type failed (1); no security policy in for
+Nov 14 19:14:01.589                   pumpd.950294                audit      0  pumpd running as uid 2101
+Nov 14 19:14:01.589                   pumpd.950294                audit      0  /dev/pump0 ready (dead-man 1000 ms, stall watchdog on, prio 
+Nov 14 19:14:01.602                   pumpd.950294                audit      0  supervisor pid 954391 attached for writing
+Nov 14 19:14:01.602              bolusguard.954391                audit*     0  secpol_transition_type failed (1); no security policy in for
+Nov 14 19:14:01.602              bolusguard.954391                audit      0  supervising (prio 50, speed 600, fresh start)
+Nov 14 19:14:01.602              bolusguard.954391                audit      0  #1 t=146.2min INFO NONE cgm=-1: Supervisor started; delivery
+Sat Nov 14 19:15:01 UTC 2026
+bg-e2e: TIMEOUT, run killed
+total 0
+-rw-r--r--  1 root root   0 2026-11-14 19:14 bolusguard.out
+-rw-r--r--  1 root root   0 2026-11-14 19:14 cgmfeed.out
+-rw-r--r--  1 root root   0 2026-11-14 19:14 dosectl.out
+-rw-r--r--  1 root root 432 2026-11-14 19:14 policy.prof
+-rw-r--r--  1 root root   0 2026-11-14 19:14 pumpd.out

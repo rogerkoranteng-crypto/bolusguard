@@ -1,0 +1,28 @@
+QNX [host] 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+       1 procnto-smp-instr -P 21 -mr -d 0777 -u 0777 
+== bolusguard
+before: controller session 9b9d1084, alarms 0
+t=0.0 ms   SIGKILL controller pid 14893080
+t=1.9 ms   bolusguard raised CONTROLLER_LOST (alarms 0x2)
+RESULT controller_lost_ms=1.9 polls=2
+before: controller session 38e2e011, alarms 0
+t=0.0 ms   SIGKILL controller pid 15003672
+t=2.0 ms   bolusguard raised CONTROLLER_LOST (alarms 0x2)
+RESULT controller_lost_ms=2.0 polls=2
+before: controller session d647b06c, alarms 0
+t=0.0 ms   SIGKILL controller pid 15114264
+t=1.5 ms   bolusguard raised CONTROLLER_LOST (alarms 0x6)
+RESULT controller_lost_ms=1.5 polls=2
+== bolusguard-nopulse
+before: controller session 8029e396, alarms 0
+t=0.0 ms   SIGKILL controller pid 15593496
+t=1491.1 ms   bolusguard raised CONTROLLER_LOST (alarms 0x2)
+RESULT controller_lost_ms=1491.1 polls=747
+before: controller session 1d8ec9d0, alarms 0
+t=0.0 ms   SIGKILL controller pid 15704088
+t=1489.9 ms   bolusguard raised CONTROLLER_LOST (alarms 0x2)
+RESULT controller_lost_ms=1489.9 polls=746
+before: controller session bad47f1d, alarms 0
+t=0.0 ms   SIGKILL controller pid 15814680
+t=1491.5 ms   bolusguard raised CONTROLLER_LOST (alarms 0x2)
+RESULT controller_lost_ms=1491.5 polls=747

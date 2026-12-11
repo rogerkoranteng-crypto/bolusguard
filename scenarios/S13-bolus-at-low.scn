@@ -1,0 +1,9 @@
+# A recorded bolus given while the sensor read 52 mg/dL.
+name      S13-bolus-at-low
+title     Real recording: 3 U bolus entered while the sensor reads 52 mg/dL
+recall    Real ward record (ShanghaiT1DM 1002_1). Capillary glucose was often higher than the sensor in this dataset
+recording 1002_1_20210521
+start     1260
+length    180
+expect veto LOW_SUSPEND_ACTIVE at 15     # the sensor already read 58: suspended, only counted meals
+expect boluses_delivered 0

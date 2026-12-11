@@ -1,0 +1,33 @@
+== host uptime n/a; target Sun Nov 15 22:31:18 UTC 2026, 
+== attacker-planted files before slm start:
+ls: /tmp/bgslm: No such file or directory
+ls: /dev/shmem/bolusguard: No such file or directory
+lrwxrwxrwx  1 root root 13 2026-11-15 22:30 /tmp -> /data/var/tmp
+ls: /tmp/bgslm/: No such file or directory
+ls: /dev/shmem/bolusguard/: No such file or directory
+ls: /tmp/dosectl.crashloop: No such file or directory
+   /tmp/bgslm/dosectl.crashloop = cat: /tmp/bgslm/dosectl.crashloop: No such file or directory
+== group/world-writable entries under /data/bg (expect none):
+/data/bg/run:
+total 24
+drwxr-xr-x   3 2101 2101 4096 2026-11-15 22:31 .
+drwxr-xr-x  10 root root 4096 2026-11-15 22:31 ..
+drwx------   2 2104 2104 4096 2026-11-15 22:31 dosectl
+
+/data/bg/run/dosectl:
+total 16
+drwx------  2 2104 2104 4096 2026-11-15 22:31 .
+drwxr-xr-x  3 2101 2101 4096 2026-11-15 22:31 ..
+ 1450006          0 slm                1450006
+ 1462296       2101 pumpd              1450006
+ 1462297       2102 bolusguard         1450006
+ 1462298       2103 cgmfeed            1450006
+ 1462299       2104 dosectl            1450006
+== 6 s after slm start: dosectl SIGABRT so far: 0
+mode RUNNING  cgm 290 mg/dL  predicted 279  iob 4.00 U  basal 0.30 U/h (prescribed 0.30)  alarms 0
+== hung 1 (root sends fake beats): SIGSTOP dosectl 1462299 at 22:31:24
+bgbeatattack: uid 0 name_open(bg-watch): Operation not permitted
+   hung 1 (root sends fake beats): new dosectl pid 1978395 after ~1200 ms at 22:31:25; old pid 1462299 state: STATE         
+== stage2 as 0 prio:  1277973  25r, 22:31:25
+== hung 2 (during qnxuser storm): SIGSTOP dosectl 1978395 at 22:31:37
+   hung 2 (during qnxuser storm): new dosectl pid 2666523 after ~1300 ms at 22:31:39; old pid 1978395 state: STATE         

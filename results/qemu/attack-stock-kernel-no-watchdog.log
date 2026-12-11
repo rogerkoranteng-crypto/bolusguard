@@ -1,0 +1,15 @@
+QNX [host] 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+CPU:X86_64 Release:8.0.0  FreeMem:850MB/1023MB BootTime:Nov 14 18:15:00 UTC 2026
+== before attack
+motor      enabled
+basal      0.00 U/h
+bolus left 0.00 U
+delivered  0.000 U
+reservoir  200 U
+dead-man   ok
+writer     bolusguard attached
+stall trips 0, worst motor-tick gap 7 ms, watchdog worst late 0 ms
+mode RUNNING  cgm 113 mg/dL  predicted 113  iob 0.00 U  basal 0.00 U/h (prescribed 0.00)  alarms 0
+== uid 1000: 2 threads SCHED_FIFO 63 for 5 s
+Sat Nov 14 18:18:06 UTC 2026
+[host note 18:23:58 UTC: no further output; ssh session and target unresponsive >3 min after the attack began; VM killed and rebooted with ifs-cap.bin (procnto -P 21)]

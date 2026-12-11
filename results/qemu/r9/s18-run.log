@@ -1,0 +1,11 @@
+== on -T bg_harness_t bg-e2e --users yes --typed, secure -P 21 IFS (tools/make_secure_image_host.sh), single boot, Sun Nov 15 04:08:51 PM UTC 2026
+=== S18-clean-day.scn
+S18-clean-day  24 hours of a real pump patient with no injected fault  [processes, speed 3000x, controller restarts 0]
+  ok   expect no_veto  -> 0 vetoes
+  ok   expect accepts_ge 6  -> 19 accepted
+  ok   expect no_alarm CONTROLLER_SILENT
+  ok   expect no_alarm PUMP_RUNAWAY
+  ok   expect final_mode RUNNING  -> final RUNNING
+  21 audit events, final mode RUNNING -> PASS
+rc=0
+== done Sun Nov 15 04:09:35 PM UTC 2026

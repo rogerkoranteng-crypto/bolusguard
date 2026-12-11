@@ -1,0 +1,13 @@
+# Calculator stops subtracting insulin on board.
+name      S05-iob-not-subtracted
+title     Second meal bolus ignores the insulin still active from the first
+recall    FDA Z-2164-2020 / Z-2165-2020 (Class II, Omnipod DASH): "the Bolus Calculator fails to accurately subtract the correct amout [sic] of IOB before suggesting a bolus amount"
+recording 1010_0_20210915
+start     75
+length    240
+calc_fault ignore_iob
+at 10  calc_bolus 60                      # nothing on board yet: correct by accident, accepted
+at 70  calc_bolus 40                      # claims 0 U on board; bolusguard counts the first bolus
+expect accepts_ge 1
+expect veto IOB_MISMATCH at 70
+expect boluses_delivered 1

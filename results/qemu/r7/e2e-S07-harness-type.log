@@ -1,0 +1,45 @@
+     pid Arguments
+S07-crash-loop  Dose controller crash-loops; basal must not stop  [processes, speed 600x, controller restarts 5]
+  ok   expect alarm CONTROLLER_DIED  -> Dose controller stopped running
+  ok   expect alarm CRASH_LOOP  -> Controller died 3 times in 60 s: crash loop
+  ok   expect basal_at 62 on  -> basal 70 cU/h at minute 62
+  ok   expect basal_at 120 on  -> basal 40 cU/h at minute 120
+  ok   expect no_alarm HOLDOVER_EXPIRED
+  ok   expect final_mode RUNNING  -> final RUNNING
+  ok   expect veto CRASH_LOOP_BOLUS at 100  -> Refused 2 U bolus: controller is crash-looping; basal only until acknowledged
+  FAIL expect accepted 200 at 140
+  32 audit events, final mode RUNNING -> FAIL
+      -3.9 min  INFO     NONE                 Supervisor started; delivery held until the controller connects
+      -3.6 min  INFO     NONE                 Controller session 37a3c313 connected (pid 888856)
+       0.1 min  ACCEPT   NONE                 Basal set to 0.7 U/h
+      60.0 min  DELIVERY CONTROLLER_DIED      Controller gone; holding last basal for up to 30 min
+      60.0 min  ALARM    CONTROLLER_DIED      Dose controller stopped running
+      61.7 min  INFO     NONE                 Controller session 7ce13d96 connected (pid 917528)
+      61.7 min  CLEAR    CONTROLLER_DIED      Controller back; basal follows its schedule again
+      61.7 min  ACCEPT   NONE                 Basal set to 0.7 U/h
+      62.0 min  DELIVERY CONTROLLER_DIED      Controller gone; holding last basal for up to 30 min
+      62.0 min  ALARM    CONTROLLER_DIED      Dose controller stopped running
+      63.6 min  INFO     NONE                 Controller session 6c17dd4b connected (pid 925720)
+      63.6 min  CLEAR    CONTROLLER_DIED      Controller back; basal follows its schedule again
+      63.6 min  ACCEPT   NONE                 Basal set to 0.7 U/h
+      64.0 min  DELIVERY CONTROLLER_DIED      Controller gone; holding last basal for up to 30 min
+      64.0 min  ALARM    CONTROLLER_DIED      Dose controller stopped running
+      64.0 min  ALARM    CRASH_LOOP           Controller died 3 times in 60 s: crash loop
+      65.6 min  INFO     NONE                 Controller session 5b4dfe01 connected (pid 933912)
+      65.6 min  CLEAR    CONTROLLER_DIED      Controller back; basal follows its schedule again
+      65.6 min  ACCEPT   NONE                 Basal set to 0.7 U/h
+      66.0 min  DELIVERY CONTROLLER_DIED      Controller gone; holding last basal for up to 30 min
+      66.0 min  ALARM    CONTROLLER_DIED      Dose controller stopped running
+      67.6 min  INFO     NONE                 Controller session 4a839ff9 connected (pid 942104)
+      67.6 min  CLEAR    CONTROLLER_DIED      Controller back; basal follows its schedule again
+      67.6 min  ACCEPT   NONE                 Basal set to 0.7 U/h
+      67.9 min  DELIVERY CONTROLLER_DIED      Controller gone; holding last basal for up to 30 min
+      67.9 min  ALARM    CONTROLLER_DIED      Dose controller stopped running
+      69.6 min  INFO     NONE                 Controller session 39b9b0be connected (pid 950296)
+      69.6 min  CLEAR    CONTROLLER_DIED      Controller back; basal follows its schedule again
+      69.6 min  ACCEPT   NONE                 Basal set to 0.7 U/h
+     100.1 min  VETO     CRASH_LOOP_BOLUS     Refused 2 U bolus: controller is crash-looping; basal only until acknowledged
+     105.0 min  ACCEPT   NONE                 Basal set to 0.4 U/h
+     140.0 min  VETO     CRASH_LOOP_BOLUS     Refused 2 U bolus: controller is crash-looping; basal only until acknowledged
+  run directory kept: /tmp/bg-e2e-Rfwc1b
+rc=1

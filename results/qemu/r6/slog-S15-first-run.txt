@@ -1,0 +1,133 @@
+Nov 14 19:24:56.147               devb_eide.102408                 slog*     0  eide_identify_devices: Intel 82371SB vid 0x8086, did 0x7010, class 0x10180 rev 0, busno 0, dfunc 9
+Nov 14 19:24:56.147               devb_eide.102408                 slog      0  eide_identify_devices: cmd_addr 0x1f0, cntl_addr 0x3f4, irq 0xe, chnl 0, udma -1, mdma 2, sdma 0, pio 4
+Nov 14 19:24:56.147               devb_eide.102408                 slog      0  eide_identify_devices: probing dev 0 status 50, error 0
+Nov 14 19:24:56.147               devb_eide.102408                 slog      0  eide_identify_devices: probing dev 1 status 0, error 0
+Nov 14 19:24:56.185               devb_eide.102408                 slog      0  eide_display_identify: mdl QEMU HARDDISK sn QM00001 fw 2.5+ tid 0, cable 80, max udma 5, cur udma 5, max mdma 2, cur mdma 0, max sdma 2, cur sdma 0, pio 4, mblk 16
+Nov 14 19:24:56.185               devb_eide.102408                 slog      0  PCI WARN [102408]: _pci_write_config_bus() - deprecated interface. Switch your code to the new PCI server API's in <pci/pci.h>
+Nov 14 19:24:56.186               devb_eide.102408                 slog      0  eide_init_devices: QEMU HARDDISK path 0, tid 0, udma -1, mdma 2, sdma 0, pio 4, mblk 16
+Nov 14 19:24:56.186               devb_eide.102408                 slog      0  eide_identify_devices: Intel 82371SB vid 0x8086, did 0x7010, class 0x10180 rev 0, busno 0, dfunc 9
+Nov 14 19:24:56.186               devb_eide.102408                 slog      0  eide_identify_devices: cmd_addr 0x170, cntl_addr 0x374, irq 0xf, chnl 1, udma -1, mdma 2, sdma 0, pio 4
+Nov 14 19:24:56.186               devb_eide.102408                 slog      0  eide_identify_devices: probing dev 0 status 50, error 0
+Nov 14 19:24:56.186               devb_eide.102408                 slog      0  eide_identify_devices: probing dev 1 status 0, error 0
+Nov 14 19:24:56.196               pci_server.36868              pci_log*     0  INFO ,1,-10,0 [36868:1]: + PCI Server v3.2 init complete, OK [(PCI_ERR_OK)] +
+Nov 14 19:24:56.196               pci_server.36868              pci_log      0  INFO ,1,-10,0 [36868:1]:  
+Nov 14 19:24:56.286               devb_eide.102408                 slog      0  eide_identify: chk 4 cmd ec, tid 0, status 41, astatus 41, error 4
+Nov 14 19:24:56.385               pci_server.36868              pci_log      0  INFO ,1,-10,0 [36868:1]:  
+Nov 14 19:24:56.385               pci_server.36868              pci_log      0  INFO ,1,-10,0 [36868:1]: + PCI Server v3.2 init start +
+Nov 14 19:24:56.386               devb_eide.102408                 slog      0  eide_display_identify: mdl QEMU DVD-ROM sn QM00003 fw 2.5+ tid 0, cable 40, max udma 5, cur udma 5, max mdma 2, cur mdma 0, max sdma 2, cur sdma 0, pio 4, mblk 0
+Nov 14 19:24:56.386               devb_eide.102408                 slog      0  eide_init_devices: QEMU DVD-ROM path 1, tid 0, udma -1, mdma 2, sdma 0, pio 4, mblk 0
+Nov 14 19:24:56.387               devb_eide.102408                 slog    100  (cam-disk.so) (Nov 20 2023 10:08:01)
+Nov 14 19:24:56.397               devb_eide.102408                 slog      0  xpt_peripheral_drivers:  dlopen cam-cdrom.so errno No such file or directory ptl-1:0:0
+Nov 14 19:24:56.156               devb_eide.102408                 slog      0  (devb-eide) 1.00A (Nov 20 2023 10:08:10)
+Nov 14 19:24:56.156               devb_eide.102408                 slog      0  (libcam.so) (Nov 20 2023 10:07:55) bver 7020019
+Nov 14 19:24:56.156               devb_eide.102408                 slog      0  PCI WARN [102408]: _pci_attach() - deprecated interface. Switch your code to the new PCI server API's in <pci/pci.h>
+Nov 14 19:24:56.156               devb_eide.102408                 slog      0  PCI WARN [102408]: _pci_present() - deprecated interface. Switch your code to the new PCI server API's in <pci/pci.h>
+Nov 14 19:24:56.153               devb_eide.102408                 slog      0  PCI WARN [102408]: _pci_read_config_bus() - deprecated interface. Switch your code to the new PCI server API's in <pci/pci.h>
+Nov 14 19:24:56.153               devb_eide.102408                 slog      0  PCI WARN [102408]: _pci_attach_device() - deprecated interface. Switch your code to the new PCI server API's in <pci/pci.h>
+Nov 14 19:24:56.427                  random.172041              qcrypto*     0  qcrypto: default tag: 'random'
+Nov 14 19:24:56.427                  random.172041              qcrypto      0  qcrypto: loading configuration file '/proc/boot/qcrypto.conf'
+Nov 14 19:24:56.428                  random.172041              qcrypto      0  qcrypto: 'openssl-3' plugin loaded
+Nov 14 19:24:56.442                devc_pty.204811                 slog*     0  io-char: Invalid option
+Nov 14 19:24:56.460                 io_sock.221197          main_buffer*     1  io-sock -m phy -m pci -m usb -d vtnet_pci 
+Nov 14 19:24:56.460                 io_sock.221197          main_buffer      1  io-sock fullpath: /system/bin/io-sock
+Nov 14 19:24:56.460                 io_sock.221197          main_buffer      1  io-sock BuildID 77dadaf63c2d4c8bc13f4a2c84694ed2
+Nov 14 19:24:56.460                 io_sock.221197          main_buffer      1  Copyright (c) 1992-2023 The FreeBSD Project.
+Nov 14 19:24:56.460                 io_sock.221197          main_buffer      1  Copyright (c) 1979, 1980, 1983, 1986, 1988, 1989, 1991, 1992, 1993, 1994
+Nov 14 19:24:56.460                 io_sock.221197          main_buffer      1  	The Regents of the University of California. All rights reserved.
+Nov 14 19:24:56.460                 io_sock.221197          main_buffer      1  FreeBSD is a registered trademark of The FreeBSD Foundation.
+Nov 14 19:24:56.460                 io_sock.221197          main_buffer      1  FreeBSD 14.4-RELEASE-p9 n1351-c0e5c6a6c2c8 
+Nov 14 19:24:56.460                 io_sock.221197          main_buffer      1  ntox86_64-gcc (QNX8.0.0-ra7e8d3cd2255b7b0fd7ed75b5fd7082edd813c9d-1008) 12.2.0
+Nov 14 19:24:56.465                 io_sock.221197          main_buffer      1  wlan: mac acl policy registered
+Nov 14 19:24:56.465                 io_sock.221197          main_buffer      1  aesni0: <AES-CBC,AES-CCM,AES-GCM,AES-ICM,AES-XTS,SHA1,SHA256> on QNX
+Nov 14 19:24:56.465                 io_sock.221197          main_buffer      1  Event timer "QNX" frequency 1000 Hz quality 600
+Nov 14 19:24:56.469                 io_sock.221197          main_buffer      1  Timecounters tick every 1.000 msec
+Nov 14 19:24:56.469                 io_sock.221197          main_buffer      1  Timecounter "QNX" frequency 2995305119 Hz quality 600
+Nov 14 19:24:56.478                 io_sock.221197          main_buffer     13  lo0: link state changed to UP
+Nov 14 19:24:56.478                 io_sock.221197          main_buffer      1  io-sock startup complete
+Nov 14 19:24:56.479                 io_sock.221197          main_buffer     25  mods-phy.so: loading module with ""
+Nov 14 19:24:56.487                 io_sock.221197          main_buffer     25  Library fullpath: /system/lib/dll/mods-phy.so
+Nov 14 19:24:56.487                 io_sock.221197          main_buffer     25  Library BuildID f19ee6bc41516e18c25439010458f532
+Nov 14 19:24:56.488                 io_sock.221197          main_buffer     25  mods-phy.so: loaded
+Nov 14 19:24:56.488                 io_sock.221197          main_buffer     25  mods-pci.so: loading module with ""
+Nov 14 19:24:56.491                 io_sock.221197          main_buffer     25  Library fullpath: /system/lib/dll/mods-pci.so
+Nov 14 19:24:56.491                 io_sock.221197          main_buffer     25  Library BuildID 57b904a59a7612ab3a9d491c98972904
+Nov 14 19:24:56.492                 io_sock.221197          main_buffer     25  pci0: <pci-server> on QNX
+Nov 14 19:24:56.493                 io_sock.221197          main_buffer     25  mods-pci.so: loaded
+Nov 14 19:24:56.493                 io_sock.221197          main_buffer     25  mods-usb.so: loading module with ""
+Nov 14 19:24:56.497                 io_sock.221197          main_buffer     25  Library fullpath: /system/lib/dll/mods-usb.so
+Nov 14 19:24:56.497                 io_sock.221197          main_buffer     25  Library BuildID 39fde15b20041d6c5f124e6fd5a3f1c7
+Nov 14 19:24:56.497                 io_sock.221197          main_buffer     25  iousb0: <io-usb-otg> on QNX
+Nov 14 19:24:56.497                 io_sock.221197          main_buffer     25  iousb0: IOUSB discovery connect failed (2)
+Nov 14 19:24:56.497                 io_sock.221197          main_buffer     25  device_attach: iousb0 attach returned 2
+Nov 14 19:24:56.497                 io_sock.221197          main_buffer     25  mods-usb.so: loaded
+Nov 14 19:24:56.497                 io_sock.221197          main_buffer     25  devs-vtnet_pci.so: loading module with ""
+Nov 14 19:24:56.500                 io_sock.221197          main_buffer     25  Library fullpath: /system/lib/dll/devs-vtnet_pci.so
+Nov 14 19:24:56.500                 io_sock.221197          main_buffer     25  Library BuildID add6a4afbd571c80d88b3032c988a360
+Nov 14 19:24:56.500                 io_sock.221197          main_buffer     25  pci0: Bound pci0:0:3:0
+Nov 14 19:24:56.500                 io_sock.221197          main_buffer     25  virtio_pci0: <VirtIO PCI (legacy) Network adapter> on pci0
+Nov 14 19:24:56.501                 io_sock.221197          main_buffer     25  vtnet0: <VirtIO Networking Adapter> on virtio_pci0
+Nov 14 19:24:56.503                 io_sock.221197          main_buffer     25  vtnet0: Ethernet address: 52:54:00:12:34:56
+Nov 14 19:24:56.503                 io_sock.221197          main_buffer     25  vtnet0: added to devs-vtnet_pci.so
+Nov 14 19:24:56.504                 io_sock.221197          main_buffer     25  vtnet0: netmap queues/slots: TX 1/256, RX 1/128
+Nov 14 19:24:56.504                 io_sock.221197          main_buffer     25  296.504660 [ 450] vtnet_netmap_attach       vtnet attached txq=1, txd=256 rxq=1, rxd=128
+Nov 14 19:24:56.504                 io_sock.221197          main_buffer     25  iousb0: <io-usb-otg> on QNX
+Nov 14 19:24:56.504                 io_sock.221197          main_buffer     25  iousb0: IOUSB discovery connect failed (2)
+Nov 14 19:24:56.504                 io_sock.221197          main_buffer     25  device_attach: iousb0 attach returned 2
+Nov 14 19:24:56.504                 io_sock.221197          main_buffer     25  devs-vtnet_pci.so: loaded
+Nov 14 19:24:57.503                 io_sock.221197          main_buffer     13  vtnet0: link state changed to UP
+Nov 14 19:24:57.511                 io_sock.221197          main_buffer     30  io-sock dropped uid:gid(s) to: 33:33
+Nov 14 19:24:57.517                  dhcpcd.282639                 slog*     0  <30>Nov 14 19:24:57 dhcpcd[282639-1]: dhcpcd-10.0.1 starting
+Nov 14 19:24:57.520                  dhcpcd.282639                 slog      0  <30>Nov 14 19:24:57 dhcpcd[286737-1]: DUID 00:01:00:01:32:8b:61:a5:52:54:00:17:86:4f
+Nov 14 19:24:57.531                  dhcpcd.282639                 slog      0  <30>Nov 14 19:24:57 dhcpcd[286737-1]: vtnet0: IAID 00:12:34:56
+Nov 14 19:24:58.240                  dhcpcd.282639                 slog      0  <30>Nov 14 19:24:58 dhcpcd[286737-1]: vtnet0: rebinding lease of 10.0.2.15
+Nov 14 19:24:58.241                  dhcpcd.282639                 slog      0  <30>Nov 14 19:24:58 dhcpcd[286737-1]: vtnet0: probing address 10.0.2.15/24
+Nov 14 19:24:58.385                  dhcpcd.282639                 slog      0  <30>Nov 14 19:24:58 dhcpcd[286737-1]: vtnet0: soliciting an IPv6 router
+Nov 14 19:24:59.035                  dhcpcd.282639                 slog      0  <30>Nov 14 19:24:59 dhcpcd[286737-1]: vtnet0: Router Advertisement from fe80::2
+Nov 14 19:24:59.036                  dhcpcd.282639                 slog      0  <30>Nov 14 19:24:59 dhcpcd[286737-1]: vtnet0: adding address fec0::716b:e863:ed80:844/64
+Nov 14 19:24:59.036                  dhcpcd.282639                 slog      0  <30>Nov 14 19:24:59 dhcpcd[286737-1]: vtnet0: adding route to fec0::/64
+Nov 14 19:24:59.038                 io_sock.221197          main_buffer     15  nd6_dad_timer: called with non-tentative address fec0::716b:e863:ed80:844(vtnet0)
+Nov 14 19:24:59.057                  dhcpcd.282639                 slog      0  <30>Nov 14 19:24:59 dhcpcd[286737-1]: vtnet0: adding default route via fe80::2
+Nov 14 19:25:03.385                  dhcpcd.282639                 slog      0  <30>Nov 14 19:25:03 dhcpcd[286737-1]: vtnet0: leased 10.0.2.15 for 86400 seconds
+Nov 14 19:25:03.386                  dhcpcd.282639                 slog      0  <30>Nov 14 19:25:03 dhcpcd[286737-1]: vtnet0: adding route to 10.0.2.0/24
+Nov 14 19:25:03.386                  dhcpcd.282639                 slog      0  <30>Nov 14 19:25:03 dhcpcd[286737-1]: vtnet0: adding default route via 10.0.2.2
+Nov 14 19:25:19.833                   pumpd.978965                audit*     0  secpol_transition_type failed (1); no security policy in force?
+Nov 14 19:25:19.833                   pumpd.978965                audit      0  pumpd running as uid 2101
+Nov 14 19:25:19.833                   pumpd.978965                audit      0  /dev/pump0 ready (dead-man 1000 ms, stall watchdog on, prio 100, 20 ms)
+Nov 14 19:25:19.844                   pumpd.978965                audit      0  supervisor pid 983062 attached for writing
+Nov 14 19:25:19.844              bolusguard.983062                audit*     0  secpol_transition_type failed (1); no security policy in force?
+Nov 14 19:25:19.844              bolusguard.983062                audit      0  supervising (prio 50, speed 600, fresh start)
+Nov 14 19:25:19.844              bolusguard.983062                audit      0  #1 t=4691.1min INFO NONE cgm=-1: Supervisor started; delivery held until the controller connects
+Nov 14 19:25:19.855              bolusguard.983062                audit      0  #2 t=4691.3min INFO NONE cgm=209: Controller session 6e2d2655 connected (pid 987160)
+Nov 14 19:25:20.229                 dosectl.987160                audit*     0  #4 Basal set to 0.3 U/h
+Nov 14 19:25:20.229              bolusguard.983062                audit      0  #3 t=4695.0min ACCEPT NONE cgm=209: Basal set to 0.3 U/h
+Nov 14 19:25:22.231                 dosectl.987160                audit      0  direct pump write refused at open: Operation not permitted
+Nov 14 19:25:26.235                 dosectl.987160                audit      0  #29 Basal set to 0.5 U/h
+Nov 14 19:25:26.235              bolusguard.983062                audit      0  #4 t=4755.1min ACCEPT NONE cgm=221: Basal set to 0.5 U/h
+Nov 14 19:25:44.232              bolusguard.983062                audit      0  #5 t=4935.0min ACCEPT NONE cgm=250: Basal set to 0.6 U/h
+Nov 14 19:25:44.232                 dosectl.987160                audit      0  #101 Basal set to 0.6 U/h
+Nov 14 19:26:05.234              bolusguard.983062                audit      0  #6 t=5145.1min ACCEPT NONE cgm=232: Delivering 9 U bolus; 9 U on board after
+Nov 14 19:26:05.234                 dosectl.987160                audit      0  #185 Delivering 9 U bolus; 9 U on board after
+Nov 14 19:26:14.232              bolusguard.983062                audit      0  #7 t=5235.0min ACCEPT NONE cgm=241: Basal set to 0.5 U/h
+Nov 14 19:26:14.232                 dosectl.987160                audit      0  #221 Basal set to 0.5 U/h
+Nov 14 19:26:29.238              bolusguard.983062                audit      0  #8 t=5385.1min VETO PROJECTED_LOW cgm=131: Refused 5 U meal bolus: 1.9 U still on board would take glucose 131 below 70
+Nov 14 19:26:29.238                 dosectl.987160                audit      0  #282 Refused 5 U meal bolus: 1.9 U still on board would take glucose 131 below 70
+Nov 14 19:26:38.236              bolusguard.983062                audit      0  #9 t=5475.1min ACCEPT NONE cgm=173: Basal set to 0.6 U/h
+Nov 14 19:26:38.236                 dosectl.987160                audit      0  #318 Basal set to 0.6 U/h
+Nov 14 19:27:02.239              bolusguard.983062                audit      0  #10 t=5715.1min ACCEPT NONE cgm=155: Basal set to 0.5 U/h
+Nov 14 19:27:02.239                 dosectl.987160                audit      0  #414 Basal set to 0.5 U/h
+Nov 14 19:27:05.231                 dosectl.987160                audit      0  #427 Delivering 5 U bolus; 5 U on board after
+Nov 14 19:27:05.231              bolusguard.983062                audit      0  #11 t=5745.0min ACCEPT NONE cgm=180: Delivering 5 U bolus; 5 U on board after
+Nov 14 19:27:25.068        sshd_session.1019906..1                 slog*     0  <38>Nov 14 19:27:25 sshd-session[1019906-1]: Postponed publickey for root from 10.0.2.2 port 60026 ssh2 [preauth]
+Nov 14 19:27:25.076        sshd_session.1019906..2                 slog*     0  <38>Nov 14 19:27:25 sshd-session[1019906-1]: Accepted publickey for root from 10.0.2.2 port 60026 ssh2: ED25519 SHA256:<redacted>
+Nov 14 19:27:25.108           sshd_session.1032210                 slog*     0  <38>Nov 14 19:27:25 sshd-session[1032210-1]: Received disconnect from 10.0.2.2 port 60026:11: disconnected by user
+Nov 14 19:27:25.108        sshd_session.1032210..0                 slog*     0  <38>Nov 14 19:27:25 sshd-session[1032210-1]: Disconnected from user root 10.0.2.2 port 60026
+Nov 14 19:27:26.232              bolusguard.983062                audit      0  #12 t=5955.0min ACCEPT NONE cgm=176: Basal set to 0.5 U/h
+Nov 14 19:27:26.232                 dosectl.987160                audit      0  #511 Basal set to 0.5 U/h
+Nov 14 19:27:29.794        sshd_session.1089538..1                 slog*     0  <38>Nov 14 19:27:29 sshd-session[1089538-1]: Postponed publickey for root from 10.0.2.2 port 60032 ssh2 [preauth]
+Nov 14 19:27:29.802        sshd_session.1089538..2                 slog*     0  <38>Nov 14 19:27:29 sshd-session[1089538-1]: Accepted publickey for root from 10.0.2.2 port 60032 ssh2: ED25519 SHA256:<redacted>
+Nov 14 19:27:29.845           sshd_session.1101842                 slog*     0  <38>Nov 14 19:27:29 sshd-session[1101842-1]: Received disconnect from 10.0.2.2 port 60032:11: disconnected by user
+Nov 14 19:27:29.845        sshd_session.1101842..0                 slog*     0  <38>Nov 14 19:27:29 sshd-session[1101842-1]: Disconnected from user root 10.0.2.2 port 60032
+Nov 14 19:27:32.233                 dosectl.987160                audit      0  #536 Delivering 2 U bolus; 2.61 U on board after
+Nov 14 19:27:32.233              bolusguard.983062                audit      0  #13 t=6015.0min ACCEPT NONE cgm=207: Delivering 2 U bolus; 2.61 U on board after
+Nov 14 19:27:36.432        sshd_session.1208322..1                 slog*     0  <38>Nov 14 19:27:36 sshd-session[1208322-1]: Postponed publickey for root from 10.0.2.2 port 39104 ssh2 [preauth]
+Nov 14 19:27:36.440        sshd_session.1208322..2                 slog*     0  <38>Nov 14 19:27:36 sshd-session[1208322-1]: Accepted publickey for root from 10.0.2.2 port 39104 ssh2: ED25519 SHA256:<redacted>

@@ -1,0 +1,7 @@
+uid=1000(qnxuser) gid=1000(qnxuser) groups=1000(qnxuser)
+head: /etc/shadow: Permission denied
+shadow rc=1
+ls: /data/bg/run/dosectl: Permission denied
+ls rc=1
+sh: cannot create /dev/pump0: Operation not permitted
+pump write rc=1

@@ -1,0 +1,45 @@
+ 1859606          0 slm                1859606
+ 1871896       2101 pumpd              1859606
+ 1871897       2102 bolusguard         1859606
+ 1871898       2103 cgmfeed            1859606
+ 1871899       2104 dosectl            1859606
+ 1871900          0 bgwatch            1859606
+-rw-r--r--  3 2104 2104 21 2026-11-15 20:50 /dev/shmem/bg-dosectl.beat
+-rw-r--r--  2 root root  7 2026-11-15 20:50 /dev/shmem/bg-t0
+== hung 1 (beat tampered by root): SIGSTOP dosectl 1871899 at 20:50:23; cgmfeed 1871898
+   root (user_root_t) wrote '1871898 999999' into the beat file
+   hung 1 (beat tampered by root): new dosectl pid 2215963 after ~700 ms; old pid 1871899 state: STATE         ; cgmfeed now 1871898 (was 1871898)
+== stage2 as 0 prio:  1830933  25r, 20:50:23
+== bgwatch log (slog/stdout)
+== slm signal-9 lines
+Nov 15 20:50:23.787                    slm.1859606                 high*     0  slm: Component 'dosectl' (pid 1871899) terminated by uncaught signal 9
+ 1871896       2101 pumpd              RECEIVE       
+ 1871896       2101 pumpd              NANOSLEEP     
+ 1871897       2102 bolusguard         RECEIVE       
+ 1871898       2103 cgmfeed            NANOSLEEP     
+ 1871900          0 bgwatch            NANOSLEEP     
+ 2215963       2104 dosectl            NANOSLEEP     
+/data/bg/tools/r12_slm_tamper_qnx.sh[35]: hung: cannot execute - No such file or directory
+/data/bg/tools/r12_slm_tamper_qnx.sh[37]: hung: cannot execute - No such file or directory
+== after S18 (therapy clock), 20:52:21
+mode RUNNING  cgm 236 mg/dL  predicted 233  iob 0.00 U  basal 0.50 U/h (prescribed 0.50)  alarms 0
+events: 18 lines
+9
+mode RUNNING  cgm 236 mg/dL  predicted 233  iob 0.00 U  basal 0.50 U/h (prescribed 0.50)  alarms 0
+#1   1020.0 min INFO     NONE               Supervisor started; delivery held until the controller connects
+#2   1021.0 min INFO     NONE               Controller session 33ab0260 connected (pid 1871899)
+#3   1021.0 min ACCEPT   NONE               Basal set to 0.3 U/h
+#4   1086.2 min DELIVERY CONTROLLER_DIED    Controller gone; holding last basal for up to 30 min
+#5   1086.2 min ALARM    CONTROLLER_DIED    Dose controller stopped running
+#6   1086.2 min INFO     NONE               Controller session 72882495 connected (pid 2215963)
+#7   1086.2 min CLEAR    CONTROLLER_DIED    Controller back; basal follows its schedule again
+#8   1086.2 min ACCEPT   NONE               Basal set to 0.3 U/h
+#9   1155.0 min ACCEPT   NONE               Basal set to 0.4 U/h
+#10   1230.1 min ACCEPT   NONE               Delivering 3 U bolus; 3 U on board after
+#11   1395.1 min ACCEPT   NONE               Basal set to 0.3 U/h
+#12   1440.0 min VETO     BOLUS_IN_PROGRESS  Refused 4 U bolus: previous bolus still running
+#13   1575.0 min VETO     BOLUS_IN_PROGRESS  Refused 2 U bolus: previous bolus still running
+#14   1635.1 min ACCEPT   NONE               Basal set to 0.2 U/h
+#15   1875.1 min ACCEPT   NONE               Basal set to 0.3 U/h
+#16   2055.1 min ACCEPT   NONE               Basal set to 0.4 U/h
+#17   2235.0 min ACCEPT   NONE               Basal set to 0.5 U/h

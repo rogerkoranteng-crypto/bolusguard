@@ -1,0 +1,13 @@
+uid=1000(qnxuser) gid=1000(qnxuser) groups=1000(qnxuser)
+precreate rc=0
+-rw-r--r--  2 qnxuser qnxuser 4 2026-11-15 21:23 /dev/shmem/bg-dosectl.beat
+precreate2 rc=0
+bgbeatattack: uid 1000 name_attach(bg-watch): Invalid argument
+bgbeatattack: uid 1000 name_attach(bg-watch2): Invalid argument
+dosectl pid seen:
+bgbeatattack: uid 1000 name_open(bg-watch): No such file or directory
+bgbeatattack: uid 1000 name_open(/dev/name/local/bg-watch): No such file or directory
+Sun Nov 15 21:23:16 UTC 2026
+bgbeatattack: uid 1000 name_open(bg-watch): No such file or directory
+storm done
+Sun Nov 15 21:24:16 UTC 2026

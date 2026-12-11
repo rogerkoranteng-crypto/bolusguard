@@ -1,0 +1,24 @@
+# bg-fuzz in the QNX 8.0 VM (x86_64 QEMU, secure image), run as qnxuser, 2026-12-10T23:14Z
+# binary: qcc x86_64 build of this tree (results/qemu/edge/qcc-x86_64-build.txt), md5 48983eb2dbbb0e38f63384f1abcfa3a3
+QNX 8.0.0 x86pc
+$ cd /data/bg; bin/bg-fuzz --data data --n 100000
+bg-fuzz: 100000 mistyped doses, 11 patient profiles, seed 1
+  entry slip                               doses  refused  through
+  leading point dropped (Z-0591-2024)      20186    19825      361
+  comma ignored (Z-2016-2025)              19163    19137       26
+  digit doubled (Z-0132-2026)              20261    20261        0
+  point one place right (x10)              20276    20160      116
+  point two places right (x100)            20114    20114        0
+  the right doses (control)               100000        0   100000
+  refused by rule: CALC_DISAGREES 147, MAX_BOLUS 86654, PROJECTED_LOW 12696
+  let through: largest 1.00 U (10x its right dose), lowest projection 70 mg/dL
+result: 99497 of 100000 mistyped doses refused, 503 let through; 100000 of 100000 right doses accepted
+bg-fuzz: 100000 malformed command messages, seed 1
+  corruption                                msgs  refused  through
+  1-8 bits flipped                         20198    20198        0
+  wrong length (0-200 bytes)               19692    19692        0
+  56 random bytes                          19835    19835        0
+  field out of range, valid CRC            20254    20254        0
+  wrong type or version, valid CRC         20021    20021        0
+result: 100000 of 100000 malformed messages refused, 0 let through
+exit 0

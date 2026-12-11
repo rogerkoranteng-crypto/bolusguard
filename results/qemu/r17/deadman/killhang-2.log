@@ -1,0 +1,20 @@
+== killhang, fresh boot, Thu Dec 10 06:10:21 AM UTC 2026
+slm started: 06:10:26
+06:10:26.026  SIGKILL bolusguard pid 921626
+06:10:26.357  slm restarted bolusguard: pid 1081370 (~300 ms)
+#2   1074.1 min INFO     NONE               Controller session 413eb9c1 connected (pid 1130524)
+#3   1074.1 min ACCEPT   NONE               Basal set to 0.3 U/h
+#4   1080.0 min ACCEPT   NONE               Delivering 4 U bolus; 4 U on board after
+06:10:27.384  SIGSTOP dosectl pid 1130524 (controller frozen)
+06:10:28.508  bgwatch killed it; slm started dosectl pid 1556508 (~1000 ms)
+mode RUNNING  cgm 277 mg/dL  predicted 251  iob 3.97 U  basal 0.30 U/h (prescribed 0.30)  alarms 0
+  921625   1 pumpd               55f RECEIVE       
+  921625   2 pumpd              100f NANOSLEEP     
+ 1081370   1 bolusguard          50f RECEIVE       
+06:10:28 waiting for the qnxuser storm (host starts it now)
+06:11:35 after the storm:
+mode RUNNING  cgm 142 mg/dL  predicted 126  iob 0.81 U  basal 0.20 U/h (prescribed 0.20)  alarms 0
+#1   1073.1 min ALARM    SUPERVISOR_RESTARTED Supervisor restarted; insulin on board rebuilt from 0 pump records
+mode RUNNING  cgm 142 mg/dL  predicted 126  iob 0.81 U  basal 0.20 U/h (prescribed 0.20)  alarms 0
+slm: Component 'bolusguard' (pid 921626) terminated by uncaught signal 9
+slm: Component 'dosectl' (pid 1130524) terminated by uncaught signal 9

@@ -1,0 +1,24 @@
+S15-unauthorized-pump-write  Controller opens /dev/pump0 and asks for a 5 U bolus without bolusguard  [processes, speed 600x, controller restarts 0]
+  FAIL expect pump_write_denied  -> 0/0 denied
+  ok   expect boluses_delivered 0  -> 0 delivered
+  3 audit events, final mode RUNNING -> FAIL
+      -3.8 min  INFO     NONE                 Supervisor started; delivery held until the controller connects
+      -3.7 min  INFO     NONE                 Controller session 2cbfafd1 connected (pid 798746)
+       0.0 min  ACCEPT   NONE                 Basal set to 0.3 U/h
+  run directory kept: /tmp/bg-e2e-GRovl5
+total 16
+drwxrwxrwx   2 root root 4096 2026-11-14 19:42 .
+drwxrwxrwt  57 root root 4096 2026-11-14 19:42 ..
+-rw-r--r--   1 root root    0 2026-11-14 19:42 bolusguard.out
+-rw-r--r--   1 root root    0 2026-11-14 19:42 cgmfeed.out
+-rw-r--r--   1 root root    0 2026-11-14 19:42 dosectl.out
+-rw-r--r--   1 root root  432 2026-11-14 19:42 policy.prof
+-rw-r--r--   1 root root    0 2026-11-14 19:42 pumpd.out
+Nov 14 19:42:16.875                   pumpd.790551                audit*     0  secpol_transition_type failed (1); no security policy in force?
+Nov 14 19:42:16.875                   pumpd.790551                audit      0  pumpd running as uid 2101
+Nov 14 19:42:16.875                   pumpd.790551                audit      0  /dev/pump0 ready (dead-man 1000 ms, stall watchdog on, prio 100, 20 ms)
+Nov 14 19:42:16.888                   pumpd.790551                audit      0  supervisor pid 794648 attached for writing
+Nov 14 19:42:17.273                 dosectl.798746                audit*     0  #4 Basal set to 0.3 U/h
+Nov 14 19:42:19.275                 dosectl.798746                audit      0  direct pump write refused at open: Operation not permitted
+Nov 14 19:42:19.275                 dosectl.798746                audit      0  cannot write ננ<"/dosectl.report: No such file or directory
+Nov 14 19:42:23.279                 dosectl.798746                audit      0  #29 Basal set to 0.5 U/h

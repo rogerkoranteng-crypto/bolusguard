@@ -1,0 +1,29 @@
+/proc/ham
+== running (pid uid type name)
+  942102          0 ham               
+  954392          0 ham               
+  966679          0 slm               
+  978970       2101 pumpd             
+  978971       2102 bolusguard        
+  978972       2103 cgmfeed           
+  978973       2104 dosectl           
+== SIGSTOP dosectl 978973 (hung) at Sun Nov 15 19:11:14 UTC 2026
+== after 7 s (Sun Nov 15 19:11:21 UTC 2026)
+  978973       2104 dosectl            STOPPED       
+Nov 15 19:11:10.010              bolusguard.978971                audit      0  #1 t=0.0min INFO NONE cgm=-1: Supervisor started; delivery held until the controller connects
+Nov 15 19:11:10.118                 dosectl.978973                audit*     0  HAM heartbeat 1000 ms as dosectl-978973: armed
+Nov 15 19:11:10.118              bolusguard.978971                audit      0  #2 t=0.0min INFO NONE cgm=113: Controller session 960ced78 connected (pid 978973)
+Nov 15 19:11:16.173              bolusguard.978971                audit      0  #3 t=0.1min DELIVERY CONTROLLER_SILENT cgm=113: No heartbeat for 1501 ms; controller not trusted, holding basal
+Nov 15 19:11:16.173              bolusguard.978971                audit      0  #4 t=0.1min ALARM CONTROLLER_SILENT cgm=113: Dose controller not responding
+== SIGKILL bolusguard 978971 at Sun Nov 15 19:11:21 UTC 2026
+== after 4 s
+ 1187867       2102 bolusguard        
+mode RUNNING  cgm 113 mg/dL  predicted 113  iob 0.00 U  basal 0.00 U/h (prescribed 0.00)  alarms 0
+#1      0.0 min ALARM    SUPERVISOR_RESTARTED Supervisor restarted; insulin on board rebuilt from 0 pump records
+== HAM entities
+dosectl-1187869
+dosectl-978973
+== cleanup
+== slog EPERM/ham
+Nov 15 19:11:10.118                 dosectl.978973                audit*     0  HAM heartbeat 1000 ms as dosectl-978973: armed
+Nov 15 19:11:22.255                dosectl.1187869                audit*     0  HAM heartbeat 1000 ms as dosectl-1187869: armed

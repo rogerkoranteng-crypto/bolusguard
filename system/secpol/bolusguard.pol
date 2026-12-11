@@ -1,0 +1,1123 @@
+# bolusguard security policy for the secure QEMU image (mkqnximage --secpol=secure, procnto -P 21).
+#
+# Hand-written: the bolusguard types (pumpd_t, bolusguard_t, cgmfeed_t, dosectl_t, bgwatch_t), slm_t,
+# the login types, the custom classes `pump` and `bolusguard`, and the test-only type bg_harness_t.
+# Recorded with secpolgenerate on a develop boot of the same image layout, then trimmed: the stock
+# services (devb, devc, pipe, io-sock, dhcpcd, io-usb, random, slogger2, sshd, ...).
+#
+# Compile check: secpolcompile -o /dev/null system/secpol/bolusguard.pol
+
+# Don't want any default abilities
+type default_rules;
+allow default_rules self:ability {};
+
+type bolusguard_t;
+type bg_harness_t;
+type bolusguard_t__run;
+type cgmfeed_t;
+type console_t;
+type user_qnxuser_t;
+type user_root_t;
+type dhcpcd_t;
+type io_usb_t;
+type bgwatch_t;
+type slm_t;
+type default;
+type devb_t;
+type devb_t__run;
+type devc_pty_t;
+type devc_pty_t__run;
+type devc_t;
+type devc_t__run;
+type dosectl_t;
+type dumper_t;
+type dumper_t__run;
+type fsevmgr_t;
+type fsevmgr_t__run;
+type io_sock_t;
+type io_sock_t__run;
+type mqueue_t;
+type mqueue_t__run;
+type pci_server_t;
+type pipe_t;
+type pipe_t__run;
+type pumpd_t;
+type pumpd_t__run;
+type qconn_t;
+type random_t;
+type random_t__run;
+type slogger_t;
+type slogger_t__run;
+type sshd_t;
+type sshd_t__privsep;
+
+ability iofunc/read allow { root };
+ability iofunc/chown allow { root };
+ability iofunc/dup allow { root };
+ability iofunc/exec allow { };
+ability vfs/mount-blk allow { root };
+ability vfs/pregrow allow { root };
+ability vfs/relearn allow { root };
+ability vfs/stats-clear allow { root };
+ability vfs/fs-control allow { root };
+ability network/privport allow { root };
+ability network/rawsocket allow { root };
+ability network/reuseport allow { root };
+ability network/ipsec allow { root };
+ability network/admin allow { root };
+ability network/jailroot allow { root nonroot };
+
+class pump {
+    command
+    status
+};
+class bolusguard {
+    command
+    cgm
+    query
+    ack
+};
+
+# === Rules for type bolusguard_t ============
+allow_attach bolusguard_t {
+    /dev/name/local/bolusguard
+};
+allow bolusguard_t self:ability {
+    setuid
+    setgid
+    settypeid:bolusguard_t__run
+    priority:0-63
+    mem_lock
+    public_channel
+    channel_connect:slogger_t,devb_t,pumpd_t
+};
+# Abilities without nonroot are lost at the drop to the service uid. channel_connect is one of
+# them, so after setuid the client could no longer name_open() bolusguard. The channel rules
+# below hold for any uid (secpolcompile refuses nonroot priority/channel_connect here because
+# sshd_t may settypeid into these types).
+allow bolusguard_t self:ability {
+    nonroot
+    prot_exec
+    map_fixed
+};
+allow bolusguard_t pumpd_t:pump {
+    command
+};
+derive_type bolusguard_t run bolusguard_t__run;
+
+# === Rules for type cgmfeed_t ============
+allow cgmfeed_t self:ability {
+    setuid
+    setgid
+    priority:0-63
+    channel_connect:slogger_t,devb_t,bolusguard_t
+};
+# Abilities without nonroot are lost at the drop to the service uid. channel_connect is one of
+# them, so after setuid the client could no longer name_open() bolusguard. The channel rules
+# below hold for any uid (secpolcompile refuses nonroot priority/channel_connect here because
+# sshd_t may settypeid into these types).
+allow cgmfeed_t self:ability {
+    nonroot
+    prot_exec
+    map_fixed
+};
+allow cgmfeed_t bolusguard_t:bolusguard {
+    cgm
+};
+
+# === Rules for type console_t ============
+allow console_t self:ability {
+    prot_exec
+    pgrp
+    map_fixed
+};
+
+# === Rules for type default ============
+allow_link default {
+    /proc/boot/libsecpol.so.1
+};
+
+# === Rules for type devb_t ============
+allow_attach devb_t {
+    mount:/
+    /dev/hd0
+    /dev/hd0t177
+    /dev/hd0t178
+    /dev/hd0t179
+    /boot
+    /system
+    /data
+};
+allow devb_t self:ability {
+    priority:0-63
+    nonroot
+    pathspace
+    rsrcdbmgr
+    prot_exec
+    map_fixed
+};
+allow devb_t self:ability {
+    setuid:20
+    setgid:20
+    mem_lock
+    interrupt:14-15
+    io:1
+    public_channel
+    channel_connect:slogger_t,pci_server_t,fsevmgr_t
+    settypeid:devb_t__run
+};
+derive_type devb_t run devb_t__run;
+
+# === Rules for type devb_t__run ============
+allow_attach devb_t__run {
+    /boot
+    /system
+    /data
+};
+allow devb_t__run self:ability {
+    priority:0-63
+    nonroot
+    pathspace
+    rsrcdbmgr
+    prot_exec
+    map_fixed
+};
+allow devb_t__run self:ability {
+    setuid:20
+    setgid:20
+};
+
+# === Rules for type devc_pty_t ============
+allow_attach devc_pty_t {
+    /dev/ttyp0
+    /dev/ptyp0
+    /dev/ttyp1
+    /dev/ptyp1
+    /dev/ttyp2
+    /dev/ptyp2
+    /dev/ttyp3
+    /dev/ptyp3
+    /dev/ttyp4
+    /dev/ptyp4
+    /dev/ttyp5
+    /dev/ptyp5
+    /dev/ttyp6
+    /dev/ptyp6
+    /dev/ttyp7
+    /dev/ptyp7
+};
+allow devc_pty_t self:ability {
+    nonroot
+    setuid:37
+    setgid:37
+    pathspace
+    rsrcdbmgr
+    prot_exec
+    map_fixed
+    public_channel
+    channel_connect:slogger_t
+    settypeid:devc_pty_t__run
+};
+derive_type devc_pty_t run devc_pty_t__run;
+
+# === Rules for type devc_t ============
+allow_attach devc_t {
+    /dev/ser1
+    /dev/ser2
+};
+allow devc_t self:ability {
+    priority:0-63
+    nonroot
+    pathspace
+    rsrcdbmgr
+    prot_exec
+    interrupt:3-4
+    io:0
+    map_fixed
+    public_channel
+    settypeid:devc_t__run
+};
+derive_type devc_t run devc_t__run;
+
+# === Rules for type dosectl_t ============
+allow dosectl_t self:ability {
+    setuid
+    setgid
+    priority:0-30   # above the -P 21 cap, below bgwatch 45 / cgmfeed 40 / bolusguard 50 / pumpd 55
+    channel_connect:slogger_t,devb_t,bolusguard_t
+};
+# Abilities without nonroot are lost at the drop to the service uid. channel_connect is one of
+# them, so after setuid the client could no longer name_open() bolusguard. The channel rules
+# below hold for any uid (secpolcompile refuses nonroot priority/channel_connect here because
+# sshd_t may settypeid into these types).
+allow dosectl_t self:ability {
+    nonroot
+    prot_exec
+    map_fixed
+};
+allow dosectl_t bolusguard_t:bolusguard {
+    command
+};
+
+# === Rules for type dumper_t ============
+allow_attach dumper_t {
+    dumper+:/proc/dumper
+};
+allow dumper_t self:ability {
+    priority:0-63
+    nonroot
+    pathspace
+    mem_lock
+    prot_exec
+    dumper
+    map_fixed
+    public_channel
+    channel_connect:slogger_t,devb_t
+    settypeid:dumper_t__run
+};
+derive_type dumper_t run dumper_t__run;
+
+# === Rules for type fsevmgr_t ============
+allow_attach fsevmgr_t {
+    /dev/fsmgr
+    /dev/fsnotify
+};
+allow fsevmgr_t self:ability {
+    priority:0-63
+    nonroot
+    pathspace
+    prot_exec
+    map_fixed
+    public_channel
+    channel_connect:slogger_t,devb_t
+    settypeid:fsevmgr_t__run
+};
+derive_type fsevmgr_t run fsevmgr_t__run;
+
+# === Rules for type fsevmgr_t__run ============
+allow fsevmgr_t__run self:ability {
+    priority:0-63
+    nonroot
+    channel_connect:devb_t
+};
+
+# === Rules for type io_sock_t ============
+allow_attach io_sock_t {
+    socket+:/dev/socket/1
+    socket+:/dev/socket/2
+    socket+:/dev/socket/28
+    socket+:/dev/socket/17
+    socket+:/dev/socket/38
+    socket+:/dev/socket/27
+    /dev/tun
+    /dev/tap
+    /dev/vmnet
+    mount:/
+    /dev/io-sock
+    /dev/bpf
+    /dev/netmap
+    /dev/pfil
+    /dev/pf
+};
+allow io_sock_t self:ability {
+    priority:0-63
+    nonroot
+    getid
+    pathspace
+    rlimit:14
+    mem_phys:4273541120-4273549311
+    mem_lock
+    prot_exec
+    interrupt:256-261
+    io:0
+    map_fixed
+    public_channel
+    able_create
+    xprocess_query:33
+    channel_connect:slogger_t,pci_server_t,devb_t,random_t,io_usb_t
+    settypeid:io_sock_t__run   # start_net.sh sets qnx.sec.transition=1
+};
+derive_type io_sock_t run io_sock_t__run;
+allow io_sock_t__run self:ability {
+    nonroot
+    getid
+    channel_connect:devb_t
+};
+
+# === Rules for type mqueue_t ============
+allow_attach mqueue_t {
+    mqueue:/
+    /dev/mqueue
+};
+allow mqueue_t self:ability {
+    priority:0-63
+    nonroot
+    pathspace
+    confset:19-20,32
+    prot_exec
+    map_fixed
+    public_channel
+    settypeid:mqueue_t__run
+};
+derive_type mqueue_t run mqueue_t__run;
+
+# === Rules for type pci_server_t ============
+allow_attach pci_server_t {
+    all+:/dev/pci/server_id_1
+};
+allow pci_server_t self:ability {
+    priority:0-63
+    nonroot
+    pathspace
+    rsrcdbmgr
+    mem_phys:0-4095,2147483648-2147487743,3758096384-3758100479,4026531840-4026535935,4273541120-4273545215
+    mem_peer:33
+    mem_lock
+    prot_exec
+    io:0
+    map_fixed
+    public_channel
+    xprocess_query:34
+    channel_connect:slogger_t
+};
+
+# === Rules for type pipe_t ============
+allow_attach pipe_t {
+    pipe:/
+    /dev/pipe
+};
+allow pipe_t self:ability {
+    priority:0-63
+    nonroot
+    pathspace
+    prot_exec
+    map_fixed
+    public_channel
+    settypeid:pipe_t__run
+};
+derive_type pipe_t run pipe_t__run;
+
+# === Rules for type pumpd_t ============
+allow_attach pumpd_t {
+    /dev/pump0
+};
+allow pumpd_t self:ability {
+    setuid
+    setgid
+    settypeid:pumpd_t__run
+    pathspace
+    priority:0-100
+    mem_lock
+    public_channel
+    channel_connect:slogger_t,devb_t
+};
+# Abilities without nonroot are lost at the drop to the service uid. channel_connect is one of
+# them, so after setuid the client could no longer name_open() bolusguard. The channel rules
+# below hold for any uid (secpolcompile refuses nonroot priority/channel_connect here because
+# sshd_t may settypeid into these types).
+allow pumpd_t self:ability {
+    nonroot
+    prot_exec
+    map_fixed
+};
+derive_type pumpd_t run pumpd_t__run;
+
+# === Channel connections that must survive the uid drop ============
+allow { cgmfeed_t dosectl_t } bolusguard_t:channel connect;
+allow bolusguard_t pumpd_t:channel connect;
+allow { bolusguard_t cgmfeed_t dosectl_t pumpd_t } slogger_t:channel connect;
+
+# === Rules for type qconn_t ============
+allow_attach qconn_t {
+    /dev/profiler
+};
+allow qconn_t self:ability {
+    priority:0-63
+    nonroot
+    pathspace
+    prot_exec
+    map_fixed
+    public_channel
+    channel_connect:devb_t,io_sock_t
+    xprocess_debug:29
+    xprocess_mem_read:29
+    network/jailroot
+};
+
+# === Rules for type random_t ============
+allow_attach random_t {
+    /dev/random
+    /dev/urandom
+};
+allow random_t self:ability {
+    priority:0-63
+    nonroot
+    srandom
+    channel_connect:devb_t
+    settypeid:random_t__run
+};
+allow random_t self:ability {
+    setuid:22
+    setgid:22
+    pathspace
+    mem_lock
+    prot_exec
+    map_fixed
+    public_channel
+    channel_connect:slogger_t
+};
+derive_type random_t run random_t__run;
+
+# === Rules for type random_t__run ============
+allow random_t__run self:ability {
+    priority:0-63
+    nonroot
+    srandom
+};
+
+# === Rules for type slogger_t ============
+allow_attach slogger_t {
+    /dev/slog
+    /dev/slog2/notify
+    /dev/slog2/stdout
+    /dev/slog2/stderr
+    /dev/console
+};
+allow slogger_t self:ability {
+    priority:0-63
+    nonroot
+    pathspace
+    prot_exec
+    map_fixed
+    public_channel
+    xprocess_query:0,37,47
+    channel_connect:random_t
+    settypeid:slogger_t__run
+};
+derive_type slogger_t run slogger_t__run;
+
+# === Rules for type slogger_t__run ============
+allow slogger_t__run self:ability {
+    priority:0-63
+    nonroot
+    xprocess_query:0,37,47
+    channel_connect:random_t
+};
+
+# === Rules for type sshd_t ============
+# bolusguard_t/pumpd_t in the nonroot channel_connect: required by secpolcompile because sshd_t may
+# settypeid into cgmfeed_t/dosectl_t/bolusguard_t, whose channel rules now hold for non-root. Connecting
+# grants nothing by itself: every command is checked against the bolusguard/pump classes, and sshd_t has none.
+allow sshd_t self:ability {
+    nonroot
+    setuid:0
+    setgid:0
+};
+# sshd must be able to become the login user, or no unprivileged login is possible
+# (qnxuser 1000, user1..6 1001-1006). pam_secpol then moves the session to its login type
+# (user_qnxuser_t below), which has no priority ability, so the -P 21 cap holds for it.
+# The boot sshd runs as uid 47 (startup.sh: on -T sshd_t -u 47:47), so these must hold for non-root
+# too. Without `nonroot` the uid-47 sshd could become 0 (the nonroot setuid:0 above) but not 1000:
+# qnxuser sessions closed right after auth. An sshd started as root on port 2299 did log qnxuser in.
+allow sshd_t self:ability {
+    nonroot
+    setuid:1000-1006
+    setgid:1000-1006
+    spawn_setuid:1000-1006   # `on -u` and spawn-with-credentials use these, not setuid
+    spawn_setgid:1000-1006
+};
+allow sshd_t self:ability {
+    nonroot
+    spawn
+    fork
+    prot_exec
+    pgrp
+    map_fixed
+    chroot:0
+    channel_connect:slogger_t,devb_t,random_t,pipe_t,io_sock_t,bolusguard_t,pumpd_t
+    settypeid:sshd_t__privsep
+    # iofunc/read + iofunc/exec skip the file mode check. sshd needs them as uid 47 to read its host
+    # keys, /etc/shadow and root's authorized_keys. They stay with sshd_t: a login session runs as
+    # user_qnxuser_t, which has neither (qnxuser `head /etc/shadow` is refused).
+    iofunc/read
+    iofunc/exec
+    network/privport
+    network/jailroot
+};
+allow sshd_t self:ability {
+    setgid:0
+    xprocess_query:20-22,24-25,29-30,33-34,37,43,47-48
+    channel_connect:slogger_t,devb_t,pipe_t,pumpd_t,bolusguard_t   # root only (no nonroot)
+    settypeid:pumpd_t,bolusguard_t,cgmfeed_t,dosectl_t,bg_harness_t,slm_t,user_qnxuser_t
+};
+allow sshd_t self:ability {
+    gain_priv:setuid,setgid
+};
+# settypeid is root-only for sshd_t (no nonroot in that block), so only a root shell can switch to an
+# app type; a uid-1000 login keeps its own type.
+allow sshd_t self:ability {
+    gain_priv:channel_connect
+};
+allow sshd_t pumpd_t:pump {
+    status
+};
+allow sshd_t bolusguard_t:bolusguard {
+    query
+};
+allow sshd_t self:ability {
+    gain_priv:
+        pump:command:pumpd_t,
+        bolusguard:command:bolusguard_t, bolusguard:cgm:bolusguard_t,
+        bolusguard:ack:bolusguard_t   # only through settypeid:bg_harness_t (test type)
+};
+derive_type sshd_t privsep sshd_t__privsep;
+
+# === Rules for type bg_harness_t (test-only fault injector, bg-e2e) ============
+# Entered only from a root ssh shell: `on -T bg_harness_t bin/bg-e2e ...`. It may start the four app
+# types (like sshd_t) and, unlike sshd_t, send SIGKILL/SIGTERM/SIGSTOP/SIGCONT (9,15,23,25) to
+# processes of other uids, and (root only) run at up to 63 for observation. No other signal, no pump command / bolus command / cgm rights. The app
+# types' own rules are unchanged. Shipping images leave this type out.
+allow bg_harness_t self:ability {
+    spawn
+    fork
+    prot_exec
+    map_fixed
+    pgrp
+    setuid:0
+    setgid:0
+    signal:9,15,23,25
+    priority:0-63   # root-only: lets the tester read pidin above a -P 21 user spinner
+    xprocess_query
+    channel_connect:slogger_t,devb_t,random_t,pipe_t,bolusguard_t,pumpd_t
+    settypeid:pumpd_t,bolusguard_t,cgmfeed_t,dosectl_t
+};
+allow bg_harness_t self:ability {
+    nonroot
+    channel_connect:slogger_t,devb_t,random_t,pipe_t,bolusguard_t,pumpd_t
+};
+# ack: the scenario script plays the clinician who acknowledges a crash loop (S07 "at 130 ack").
+allow bg_harness_t bolusguard_t:bolusguard {
+    query
+    ack
+};
+allow bg_harness_t pumpd_t:pump {
+    status
+};
+
+# === Rules for type sshd_t__privsep ============
+allow sshd_t__privsep self:ability {
+    nonroot
+    setuid:15
+    setgid:15
+};
+
+# === Stock services the secure mkqnximage start scripts type (start_net.sh, opt_usb) ============
+# Without these the secure image boots with "on: Undefined type dhcpcd_t" and no network.
+allow dhcpcd_t self:ability {
+    nonroot
+    spawn
+    fork
+    prot_exec
+    pgrp
+    map_fixed
+    channel_connect:slogger_t,devb_t,random_t,pipe_t,io_sock_t
+    network/privport
+    network/rawsocket
+    network/admin
+    network/jailroot
+};
+allow dhcpcd_t self:ability {
+    setuid:38
+    channel_connect:io_sock_t
+};
+allow dhcpcd_t io_sock_t:channel connect;
+allow_attach io_usb_t {
+    mount+:/dev/usb/io-usb-otg
+    mount+:/dev/usb/ctrl
+    mount+:/dev/usb/devu-uhci.so
+    mount+:/dev/usb/devu-hcd-ehci.so
+    mount+:/dev/usb/devu-hcd-xhci.so
+};
+allow io_usb_t self:ability {
+    nonroot
+    pathspace
+    prot_exec
+    io:0
+    priority:0-21
+    map_fixed
+    public_channel
+    xprocess_query:44
+    channel_connect:slogger_t,devb_t
+    xprocess_mem_read:33
+};
+
+# === slm (slm_t) ============
+# slm starts the app types and restarts them (system/slm/bolusguard.xml, bolusguard-replay.xml).
+allow_attach slm_t {
+    /dev/slm
+};
+allow slm_t self:ability {
+    spawn
+    fork
+    prot_exec
+    map_fixed
+    child_newapp
+    public_channel
+    pathspace
+    priority:0-100
+    signal:9,15
+    xprocess_query
+    setuid:0
+    setgid:0
+    spawn_setuid:2101-2104
+    spawn_setgid:2100-2104
+    channel_connect:slogger_t,devb_t,random_t,pipe_t,bolusguard_t,pumpd_t
+    settypeid:pumpd_t,bolusguard_t,cgmfeed_t,dosectl_t,bgwatch_t
+};
+# === bgwatch (bgwatch_t): the hung-controller watchdog ============
+# It owns the beat channel /dev/name/local/bg-watch (name_attach as root, before the drop to uid 2105),
+# and the ONLY type allowed to connect to it is dosectl_t: no login type, no root shell type, not slm.
+# bgwatch also checks every beat's sender pid/uid in the kernel's client info against the controller it
+# found in /proc, so even an allowed connection from another process cannot count as a beat. As uid
+# 2105 it keeps only what the check-and-kill loop needs: find dosectl in /proc (xprocess_query), devctl
+# it, and SIGKILL across uids (signal:9,15 + connection). Root may become only 2105.
+allow_attach bgwatch_t {
+    /dev/name/local/bg-watch
+};
+allow bgwatch_t self:ability {
+    pathspace
+    public_channel
+    mem_lock
+    prot_exec
+    map_fixed
+    priority:0-45
+    setuid:2105
+    setgid:2105
+};
+allow bgwatch_t self:ability {
+    nonroot
+    signal:9,15
+    xprocess_query
+    connection
+};
+allow dosectl_t bgwatch_t:channel connect;
+# slm's <SLM:waitfor> opens /dev/pump0 (pump:status on open) and the bolusguard name.
+allow slm_t pumpd_t:pump { status };
+allow slm_t bolusguard_t:bolusguard { query };
+# a root shell may list the non-root app processes (pidin in the test scripts)
+allow user_root_t self:ability { xprocess_query:2101-2105 };
+
+# === Rules recorded by secpolgenerate on a develop boot of the same secure mkqnximage layout
+# (stock services started typed and non-root by the secure start scripts). Unioned with the hand
+# rules above.
+
+# === Rules for type console_t ============
+allow console_t self:ability {
+    spawn
+    fork
+    prot_exec
+    pgrp
+    map_fixed
+    xprocess_query:20-22,24-25,29-30,33-34,37-38,43-44,47-48
+    channel_connect:slogger_t,fsevmgr_t,devb_t,random_t,pipe_t,devc_pty_t,io_sock_t,qconn_t,mqueue_t
+    network/jailroot
+};
+
+# === Rules for type devb_t ============
+allow devb_t self:ability {
+    nonroot
+    pathspace
+    rsrcdbmgr
+    prot_exec
+    priority:0-55
+    map_fixed
+};
+allow devb_t self:ability {
+    setuid:20
+    setgid:20
+    mem_lock
+    interrupt:14-15
+    io:1
+    priority:0-21
+    public_channel
+    channel_connect:slogger_t,pci_server_t,fsevmgr_t
+    settypeid:devb_t__run
+};
+
+# === Rules for type devb_t__run ============
+allow devb_t__run self:ability {
+    nonroot
+    pathspace
+    rsrcdbmgr
+    prot_exec
+    priority:0-55
+    map_fixed
+};
+allow devb_t__run self:ability {
+    setuid:20
+    setgid:20
+};
+
+# === Rules for type devc_pty_t ============
+allow devc_pty_t self:ability {
+    nonroot
+    setuid:37
+    setgid:37
+    pathspace
+    rsrcdbmgr
+    prot_exec
+    map_fixed
+    public_channel
+    channel_connect:slogger_t
+    settypeid:devc_pty_t__run
+};
+
+# === Rules for type devc_t ============
+allow devc_t self:ability {
+    nonroot
+    pathspace
+    rsrcdbmgr
+    session
+    prot_exec
+    interrupt:3-4
+    io:0
+    priority:0-25
+    map_fixed
+    public_channel
+    settypeid:devc_t__run
+};
+
+# === Rules for type devc_t__run ============
+allow devc_t__run self:ability {
+    nonroot
+    session
+    priority:0-25
+};
+
+# === Rules for type dhcpcd_t ============
+allow dhcpcd_t self:ability {
+    nonroot
+    spawn
+    fork
+    prot_exec
+    pgrp
+    map_fixed
+    channel_connect:slogger_t,devb_t,random_t,pipe_t,io_sock_t
+    network/privport
+    network/rawsocket
+    network/admin
+    network/jailroot
+};
+allow dhcpcd_t self:ability {
+    setuid:38
+    channel_connect:io_sock_t
+};
+
+# === Rules for type dumper_t ============
+allow dumper_t self:ability {
+    nonroot
+    pathspace
+    mem_lock
+    prot_exec
+    dumper
+    priority:0-253
+    map_fixed
+    public_channel
+    channel_connect:slogger_t,devb_t
+    settypeid:dumper_t__run
+};
+
+# === Rules for type dumper_t__run ============
+allow dumper_t__run self:ability {
+    nonroot
+    priority:0-253
+};
+
+# === Rules for type fsevmgr_t ============
+allow fsevmgr_t self:ability {
+    nonroot
+    pathspace
+    prot_exec
+    map_fixed
+    public_channel
+    channel_connect:slogger_t,devb_t
+    settypeid:fsevmgr_t__run
+};
+
+# === Rules for type fsevmgr_t__run ============
+allow fsevmgr_t__run self:ability {
+    nonroot
+    channel_connect:devb_t
+};
+
+# === Rules for type io_sock_t ============
+allow io_sock_t self:ability {
+    nonroot
+    getid
+    pathspace
+    rlimit:14
+    mem_phys:4273541120-4273545215
+    mem_lock
+    prot_exec
+    interrupt:256-258
+    io:0
+    priority:0-21
+    map_fixed
+    public_channel
+    able_create
+    xprocess_query:33
+    channel_connect:slogger_t,pci_server_t,devb_t,random_t,io_usb_t
+    settypeid:io_sock_t__run
+};
+
+# === Rules for type io_sock_t__run ============
+allow io_sock_t__run self:ability {
+    nonroot
+    getid
+    priority:0-21
+    channel_connect:devb_t,io_usb_t
+};
+
+# === Rules for type io_usb_t ============
+allow io_usb_t self:ability {
+    nonroot
+    pathspace
+    prot_exec
+    io:0
+    priority:0-21
+    map_fixed
+    public_channel
+    xprocess_query:44
+    channel_connect:slogger_t,devb_t
+    xprocess_mem_read:33
+};
+
+# === Rules for type mqueue_t ============
+allow mqueue_t self:ability {
+    nonroot
+    pathspace
+    confset:19-20,32
+    prot_exec
+    map_fixed
+    public_channel
+    settypeid:mqueue_t__run
+};
+
+# === Rules for type pci_server_t ============
+allow pci_server_t self:ability {
+    nonroot
+    pathspace
+    rsrcdbmgr
+    mem_phys:0-4095,2147483648-2147487743,3758096384-3758100479,4026531840-4026535935,4273541120-4273545215
+    mem_peer:33
+    mem_lock
+    prot_exec
+    io:0
+    priority:0-21
+    map_fixed
+    public_channel
+    xprocess_query:34
+    channel_connect:slogger_t
+};
+
+# === Rules for type pipe_t ============
+allow pipe_t self:ability {
+    nonroot
+    pathspace
+    prot_exec
+    priority:0-55
+    map_fixed
+    public_channel
+    settypeid:pipe_t__run
+};
+
+# === Rules for type pipe_t__run ============
+allow pipe_t__run self:ability {
+    nonroot
+    priority:0-55
+};
+
+# === Rules for type qconn_t ============
+allow qconn_t self:ability {
+    nonroot
+    pathspace
+    prot_exec
+    map_fixed
+    public_channel
+    channel_connect:devb_t,io_sock_t
+    xprocess_debug:29
+    xprocess_mem_read:0,29
+    network/jailroot
+};
+
+# === Rules for type random_t ============
+allow random_t self:ability {
+    nonroot
+    priority:0-21
+    srandom
+    channel_connect:devb_t
+    settypeid:random_t__run
+};
+allow random_t self:ability {
+    setuid:22
+    setgid:22
+    pathspace
+    mem_lock
+    prot_exec
+    map_fixed
+    public_channel
+    channel_connect:slogger_t
+};
+
+# === Rules for type random_t__run ============
+allow random_t__run self:ability {
+    nonroot
+    priority:0-21
+    srandom
+};
+
+# === Rules for type slm_t ============
+allow slm_t self:ability {
+    pathspace
+    spawn
+    prot_exec
+    priority:0-30
+    map_fixed
+    child_newapp
+    public_channel
+    channel_connect:slogger_t,devb_t,random_t
+    settypeid:pumpd_t
+};
+
+# === Rules for type slogger_t ============
+allow slogger_t self:ability {
+    nonroot
+    pathspace
+    prot_exec
+    priority:0-55
+    map_fixed
+    public_channel
+    xprocess_query:0,37-38,47
+    channel_connect:random_t
+    settypeid:slogger_t__run
+};
+
+# === Rules for type slogger_t__run ============
+allow slogger_t__run self:ability {
+    nonroot
+    priority:0-55
+    xprocess_query:0,37-38,47
+    channel_connect:random_t
+};
+
+# === Rules for type sshd_t ============
+allow sshd_t self:ability {
+    nonroot
+    spawn
+    fork
+    prot_exec
+    pgrp
+    map_fixed
+    chroot:0
+    channel_connect:slogger_t,devb_t,random_t,pipe_t,io_sock_t
+    settypeid:sshd_t__privsep,user_root_t
+    network/privport
+    network/jailroot
+};
+allow sshd_t self:ability {
+    gain_priv:setuid,setgid
+};
+
+# === Rules for type sshd_t__privsep ============
+allow sshd_t__privsep self:ability {
+    nonroot
+    setuid:15
+    setgid:15
+};
+
+# === Rules for type user_root_t ============
+allow user_root_t self:ability {
+    nonroot
+    setuid:0
+    setgid:0
+    fork
+    channel_connect:devb_t,io_sock_t
+    network/jailroot
+};
+allow user_root_t self:ability {
+    setgid:0
+    spawn
+    prot_exec
+    pgrp
+    map_fixed
+    xprocess_query:20-22,24-25,29-30,33-34,37-38,43-44,47-48
+    channel_connect:slogger_t,devb_t,pipe_t
+    settypeid:slm_t,pumpd_t,bolusguard_t,cgmfeed_t,dosectl_t,bg_harness_t
+    channel_connect:bolusguard_t,pumpd_t,random_t
+    iofunc/chown
+    iofunc/read
+};
+# On the secure image a root ssh login is user_root_t (not sshd_t). Root may start the app types,
+# slm and the test harness; settypeid is in the root-only block above.
+allow user_root_t self:ability {
+    gain_priv:prot_exec,map_fixed,channel_connect
+    gain_priv:
+        pump:command:pumpd_t,
+        bolusguard:command:bolusguard_t, bolusguard:cgm:bolusguard_t,
+        bolusguard:ack:bolusguard_t
+};
+allow user_root_t pumpd_t:pump { status };
+allow user_root_t bolusguard_t:bolusguard { query };
+
+# === qnxuser's login type (the secure image's pam_secpol_users maps qnxuser -> user_qnxuser_t).
+# An ordinary unprivileged shell: no priority ability (so procnto -P 21 caps it at 20), no pump
+# permission at all (and /dev/pump0 is 0660 pumpd:pump), no bolus command. It may query bolusguard's
+# status and event log, which is read-only.
+allow user_qnxuser_t self:ability {
+    nonroot
+    spawn
+    fork
+    prot_exec
+    pgrp
+    map_fixed
+    channel_connect:slogger_t,devb_t,random_t,pipe_t,io_sock_t,bolusguard_t,pumpd_t
+};
+allow user_qnxuser_t self:ability {
+    nonroot
+    setuid:1000
+    setgid:1000
+    network/jailroot
+};
+# No iofunc/read or iofunc/exec for a login: they skip the file mode check, so a login could list
+# 0700 dirs and read root 0600 files (/etc/shadow). Plain file permissions apply.
+allow user_qnxuser_t io_sock_t:channel connect;
+# pam_secpol switches the session type while sshd-session is non-root
+allow sshd_t self:ability { nonroot settypeid:user_qnxuser_t };
+allow user_qnxuser_t bolusguard_t:bolusguard { query };
+
+# === Mount point permission rules ============
+# These represent uses of secpol_resmgr_attach(). By using mount_point
+# rules you can set the permissions used for these mount points.
+# mount_point ... /dev/console;
+# mount_point ... /dev/pci/server_id_1;
+# mount_point ... /dev/ser1;
+# mount_point ... /dev/ser2;
+# mount_point ... /dev/fsmgr;
+# mount_point ... /dev/fsnotify;
+# mount_point ... /dev/random;
+# mount_point ... /dev/socket/1;
+# mount_point ... /dev/socket/2;
+# mount_point ... /dev/socket/28;
+# mount_point ... /dev/socket/17;
+# mount_point ... /dev/socket/38;
+# mount_point ... /dev/socket/27;
+# mount_point ... /dev/tun;
+# mount_point ... /dev/tap;
+# mount_point ... /dev/vmnet;
+# mount_point ... /;
+# mount_point ... /dev/io-sock/;
+# mount_point ... /dev/bpf;
+# mount_point ... /dev/netmap;
+# mount_point ... /dev/pfil;
+# mount_point ... /dev/pf;
+# mount_point ... /dev/pump0;

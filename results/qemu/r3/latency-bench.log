@@ -1,0 +1,6 @@
+== idle
+{"commands": 20000, "vetoed": 20000, "rtt_us": {"p50": 28.3, "p99": 85.1, "p999": 167.6, "max": 1395.5}}
+== load 4 x FIFO 30
+{"commands": 20000, "vetoed": 20000, "rtt_us": {"p50": 30.4, "p99": 107.4, "p999": 738.6, "max": 2966.7}}
+-rw-r--r--  1 root root 9895290 2026-11-14 18:29 /tmp/idle.kev
+-rw-r--r--  1 root root 9531338 2026-11-14 18:30 /tmp/load.kev

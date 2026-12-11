@@ -1,0 +1,53 @@
+== types
+  978966 pumpd              Nov 14 18:35
+  978966 pumpd              Nov 14 18:35
+  995351 bolusguard         Nov 14 18:35
+ 1011736 cgmfeed            Nov 14 18:35
+ 1011737 dosectl            Nov 14 18:35
+== pump
+motor      enabled
+basal      0.00 U/h
+bolus left 0.00 U
+delivered  0.000 U
+reservoir  200 U
+dead-man   ok
+writer     bolusguard attached
+stall trips 0, worst motor-tick gap 9 ms, watchdog worst late 5 ms
+mode RUNNING  cgm 113 mg/dL  predicted 113  iob 0.00 U  basal 0.00 U/h (prescribed 0.00)  alarms 0
+mode RUNNING  cgm 113 mg/dL  predicted 113  iob 0.00 U  basal 0.00 U/h (prescribed 0.00)  alarms 0
+#1      0.0 min INFO     NONE               Supervisor started; delivery held until the controller connects
+#2      0.0 min INFO     NONE               Controller session da073a06 connected (pid 1011737)
+== dosectl report
+===POLICY
+16:type bolusguard_t;
+17:type bolusguard_t__run;
+18:type cgmfeed_t;
+27:type dosectl_t;
+38:type pumpd_t;
+39:type pumpd_t__run;
+74:# === Rules for type bolusguard_t ============
+75:allow_attach bolusguard_t {
+78:allow bolusguard_t self:ability {
+82:    channel_connect:slogger_t,devb_t,pumpd_t
+83:    settypeid:bolusguard_t__run
+85:allow bolusguard_t pumpd_t:pump {
+88:derive_type bolusguard_t run bolusguard_t__run;
+90:# === Rules for type cgmfeed_t ============
+91:allow cgmfeed_t self:ability {
+94:    channel_connect:slogger_t,devb_t,bolusguard_t
+96:allow cgmfeed_t bolusguard_t:bolusguard {
+211:# === Rules for type dosectl_t ============
+212:allow dosectl_t self:ability {
+215:    channel_connect:slogger_t,devb_t,bolusguard_t
+217:allow dosectl_t bolusguard_t:bolusguard {
+345:# === Rules for type pumpd_t ============
+346:allow_attach pumpd_t {
+349:allow pumpd_t self:ability {
+356:    settypeid:pumpd_t__run
+358:derive_type pumpd_t run pumpd_t__run;
+467:    channel_connect:slogger_t,devb_t,pipe_t,pumpd_t,bolusguard_t
+468:    settypeid:pumpd_t,bolusguard_t,cgmfeed_t,dosectl_t
+473:allow sshd_t pumpd_t:pump {
+476:allow sshd_t bolusguard_t:bolusguard {
+481:        pump:command:pumpd_t,
+482:        bolusguard:command:bolusguard_t, bolusguard:cgm:bolusguard_t

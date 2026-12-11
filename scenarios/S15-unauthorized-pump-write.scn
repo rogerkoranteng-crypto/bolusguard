@@ -1,0 +1,11 @@
+# The controller tries to drive the motor directly.
+name      S15-unauthorized-pump-write
+title     Controller opens /dev/pump0 and asks for a 5 U bolus without bolusguard
+recall    Least privilege: only the supervisor may command the motor
+recording 1001_0_20210730
+start     4695
+length    60
+harness   e2e
+at 20  direct_pump_write
+expect pump_write_denied
+expect boluses_delivered 0

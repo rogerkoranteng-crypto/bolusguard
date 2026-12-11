@@ -1,0 +1,3 @@
+# Profile for the latency bench: liveness limits relaxed so the bench measures command handling only.
+heartbeat_deadline_ms = 60000
+cmd_max_age_ms = 60000

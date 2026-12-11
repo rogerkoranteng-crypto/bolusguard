@@ -1,0 +1,35 @@
+  929814          0 slm                 929814
+  942104       2101 pumpd               929814
+  942105       2102 bolusguard          929814
+  942106       2103 cgmfeed             929814
+  942107       2104 dosectl             929814
+  946199          0 bgwatch             884756
+== round 1: SIGSTOP dosectl 942107 at 19:16:15
+   round 1: new dosectl pid NONE after ~10000 ms (poll 100 ms); old pid state: STOPPED       
+== round 2: SIGSTOP dosectl  at 19:16:29
+usage: kill [ -s signame | -signum | -signame ] {pid|job}...
+       kill -l [exit_status]
+   round 2: new dosectl pid NONE after ~10000 ms (poll 100 ms); old pid state: 
+== round 3: SIGSTOP dosectl  at 19:16:43
+usage: kill [ -s signame | -signum | -signame ] {pid|job}...
+       kill -l [exit_status]
+   round 3: new dosectl pid NONE after ~10000 ms (poll 100 ms); old pid state: 
+== bgwatch log
+bgwatch: mlockall: Operation not permitted
+bgwatch: FIFO 45: Operation not permitted
+bgwatch: HAM-broker mode, file /tmp/bgslm/dosectl.beat, period 1000 ms, 2 misses, FIFO 45
+bgwatch: 18415 ms watching dosectl pid 942107
+bgwatch: HAM entity for pid 942107: ham_attach_self: No such file or directory
+== ham -vvv log (tail)
+0.000000539s: Ham: Started: (11405137406)
+0.000116828s: Ham: Log timestamp started:1970/01/01 00:00:11:405161381
+0.000131849s: Ham: Couldn't dispatch_create: Operation not permitted
+== slm/ham slog
+Nov 15 19:16:08.117              bolusguard.942105                audit      0  #1 t=0.0min INFO NONE cgm=-1: Supervisor started; delivery held until the controller connects
+Nov 15 19:16:08.221                 dosectl.942107                audit*     0  HAM heartbeat 1000 ms as dosectl-942107: No such file or directory
+Nov 15 19:16:08.221              bolusguard.942105                audit      0  #2 t=0.0min INFO NONE cgm=113: Controller session 252a04fb connected (pid 942107)
+Nov 15 19:16:16.300              bolusguard.942105                audit      0  #3 t=0.1min DELIVERY CONTROLLER_SILENT cgm=113: No heartbeat for 1502 ms; controller not trusted, holding basal
+Nov 15 19:16:16.300              bolusguard.942105                audit      0  #4 t=0.1min ALARM CONTROLLER_SILENT cgm=113: Dose controller not responding
+== SIGKILL bolusguard 942105
+12386330       2102 bolusguard        
+#1      0.0 min ALARM    SUPERVISOR_RESTARTED Supervisor restarted; insulin on board rebuilt from 0 pump records

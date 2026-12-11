@@ -1,0 +1,14 @@
+# Single typed digit entered twice.
+name      S03-digit-duplicated
+title     Typed "2" becomes 22 U; basal "1" becomes 11 U/h
+recall    FDA Z-0132-2026 (Class II, Omnipod 5 iOS App): holding an entry field with the magnifier "causes the single digit number to duplicate ... may result in over delivery of insulin"
+recording 1004_0_20210425
+start     7215
+length    240
+parser    duplicate_digit
+at 30  type_bolus 2 meal 30
+at 90  type_basal 1
+expect veto MAX_BOLUS at 30
+expect veto MAX_BASAL at 90
+expect basal_at 100 on
+expect boluses_delivered 0

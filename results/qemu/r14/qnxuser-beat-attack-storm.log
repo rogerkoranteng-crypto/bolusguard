@@ -1,0 +1,21 @@
+uid=1000(qnxuser) gid=1000(qnxuser) groups=1000(qnxuser)
+precreate rc=0
+-rw-r--r--  2 qnxuser qnxuser 4 2026-11-15 21:27 /dev/shmem/bg-dosectl.beat
+precreate-shmem-t0 rc=0
+overwrite-run-t0 rc=1
+sh: cannot create /data/bg/run/bg-t0: Permission denied
+create-in-run rc=1
+sh: cannot create /data/bg/run/x: Permission denied
+rm: /data/bg/run/bg-t0: Permission denied
+rm-run-t0 rc=1
+total 0
+-rw-r--r--  1 root root 6 2026-11-15 21:27 bg-t0
+bgbeatattack: uid 1000 name_attach(bg-watch): Invalid argument
+bgbeatattack: uid 1000 name_attach(bg-watch2): Invalid argument
+dosectl pid seen:
+bgbeatattack: uid 1000 name_open(bg-watch): Operation not permitted
+bgbeatattack: uid 1000 name_open(/dev/name/local/bg-watch): Operation not permitted
+Sun Nov 15 21:27:14 UTC 2026
+bgbeatattack: uid 1000 name_open(bg-watch): Operation not permitted
+storm done
+Sun Nov 15 21:28:14 UTC 2026

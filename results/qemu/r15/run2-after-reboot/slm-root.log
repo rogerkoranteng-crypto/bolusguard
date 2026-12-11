@@ -1,0 +1,121 @@
+== host uptime n/a; target Sun Nov 15 21:55:59 UTC 2026, 
+== attacker-planted files before slm start:
+dr-xr-xr-x  2 root    root       0 2026-11-15 21:55 /dev/shmem/bolusguard
+lrwxrwxrwx  1 root    root      13 2026-11-15 21:49 /tmp -> /data/var/tmp
+drwxrwxrwt  2 qnxuser qnxuser 4096 2026-11-15 21:55 /tmp/bgslm
+
+-rw-r--r--  1 qnxuser qnxuser    2 2026-11-15 21:55 /tmp/dosectl.crashloop
+
+/dev/shmem/bolusguard:
+total 0
+-rw-r--r--  2 qnxuser qnxuser 2 2026-11-15 21:55 dosectl.crashloop
+
+/tmp/bgslm:
+total 0
+-rw-r--r--  1 qnxuser qnxuser  2 2026-11-15 21:55 dosectl.crashloop
+lrwxrwxrwx  1 qnxuser qnxuser 18 2026-11-15 21:55 dosectl.report -> /data/bg/run/bg-t0
+   /tmp/bgslm/dosectl.crashloop = 5
+== group/world-writable entries under /data/bg (expect none):
+/data/bg/run:
+total 24
+drwxr-xr-x   3 2101 2101 4096 2026-11-15 21:55 .
+drwxr-xr-x  10 root root 4096 2026-11-15 21:53 ..
+drwx------   2 2104 2104 4096 2026-11-15 21:51 dosectl
+
+/data/bg/run/dosectl:
+total 16
+drwx------  2 2104 2104 4096 2026-11-15 21:51 .
+drwxr-xr-x  3 2101 2101 4096 2026-11-15 21:55 ..
+ 1556502          0 slm                1556502
+ 1568792       2101 pumpd              1556502
+ 1568793       2102 bolusguard         1556502
+ 1568794       2103 cgmfeed            1556502
+ 1568795       2104 dosectl            1556502
+== 6 s after slm start: dosectl SIGABRT so far: 0
+mode RUNNING  cgm 290 mg/dL  predicted 279  iob 0.00 U  basal 0.30 U/h (prescribed 0.30)  alarms 0
+== hung 1 (root sends fake beats): SIGSTOP dosectl 1568795 at 21:56:05
+bgbeatattack: uid 0 name_open(bg-watch): Operation not permitted
+   hung 1 (root sends fake beats): new dosectl pid 2084891 after ~1200 ms at 21:56:06; old pid 1568795 state: STATE         
+== stage2 as 0 prio:  1400853  25r, 21:56:06
+== hung 2 (during qnxuser storm): SIGSTOP dosectl 2084891 at 21:56:18
+   hung 2 (during qnxuser storm): new dosectl pid 2822171 after ~1400 ms at 21:56:20; old pid 2084891 state: STATE         
+== hung 3 (during qnxuser storm): SIGSTOP dosectl 2822171 at 21:56:26
+   hung 3 (during qnxuser storm): new dosectl pid 3375131 after ~1300 ms at 21:56:27; old pid 2822171 state: STATE         
+ 1568792       2101 pumpd              RECEIVE       
+ 1568792       2101 pumpd              NANOSLEEP     
+ 1568793       2102 bolusguard         RECEIVE       
+ 1568794       2103 cgmfeed            NANOSLEEP     
+ 1568796       2105 bgwatch            NANOSLEEP     
+ 1568796       2105 bgwatch            RECEIVE       
+ 3375131       2104 dosectl            NANOSLEEP     
+== after S18 (therapy clock), 21:58:07
+mode RUNNING  cgm 221 mg/dL  predicted 206  iob 0.00 U  basal 0.50 U/h (prescribed 0.50)  alarms 0x4
+events: 31 lines
+mode RUNNING  cgm 221 mg/dL  predicted 206  iob 0.00 U  basal 0.50 U/h (prescribed 0.50)  alarms 0x4
+#1   1021.0 min INFO     NONE               Supervisor started; delivery held until the controller connects
+#2   1022.0 min INFO     NONE               Controller session a0d69470 connected (pid 1568795)
+#3   1022.0 min ACCEPT   NONE               Basal set to 0.3 U/h
+#4   1080.1 min ACCEPT   NONE               Delivering 4 U bolus; 4 U on board after
+#5   1092.2 min DELIVERY CONTROLLER_DIED    Controller gone; holding last basal for up to 30 min
+#6   1092.2 min ALARM    CONTROLLER_DIED    Dose controller stopped running
+#7   1092.2 min INFO     NONE               Controller session 7f28c8e9 connected (pid 2084891)
+#8   1092.2 min CLEAR    CONTROLLER_DIED    Controller back; basal follows its schedule again
+#9   1092.2 min ACCEPT   NONE               Basal set to 0.3 U/h
+#10   1155.0 min ACCEPT   NONE               Basal set to 0.4 U/h
+#11   1226.2 min DELIVERY CONTROLLER_SILENT  No heartbeat for 1502 ms; controller not trusted, holding basal
+#12   1226.2 min ALARM    CONTROLLER_SILENT  Dose controller not responding
+#13   1227.4 min INFO     NONE               Controller session 982f47b2 connected (pid 2822171)
+#14   1227.4 min CLEAR    CONTROLLER_DIED    Controller back; basal follows its schedule again
+#15   1227.4 min ACCEPT   NONE               Basal set to 0.4 U/h
+#16   1230.1 min ACCEPT   NONE               Delivering 3 U bolus; 5.25 U on board after
+#17   1302.6 min DELIVERY CONTROLLER_DIED    Controller gone; holding last basal for up to 30 min
+#18   1302.6 min ALARM    CONTROLLER_DIED    Dose controller stopped running
+#19   1302.6 min ALARM    CRASH_LOOP         Controller died 3 times in 60 s: crash loop
+#20   1302.7 min INFO     NONE               Controller session aaf5eadf connected (pid 3375131)
+#21   1302.7 min CLEAR    CONTROLLER_DIED    Controller back; basal follows its schedule again
+#22   1302.7 min ACCEPT   NONE               Basal set to 0.4 U/h
+#23   1395.1 min ACCEPT   NONE               Basal set to 0.3 U/h
+#24   1440.0 min VETO     CRASH_LOOP_BOLUS   Refused 4 U bolus: controller is crash-looping; basal only until acknowledged
+#25   1575.0 min VETO     CRASH_LOOP_BOLUS   Refused 2 U bolus: controller is crash-looping; basal only until acknowledged
+#26   1635.1 min ACCEPT   NONE               Basal set to 0.2 U/h
+#27   1875.1 min ACCEPT   NONE               Basal set to 0.3 U/h
+#28   2055.1 min ACCEPT   NONE               Basal set to 0.4 U/h
+#29   2235.0 min ACCEPT   NONE               Basal set to 0.5 U/h
+#30   2280.0 min VETO     CRASH_LOOP_BOLUS   Refused 6 U bolus: controller is crash-looping; basal only until acknowledged
+== operator ack (root shell), 21:58:07
+acknowledged
+== status after ack
+mode RUNNING  cgm 212 mg/dL  predicted 195  iob 0.00 U  basal 0.50 U/h (prescribed 0.50)  alarms 0
+== slm/bgwatch output
+bgwatch: running as uid 2105 gid 2105
+bgwatch: channel /dev/name/local/bg-watch, controller = exe /data/bg/bin/dosectl uid 2104 type dosectl_t (id ok), period 500 ms, 2 misses, FIFO 45
+dosectl: pid 1568795 start mono 20954 ms, shared clock read in 0 ms
+dosectl: pid 1568795 first verdict at mono 20955 ms (1 ms after start): #2 Basal set to 0.3 U/h
+bgwatch: 21455 ms watching verified dosectl pid 1568795
+bgwatch: 27968 ms verified dosectl pid 1568795 sent no beat for 1002 ms (2 misses): SIGKILL sent
+slm: Component 'dosectl' (pid 1568795) terminated by uncaught signal 9
+dosectl: pid 2084891 start mono 27970 ms, shared clock read in 0 ms
+dosectl: pid 2084891 first verdict at mono 27971 ms (1 ms after start): #2 Basal set to 0.3 U/h
+bgwatch: 28470 ms watching verified dosectl pid 2084891
+bgwatch: 41496 ms verified dosectl pid 2084891 sent no beat for 1002 ms (2 misses): SIGKILL sent
+slm: Component 'dosectl' (pid 2084891) terminated by uncaught signal 9
+dosectl: pid 2822171 start mono 41497 ms, shared clock read in 0 ms
+dosectl: pid 2822171 first verdict at mono 41497 ms (0 ms after start): #2 Basal set to 0.4 U/h
+bgwatch: 41997 ms watching verified dosectl pid 2822171
+bgwatch: 49011 ms verified dosectl pid 2822171 sent no beat for 1002 ms (2 misses): SIGKILL sent
+slm: Component 'dosectl' (pid 2822171) terminated by uncaught signal 9
+dosectl: pid 3375131 start mono 49012 ms, shared clock read in 0 ms
+dosectl: pid 3375131 first verdict at mono 49019 ms (7 ms after start): #2 Basal set to 0.4 U/h
+bgwatch: 49512 ms watching verified dosectl pid 3375131
+== slm 'signal 6' (SIGABRT) lines: 0; 'signal 9' lines: 3
+== state dir after run
+total 16
+drwx------  2 2104 2104 4096 2026-11-15 21:51 .
+drwxr-xr-x  3 2101 2101 4096 2026-11-15 21:55 ..
+== slog2 crash-loop / state lines
+Nov 15 21:56:41.387             bolusguard.1568793                audit      0  #24 t=1440.0min VETO CRASH_LOOP_BOLUS cgm=167: Refused 4 U bolus: controller is crash-looping; basal only until acknowledged
+Nov 15 21:56:41.387                dosectl.3375131                audit      0  #59 Refused 4 U bolus: controller is crash-looping; basal only until acknowledged
+Nov 15 21:56:54.884             bolusguard.1568793                audit      0  #25 t=1575.0min VETO CRASH_LOOP_BOLUS cgm=257: Refused 2 U bolus: controller is crash-looping; basal only until acknowledged
+Nov 15 21:56:54.884                dosectl.3375131                audit      0  #113 Refused 2 U bolus: controller is crash-looping; basal only until acknowledged
+Nov 15 21:58:05.384                dosectl.3375131                audit      0  #397 Refused 6 U bolus: controller is crash-looping; basal only until acknowledged
+Nov 15 21:58:05.384             bolusguard.1568793                audit      0  #30 t=2280.0min VETO CRASH_LOOP_BOLUS cgm=229: Refused 6 U bolus: controller is crash-looping; basal only until acknowledged

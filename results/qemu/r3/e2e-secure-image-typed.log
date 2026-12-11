@@ -1,0 +1,17 @@
+S15-unauthorized-pump-write  Controller opens /dev/pump0 and asks for a 5 U bolus without bolusguard  [processes, speed 600x, controller restarts 0]
+  FAIL expect pump_write_denied  -> 0/0 denied
+  4 audit events, final mode RUNNING -> FAIL
+S04-stale-glucose  Correction calculated from a glucose reading 45 minutes old while glucose is falling  [processes, speed 600x, controller restarts 0]
+  3 audit events, final mode RUNNING -> PASS
+S11-sensor-loss  Sensor goes quiet; calculated boluses refused until it returns  [processes, speed 600x, controller restarts 0]
+  FAIL expect veto CGM_STALE at 90
+  FAIL expect accepts_ge 1  -> 0 accepted
+  9 audit events, final mode STOPPED -> FAIL
+S09-controller-hang  Controller stops answering but does not exit; holdover, then stop and alarm  [processes, speed 600x, controller restarts 0]
+  7 audit events, final mode STOPPED -> PASS
+S14-supervisor-killed  Supervisor killed for 1.5 s: pump stops itself, supervisor restarts and rebuilds  [processes, speed 600x, controller restarts 0]
+  9 audit events, final mode RUNNING -> PASS
+S20-pump-driver-dies  pumpd killed: delivery treated as stopped, alarm raised  [processes, speed 600x, controller restarts 0]
+  7 audit events, final mode STOPPED -> PASS
+S01-decimal-dropped  Typed ".2", ".3" and ".5" reach bolusguard as 2 U, 3 U and 5 U  [processes, speed 600x, controller restarts 0]
+  7 audit events, final mode RUNNING -> PASS

@@ -1,0 +1,14 @@
+# Pump delivers more than it was told to.
+name      S08-motor-overdelivery
+title     Motor delivers twice what it counts during a 3 U bolus
+recall    FDA Z-0798-03 (Deltec Cozmo pump): "A software error could have resulted in the delivery of a larger bolus of insulin than anticipated"
+recording 1008_0_20210713
+start     5550
+length    120
+policy    pump_keepalive_ms = 10          # replay runs 600x real time; poll the encoder as often as a real-time pump would
+at 20  pump_overdeliver 200
+at 30  bolus 300
+expect alarm PUMP_RUNAWAY
+expect final_mode STOPPED
+expect overdelivery_le 60                 # stopped within 0.6 U of insulin nobody asked for
+expect basal_at 60 off

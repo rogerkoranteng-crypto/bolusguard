@@ -1,0 +1,81 @@
+  835606          0 ham                 835606
+  847896          0 ham                 847896
+  851991          0 slm                 851991
+  864282       2101 pumpd               851991
+  864283       2102 bolusguard          851991
+  864284       2103 cgmfeed             851991
+  864285       2104 dosectl             851991
+  868377          0 bgwatch             811028
+== round 1: SIGSTOP dosectl 864285 at 19:17:28
+   round 1: new dosectl pid NONE after ~10000 ms (poll 100 ms); old pid state: STOPPED       
+== round 2: SIGSTOP dosectl  at 19:17:42
+usage: kill [ -s signame | -signum | -signame ] {pid|job}...
+       kill -l [exit_status]
+   round 2: new dosectl pid NONE after ~10000 ms (poll 100 ms); old pid state: 
+== round 3: SIGSTOP dosectl  at 19:17:56
+usage: kill [ -s signame | -signum | -signame ] {pid|job}...
+       kill -l [exit_status]
+   round 3: new dosectl pid NONE after ~10000 ms (poll 100 ms); old pid state: 
+== bgwatch log
+bgwatch: HAM-broker mode, file /tmp/bgslm/dosectl.beat, period 1000 ms, 2 misses, FIFO 45
+bgwatch: 18134 ms watching dosectl pid 864285
+bgwatch: HAM entity for pid 864285: armed
+== ham -vvv log (tail)
+46.643281597s: Ham: Process Pid 12124191 died
+46.643382775s: Ham: Received process Death Pulse code 3
+46.643394816s: Ham: Process Pid 12124193 died
+46.643443215s: Ham: Received process Death Pulse code 3
+46.643452995s: Ham: Process Pid 12128288 died
+46.643768076s: Ham: Received process Death Pulse code 3
+46.643781046s: Ham: Process Pid 12124190 died
+46.746540251s: Ham: Received process Death Pulse code 3
+46.746590759s: Ham: Process Pid 12152862 died
+46.752676277s: Ham: Received process Death Pulse code 3
+46.752696536s: Ham: Process Pid 12161055 died
+46.752776816s: Ham: Received process Death Pulse code 3
+46.752784133s: Ham: Process Pid 12161057 died
+46.752827007s: Ham: Received process Death Pulse code 3
+46.752841810s: Ham: Process Pid 12165152 died
+46.753086545s: Ham: Received process Death Pulse code 3
+46.753094010s: Ham: Process Pid 12161054 died
+46.754950777s: Ham: Received process Death Pulse code 3
+46.754962008s: Ham: Process Pid 12189726 died
+46.755573834s: Ham: Received process Death Pulse code 3
+46.755608993s: Ham: Process Pid 12189727 died
+49.757464297s: Ham: Received process Death Pulse code 3
+49.757514856s: Ham: Process Pid 12206110 died
+49.759839095s: Ham: Received process Death Pulse code 3
+49.759874760s: Ham: Process Pid 12214302 died
+== slm/ham slog
+Nov 15 19:17:21.757              bolusguard.864283                audit      0  #1 t=0.0min INFO NONE cgm=-1: Supervisor started; delivery held until the controller connects
+Nov 15 19:17:21.862                 dosectl.864285                audit*     0  HAM heartbeat 1000 ms as dosectl-864285: armed
+Nov 15 19:17:21.862              bolusguard.864283                audit      0  #2 t=0.0min INFO NONE cgm=113: Controller session 8116c936 connected (pid 864285)
+Nov 15 19:17:29.942              bolusguard.864283                audit      0  #3 t=0.1min DELIVERY CONTROLLER_SILENT cgm=113: No heartbeat for 1502 ms; controller not trusted, holding basal
+Nov 15 19:17:29.942              bolusguard.864283                audit      0  #4 t=0.1min ALARM CONTROLLER_SILENT cgm=113: Dose controller not responding
+== SIGKILL bolusguard 864283
+12308508       2102 bolusguard        
+#1      0.0 min ALARM    SUPERVISOR_RESTARTED Supervisor restarted; insulin on board rebuilt from 0 pump records
+== full ham log grep
+0.000131849s: Ham: Couldn't dispatch_create: Operation not permitted
+1.220516354s: Ham: Condition Add Request: dosectl-864285/hung
+1.220527148s: Ham: Condition Added: dosectl-864285/hung
+1.220538925s: Ham: Action Add Request: dosectl-864285/hung/sigkill-hung
+1.220548473s: Ham: Action Added: dosectl-864285/hung/sigkill-hung
+1.220559612s: Ham: Action Add Request: dosectl-864285/hung/kill-hung
+1.220568040s: Ham: Action Added: dosectl-864285/hung/kill-hung
+8.008448583s: Ham: Detach Other Failed: dosectl-hb
+8.008578243s: Ham: Condition Add Request: dosectl-hb/hung
+8.008598097s: Ham: Condition Added: dosectl-hb/hung
+8.008607791s: Ham: Action Add Request: dosectl-hb/hung/sigkill
+8.008613401s: Ham: Action Added: dosectl-hb/hung/sigkill
+50.086825184s: Ham: Condition Add Request: dosectl-12308510/hung
+50.086841858s: Ham: Condition Added: dosectl-12308510/hung
+50.086863899s: Ham: Action Add Request: dosectl-12308510/hung/sigkill-hung
+50.086878962s: Ham: Action Added: dosectl-12308510/hung/sigkill-hung
+50.086907017s: Ham: Action Add Request: dosectl-12308510/hung/kill-hung
+50.086921392s: Ham: Action Added: dosectl-12308510/hung/kill-hung
+52.052811196s: Ham: Detach Other Failed: dosectl-hb
+52.052972327s: Ham: Condition Add Request: dosectl-hb/hung
+52.052981889s: Ham: Condition Added: dosectl-hb/hung
+52.052993742s: Ham: Action Add Request: dosectl-hb/hung/sigkill
+52.053003383s: Ham: Action Added: dosectl-hb/hung/sigkill

@@ -1,0 +1,62 @@
+ 1224726          0 slm                1224726
+ 1237016       2101 pumpd              1224726
+ 1237017       2102 bolusguard         1224726
+ 1237018       2103 cgmfeed            1224726
+ 1237019       2104 dosectl            1224726
+ 1237020          0 bgwatch            1224726
+-rw-r--r--  3 2104 2104 21 2026-11-15 20:53 /dev/shmem/bg-dosectl.beat
+-rw-r--r--  2 root root  6 2026-11-15 20:53 /dev/shmem/bg-t0
+== hung 1 (beat tampered by root): SIGSTOP dosectl 1237019 at 20:53:36; cgmfeed 1237018
+   root (user_root_t) wrote '1237018 999999' into the beat file
+   hung 1 (beat tampered by root): new dosectl pid 1581083 after ~700 ms; old pid 1237019 state: STATE         ; cgmfeed now 1237018 (was 1237018)
+== stage2 as 0 prio:  1196053  25r, 20:53:37
+== hung 2 (during qnxuser storm): SIGSTOP dosectl 1581083 at 20:53:49; cgmfeed 1237018
+   hung 2 (during qnxuser storm): new dosectl pid 2146331 after ~900 ms; old pid 1581083 state: STATE         ; cgmfeed now 1237018 (was 1237018)
+== hung 3 (during qnxuser storm): SIGSTOP dosectl 2146331 at 20:53:56; cgmfeed 1237018
+   hung 3 (during qnxuser storm): new dosectl pid 2785307 after ~1400 ms; old pid 2146331 state: STATE         ; cgmfeed now 1237018 (was 1237018)
+== bgwatch log (slog/stdout)
+== slm signal-9 lines
+Nov 15 20:53:37.552                    slm.1224726                 high*     0  slm: Component 'dosectl' (pid 1237019) terminated by uncaught signal 9
+Nov 15 20:53:50.579                    slm.1224726                 high      0  slm: Component 'dosectl' (pid 1581083) terminated by uncaught signal 9
+Nov 15 20:53:58.094                    slm.1224726                 high      0  slm: Component 'dosectl' (pid 2146331) terminated by uncaught signal 9
+ 1237016       2101 pumpd              RECEIVE       
+ 1237016       2101 pumpd              NANOSLEEP     
+ 1237017       2102 bolusguard         RECEIVE       
+ 1237018       2103 cgmfeed            NANOSLEEP     
+ 1237020          0 bgwatch            NANOSLEEP     
+ 2785307       2104 dosectl            NANOSLEEP     
+== after S18 (therapy clock), 20:55:38
+mode RUNNING  cgm 229 mg/dL  predicted 220  iob 0.00 U  basal 0.50 U/h (prescribed 0.50)  alarms 0x4
+events: 31 lines
+12
+mode RUNNING  cgm 229 mg/dL  predicted 220  iob 0.00 U  basal 0.50 U/h (prescribed 0.50)  alarms 0x4
+#1   1020.9 min INFO     NONE               Supervisor started; delivery held until the controller connects
+#2   1022.0 min INFO     NONE               Controller session c8c6f587 connected (pid 1237019)
+#3   1022.0 min ACCEPT   NONE               Basal set to 0.3 U/h
+#4   1080.0 min ACCEPT   NONE               Delivering 4 U bolus; 4 U on board after
+#5   1087.2 min DELIVERY CONTROLLER_DIED    Controller gone; holding last basal for up to 30 min
+#6   1087.2 min ALARM    CONTROLLER_DIED    Dose controller stopped running
+#7   1087.2 min INFO     NONE               Controller session 07a7ac34 connected (pid 1581083)
+#8   1087.2 min CLEAR    CONTROLLER_DIED    Controller back; basal follows its schedule again
+#9   1087.2 min ACCEPT   NONE               Basal set to 0.3 U/h
+#10   1155.0 min ACCEPT   NONE               Basal set to 0.4 U/h
+#11   1217.4 min DELIVERY CONTROLLER_DIED    Controller gone; holding last basal for up to 30 min
+#12   1217.4 min ALARM    CONTROLLER_DIED    Dose controller stopped running
+#13   1217.5 min INFO     NONE               Controller session 813e1929 connected (pid 2146331)
+#14   1217.5 min CLEAR    CONTROLLER_DIED    Controller back; basal follows its schedule again
+#15   1217.5 min ACCEPT   NONE               Basal set to 0.4 U/h
+#16   1230.1 min ACCEPT   NONE               Delivering 3 U bolus; 5.25 U on board after
+#17   1292.6 min DELIVERY CONTROLLER_DIED    Controller gone; holding last basal for up to 30 min
+#18   1292.6 min ALARM    CONTROLLER_DIED    Dose controller stopped running
+#19   1292.6 min ALARM    CRASH_LOOP         Controller died 3 times in 60 s: crash loop
+#20   1292.6 min INFO     NONE               Controller session 63bcfc77 connected (pid 2785307)
+#21   1292.6 min CLEAR    CONTROLLER_DIED    Controller back; basal follows its schedule again
+#22   1292.6 min ACCEPT   NONE               Basal set to 0.4 U/h
+#23   1395.0 min ACCEPT   NONE               Basal set to 0.3 U/h
+#24   1440.1 min VETO     CRASH_LOOP_BOLUS   Refused 4 U bolus: controller is crash-looping; basal only until acknowledged
+#25   1575.1 min VETO     CRASH_LOOP_BOLUS   Refused 2 U bolus: controller is crash-looping; basal only until acknowledged
+#26   1635.0 min ACCEPT   NONE               Basal set to 0.2 U/h
+#27   1875.0 min ACCEPT   NONE               Basal set to 0.3 U/h
+#28   2055.0 min ACCEPT   NONE               Basal set to 0.4 U/h
+#29   2235.1 min ACCEPT   NONE               Basal set to 0.5 U/h
+#30   2280.1 min VETO     CRASH_LOOP_BOLUS   Refused 6 U bolus: controller is crash-looping; basal only until acknowledged

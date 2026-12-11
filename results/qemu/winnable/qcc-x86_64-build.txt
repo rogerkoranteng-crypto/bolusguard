@@ -1,0 +1,3 @@
+[ 47%] Building CXX object CMakeFiles/bg-fuzz.dir/src/apps/fuzz_main.cpp.o
+[100%] Linking CXX executable bg-fuzz
+[100%] Built target bg-fuzz

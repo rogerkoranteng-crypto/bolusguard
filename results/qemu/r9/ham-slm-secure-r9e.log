@@ -1,0 +1,42 @@
+== Sun Nov 15 04:03:01 PM UTC 2026 host uptime:  16:03:01 up 1 day,  4:42,  1 user,  load average: 1.34, 4.76, 7.48
+== secure -P 21 image built from commit 5c680b3 (tools/make_secure_image_host.sh, fresh dir r9e)
+/proc/ham
+== running (pid uid type name)
+ 1196054          0 ham               
+ 1208344          0 ham               
+ 1220631          0 slm               
+ 1232922       2101 pumpd             
+ 1232923       2102 bolusguard        
+ 1232924       2103 cgmfeed           
+ 1232925       2104 dosectl           
+== SIGSTOP dosectl 1232925 (hung) at Sun Nov 15 16:03:07 UTC 2026
+== after 7 s (Sun Nov 15 16:03:14 UTC 2026)
+ 1232925       2104 dosectl            STOPPED       
+Nov 15 16:03:02.091             bolusguard.1232923                audit      0  #1 t=0.0min INFO NONE cgm=-1: Supervisor started; delivery held until the controller connects
+Nov 15 16:03:02.193                dosectl.1232925                audit*     0  HAM heartbeat 1000 ms as dosectl-1232925: armed
+Nov 15 16:03:02.193             bolusguard.1232923                audit      0  #2 t=0.0min INFO NONE cgm=113: Controller session 8d9ac508 connected (pid 1232925)
+Nov 15 16:03:08.501             bolusguard.1232923                audit      0  #3 t=0.1min DELIVERY CONTROLLER_SILENT cgm=113: No heartbeat for 1501 ms; controller not trusted, holding basal
+Nov 15 16:03:08.501             bolusguard.1232923                audit      0  #4 t=0.1min ALARM CONTROLLER_SILENT cgm=113: Dose controller not responding
+== SIGKILL bolusguard 1232923 at Sun Nov 15 16:03:14 UTC 2026
+== after 4 s
+ 1441819       2102 bolusguard        
+mode RUNNING  cgm 113 mg/dL  predicted 113  iob 0.00 U  basal 0.00 U/h (prescribed 0.00)  alarms 0
+#1      0.0 min ALARM    SUPERVISOR_RESTARTED Supervisor restarted; insulin on board rebuilt from 0 pump records
+== HAM entities
+dosectl-1232925
+dosectl-1441821
+== slog
+Nov 15 16:03:02.091             bolusguard.1232923                audit      0  #1 t=0.0min INFO NONE cgm=-1: Supervisor started; delivery held until the controller connects
+Nov 15 16:03:02.193                dosectl.1232925                audit*     0  HAM heartbeat 1000 ms as dosectl-1232925: armed
+Nov 15 16:03:02.193             bolusguard.1232923                audit      0  #2 t=0.0min INFO NONE cgm=113: Controller session 8d9ac508 connected (pid 1232925)
+Nov 15 16:03:08.501             bolusguard.1232923                audit      0  #3 t=0.1min DELIVERY CONTROLLER_SILENT cgm=113: No heartbeat for 1501 ms; controller not trusted, holding basal
+Nov 15 16:03:08.501             bolusguard.1232923                audit      0  #4 t=0.1min ALARM CONTROLLER_SILENT cgm=113: Dose controller not responding
+Nov 15 16:03:14.236             bolusguard.1441819                audit      0  supervising (prio 50, speed 1, restarted)
+Nov 15 16:03:14.236             bolusguard.1441819                audit      0  #1 t=0.0min ALARM SUPERVISOR_RESTARTED cgm=-1: Supervisor restarted; insulin on board rebuilt from 0 pump records
+Nov 15 16:03:14.337                dosectl.1441821                audit*     0  HAM heartbeat 1000 ms as dosectl-1441821: armed
+Nov 15 16:03:14.337             bolusguard.1441819                audit      0  #2 t=0.0min INFO NONE cgm=113: Controller session 617e4278 connected (pid 1441821)
+== qnxuser (uid 1000, real ssh login) HAM probe while HAM and slm run
+entity: dosectl-1441821
+== root after probe: entities
+dosectl-1232925
+dosectl-1441821

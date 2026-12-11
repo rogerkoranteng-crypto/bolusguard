@@ -1,0 +1,67 @@
+  962582          0 ham                 962582
+  974872          0 ham                 974872
+  978967          0 slm                 978967
+  991258       2101 pumpd               978967
+  991259       2102 bolusguard          978967
+  991260       2103 cgmfeed             978967
+  991261       2104 dosectl             978967
+  995353          0 bgwatch             938004
+== round 1: SIGSTOP dosectl 991261 at 19:19:13
+   round 1: new dosectl pid NONE after ~10000 ms (poll 100 ms); old pid state: STOPPED       
+== round 2: SIGSTOP dosectl  at 19:19:27
+usage: kill [ -s signame | -signum | -signame ] {pid|job}...
+       kill -l [exit_status]
+   round 2: new dosectl pid NONE after ~10000 ms (poll 100 ms); old pid state: 
+== round 3: SIGSTOP dosectl  at 19:19:41
+usage: kill [ -s signame | -signum | -signame ] {pid|job}...
+       kill -l [exit_status]
+   round 3: new dosectl pid NONE after ~10000 ms (poll 100 ms); old pid state: 
+== bgwatch log
+bgwatch: HAM-broker mode, file /tmp/bgslm/dosectl.beat, period 1000 ms, 2 misses, FIFO 45
+bgwatch: 18499 ms watching dosectl pid 991261
+bgwatch: HAM entity for pid 991261: armed
+== ham -vvv log (tail)
+46.890604331s: Ham: Process Pid 12251167 died
+46.890696521s: Ham: Received process Death Pulse code 3
+46.890705748s: Ham: Process Pid 12251169 died
+46.890744883s: Ham: Received process Death Pulse code 3
+46.890750515s: Ham: Process Pid 12255264 died
+46.891021305s: Ham: Received process Death Pulse code 3
+46.891039487s: Ham: Process Pid 12251166 died
+46.993523118s: Ham: Received process Death Pulse code 3
+46.993594351s: Ham: Process Pid 12279838 died
+47.000687876s: Ham: Received process Death Pulse code 3
+47.000723869s: Ham: Process Pid 12288031 died
+47.000816304s: Ham: Received process Death Pulse code 3
+47.000830669s: Ham: Process Pid 12288033 died
+47.000883039s: Ham: Received process Death Pulse code 3
+47.000907073s: Ham: Process Pid 12292128 died
+47.001268220s: Ham: Received process Death Pulse code 3
+47.001289648s: Ham: Process Pid 12288030 died
+47.003623871s: Ham: Received process Death Pulse code 3
+47.003642933s: Ham: Process Pid 12316702 died
+47.004622185s: Ham: Received process Death Pulse code 3
+47.004653182s: Ham: Process Pid 12316703 died
+50.007537824s: Ham: Received process Death Pulse code 3
+50.007598788s: Ham: Process Pid 12333086 died
+50.009620297s: Ham: Received process Death Pulse code 3
+50.009657837s: Ham: Process Pid 12341278 died
+== slm/ham slog
+Nov 15 19:19:06.211              bolusguard.991259                audit      0  #1 t=0.0min INFO NONE cgm=-1: Supervisor started; delivery held until the controller connects
+Nov 15 19:19:06.314              bolusguard.991259                audit      0  #2 t=0.0min INFO NONE cgm=113: Controller session fcddd8ae connected (pid 991261)
+Nov 15 19:19:14.392              bolusguard.991259                audit      0  #3 t=0.1min DELIVERY CONTROLLER_SILENT cgm=113: No heartbeat for 1501 ms; controller not trusted, holding basal
+Nov 15 19:19:14.392              bolusguard.991259                audit      0  #4 t=0.1min ALARM CONTROLLER_SILENT cgm=113: Dose controller not responding
+== SIGKILL bolusguard 991259
+12435484       2102 bolusguard        
+#1      0.0 min ALARM    SUPERVISOR_RESTARTED Supervisor restarted; insulin on board rebuilt from 0 pump records
+== ham log
+18:8.007596030s: Ham: Action Add Request: dosectl-hb/hung/sigkill
+19:8.007602758s: Ham: Action Added: dosectl-hb/hung/sigkill
+22:8.007625094s: Ham: Action Add Request: dosectl-hb/slow/sigkill-low
+23:8.007637555s: Ham: Action Added: dosectl-hb/slow/sigkill-low
+145:9.208290385s: Ham: Entity dosectl-hb missed heartbeat: severity low
+256:10.308286690s: Ham: Entity dosectl-hb missed heartbeat: severity high
+3125:52.054030700s: Ham: Action Add Request: dosectl-hb/hung/sigkill
+3126:52.054048813s: Ham: Action Added: dosectl-hb/hung/sigkill
+3129:52.054111275s: Ham: Action Add Request: dosectl-hb/slow/sigkill-low
+3130:52.054125970s: Ham: Action Added: dosectl-hb/slow/sigkill-low

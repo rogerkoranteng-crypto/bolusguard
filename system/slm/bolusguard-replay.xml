@@ -1,0 +1,48 @@
+<!-- Replay demo: the same processes as bolusguard.xml, but the day runs at 600x (24 h in about 2.4 min)
+     from minute 1020 of the S18 clean day, so a hung controller, a crash loop and an acknowledgement
+     all fit in a few minutes. tools/demo_start_qnx.sh stops the boot stack and starts this one.
+     Not for a device: the speed and scenario options exist only for replay. -->
+<SLM:system>
+  <SLM:component name="pumpd">
+    <SLM:command>/data/bg/bin/pumpd</SLM:command>
+    <SLM:args>--prio 55 --deadman-ms 1000 --t0-file /data/bg/run/bg-t0 --speed 600 --start-min 1020 --user 2101:2101 --pump-owner 2101:2100</SLM:args>
+    <SLM:type>pumpd_t</SLM:type>
+    <SLM:priority>55f</SLM:priority>
+    <SLM:repair backoff="0">restart</SLM:repair>
+    <SLM:waitfor wait="pathname">/dev/pump0</SLM:waitfor>
+  </SLM:component>
+  <SLM:component name="bolusguard">
+    <SLM:depend>pumpd</SLM:depend>
+    <SLM:command>/data/bg/bin/bolusguard</SLM:command>
+    <SLM:args>--policy /data/bg/data/profiles/1001_0_20210730.prof --t0-file /data/bg/run/bg-t0 --speed 600 --start-min 1020 --prio 50 --user 2102:2100</SLM:args>
+    <SLM:type>bolusguard_t</SLM:type>
+    <SLM:priority>50f</SLM:priority>
+    <SLM:repair backoff="0">restart</SLM:repair>
+    <SLM:waitfor wait="pathname">/dev/name/local/bolusguard</SLM:waitfor>
+  </SLM:component>
+  <SLM:component name="cgmfeed">
+    <SLM:depend>bolusguard</SLM:depend>
+    <SLM:command>/data/bg/bin/cgmfeed</SLM:command>
+    <SLM:args>--recording /data/bg/data/replay/1001_0_20210730.csv --scenario /data/bg/scenarios/S18-clean-day.scn --t0-file /data/bg/run/bg-t0 --speed 600 --start-min 1020 --prio 40 --user 2103:2103</SLM:args>
+    <SLM:type>cgmfeed_t</SLM:type>
+    <SLM:priority>40f</SLM:priority>
+    <SLM:repair backoff="0">restart</SLM:repair>
+  </SLM:component>
+  <SLM:component name="dosectl">
+    <SLM:depend>bolusguard</SLM:depend>
+    <SLM:command>/data/bg/bin/dosectl</SLM:command>
+    <SLM:args>--scenario /data/bg/scenarios/S18-clean-day.scn --recording /data/bg/data/replay/1001_0_20210730.csv --profile /data/bg/data/profiles/1001_0_20210730.prof --t0-file /data/bg/run/bg-t0 --speed 600 --start-min 1020 --beat-name bg-watch --user 2104:2104</SLM:args>
+    <SLM:type>dosectl_t</SLM:type>
+    <SLM:priority>30f</SLM:priority>
+    <SLM:repair backoff="0">restart</SLM:repair>
+  </SLM:component>
+  <!-- Hung-controller watchdog, as in bolusguard.xml. -->
+  <SLM:component name="bgwatch">
+    <SLM:depend>bolusguard</SLM:depend>
+    <SLM:command>/data/bg/bin/bgwatch</SLM:command>
+    <SLM:args>--name bg-watch --exe /data/bg/bin/dosectl --uid 2104 --type dosectl_t --period-ms 500 --misses 2 --prio 45 --user 2105:2105</SLM:args>
+    <SLM:type>bgwatch_t</SLM:type>
+    <SLM:priority>45f</SLM:priority>
+    <SLM:repair backoff="0">restart</SLM:repair>
+  </SLM:component>
+</SLM:system>

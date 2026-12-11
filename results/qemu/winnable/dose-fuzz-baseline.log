@@ -1,0 +1,33 @@
+# bg-fuzz --baseline in the QNX 8.0 VM (x86_64 QEMU, secure image), run as qnxuser, 2026-12-11T15:20Z
+# binary: qcc x86_64 build of this tree (results/qemu/winnable/qcc-x86_64-build.txt), md5 0f332255830f8378e88b4b4ea5206f4c
+QNX 8.0.0 x86pc
+$ cd /data/bg; /tmp/bg-fuzz --data data --n 100000 --baseline 1
+bg-fuzz: 100000 mistyped doses, 11 patient profiles, seed 1
+  entry slip                               doses  refused  through
+  leading point dropped (Z-0591-2024)      20186    19825      361
+  comma ignored (Z-2016-2025)              19163    19137       26
+  digit doubled (Z-0132-2026)              20261    20261        0
+  point one place right (x10)              20276    20160      116
+  point two places right (x100)            20114    20114        0
+  the right doses (control)               100000        0   100000
+  refused by rule: CALC_DISAGREES 147, MAX_BOLUS 86654, PROJECTED_LOW 12696
+  let through: largest 1.00 U (10x its right dose), lowest projection 70 mg/dL
+result: 99497 of 100000 mistyped doses refused, 503 let through; 100000 of 100000 right doses accepted
+baseline: the same slips, fixed limits only (projection and calculator check off)
+  entry slip                               doses  refused  through
+  leading point dropped (Z-0591-2024)      20186     9593    10593
+  comma ignored (Z-2016-2025)              19163    18334      829
+  digit doubled (Z-0132-2026)              20261    20261        0
+  point one place right (x10)              20276    18496     1780
+  point two places right (x100)            20114    19970      144
+  let through and projecting under the floor: 12843 (under 40 mg/dL: 11970)
+baseline result: 86654 of 100000 refused, 13346 let through; bolusguard let through 503
+bg-fuzz: 100000 malformed command messages, seed 1
+  corruption                                msgs  refused  through
+  1-8 bits flipped                         20198    20198        0
+  wrong length (0-200 bytes)               19692    19692        0
+  56 random bytes                          19835    19835        0
+  field out of range, valid CRC            20254    20254        0
+  wrong type or version, valid CRC         20021    20021        0
+result: 100000 of 100000 malformed messages refused, 0 let through
+exit 0

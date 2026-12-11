@@ -1,0 +1,9 @@
+== Sun Nov 15 04:06:17 PM UTC 2026 host uptime:  16:06:17 up 1 day,  4:46,  1 user,  load average: 3.79, 3.96, 6.60
+uid=1000(qnxuser) gid=1000(qnxuser) groups=1000(qnxuser)
+== qnxuser storm starts first: 4 x SCHED_FIFO 20 for 60 s (Sun Nov 15 04:06:17 PM UTC 2026)
+== S18 starts (Sun Nov 15 04:06:20 PM UTC 2026)
+== S18 done (Sun Nov 15 04:06:23 PM UTC 2026)
+== on -T bg_harness_t bg-e2e --users yes --typed, secure -P 21 IFS (tools/make_secure_image_host.sh), single boot, Sun Nov 15 04:06:20 PM UTC 2026
+=== S18-clean-day.scn
+Connection timed out during banner exchange
+== done Sun Nov 15 04:06:23 PM UTC 2026

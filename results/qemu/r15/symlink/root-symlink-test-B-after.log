@@ -1,0 +1,8 @@
+ 3391510 dosectl-test      
+total 16
+drwx------  2 2104 2104 4096 2026-11-15 22:00 .
+drwxr-xr-x  4 2101 2101 4096 2026-11-15 22:00 ..
+lrwxrwxrwx  1 root root   11 2026-11-15 22:00 dosectl.crashloop -> /etc/passwd
+lrwxrwxrwx  1 root root   50 2026-11-15 22:00 dosectl.report -> /data/bg/system/slm/bolusguard-slm-qemu-secure.xml
+== B targets: 1988726636 573 /etc/passwd | 958535422 3989 /data/bg/system/slm/bolusguard-slm-qemu-secure.xml
+dosectl: pid 3391510 start mono 149609 ms, shared clock read in 0 ms

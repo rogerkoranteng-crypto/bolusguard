@@ -1,0 +1,32 @@
+# Cold boots of fresh secure images (tools/make_secure_image_host.sh) while the HOST runs 24 busy loops
+# (22-core host, other VMs running). /dev/pump0, bgprobe events and pumpd's slog2 lines, 8 s after ssh answers.
+# Copied from the terminal of the run on 2026-12-11; same image as results/qemu/ci.
+== fb3, first boot, 24 host busy loops
+mode STOPPED  cgm 113 mg/dL  predicted 113  iob 0.00 U  basal 0.00 U/h (prescribed 0.30)  alarms 0x48
+#4      0.1 min ALARM    PUMP_DEADMAN       Pump stopped itself: no refresh from bolusguard in time
+#5      0.1 min DELIVERY PUMP_DEADMAN       Pump had stopped on its own; delivery stays stopped
+#6      0.1 min ALARM    PUMP_DEADMAN       Insulin delivery stopped; clinician must check the patient and acknowledge
+motor      stopped
+dead-man   TRIPPED
+stall trips 1, worst motor-tick gap 67 ms, watchdog worst late 66 ms
+Dec 11 16:43:48.344                   pumpd.385043                audit      0  /dev/pump0 ready (dead-man 1000 ms, stall watchdog on, prio 100, 20 ms)
+Dec 11 16:43:54.052                   pumpd.385043                audit      0  stall watchdog: motor tick silent for 25 ms, motor stopped
+== fb4, first boot, 24 host busy loops
+mode STOPPED  cgm 113 mg/dL  predicted 113  iob 0.00 U  basal 0.00 U/h (prescribed 0.30)  alarms 0x48
+motor      stopped
+dead-man   TRIPPED
+stall trips 1, worst motor-tick gap 33 ms, watchdog worst late 7 ms
+Dec 11 16:44:43.181                   pumpd.385043                audit      0  stall watchdog: motor tick silent for 25 ms, motor stopped
+== fb3, second boot (not a first boot), 24 host busy loops
+mode STOPPED  cgm 113 mg/dL  predicted 113  iob 0.00 U  basal 0.00 U/h (prescribed 0.30)  alarms 0x48
+stall trips 1, worst motor-tick gap 36 ms, watchdog worst late 9 ms
+Dec 11 16:45:33.403                   pumpd.385045                audit      0  stall watchdog: motor tick silent for 25 ms, motor stopped
+== fb3, third boot, 24 host busy loops
+mode RUNNING  cgm 113 mg/dL  predicted 113  iob 0.00 U  basal 0.30 U/h (prescribed 0.30)  alarms 0
+stall trips 0, worst motor-tick gap 18 ms, watchdog worst late 15 ms
+== fb1, first boot, idle host: RUNNING, stall trips 0, worst gap 6 ms
+== fb2, first boot, 10 host busy loops: RUNNING, stall trips 0, worst gap 13 ms
+# Reading: every stop is pumpd's 20 ms stall watchdog (tick silent 25 ms), 5-7 s after pumpd starts, once the
+# start order (pumpd -> bolusguard attached -> controller -> basal) has completed normally. It happens on
+# non-first boots too and only with the host oversubscribed: a vCPU descheduled by the host. The latch
+# (motor stopped, delivery locked until a clinician acknowledges) is the designed response.

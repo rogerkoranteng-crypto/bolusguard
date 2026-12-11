@@ -1,0 +1,44 @@
+QNX [host] 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+       1 procnto-smp-instr -P 21 -mr -d 0777 -u 0777 
+== bolusguard
+before: controller session 585da01f, alarms 0
+t=0.0 ms   SIGKILL controller pid 15425560
+t=1.1 ms   bolusguard raised CONTROLLER_LOST (alarms 0x2)
+RESULT controller_lost_ms=1.1 polls=2
+before: controller session f5a61199, alarms 0
+t=0.0 ms   SIGKILL controller pid 15536152
+t=1.4 ms   bolusguard raised CONTROLLER_LOST (alarms 0x2)
+RESULT controller_lost_ms=1.4 polls=2
+before: controller session 930b4107, alarms 0
+t=0.0 ms   SIGKILL controller pid 15646744
+t=1.9 ms   bolusguard raised CONTROLLER_LOST (alarms 0x6)
+RESULT controller_lost_ms=1.9 polls=2
+before: controller session 306db283, alarms 0x4
+t=0.0 ms   SIGKILL controller pid 15757336
+t=1.8 ms   bolusguard raised CONTROLLER_LOST (alarms 0x6)
+RESULT controller_lost_ms=1.8 polls=2
+before: controller session f3219b8f, alarms 0x4
+t=0.0 ms   SIGKILL controller pid 17473560
+t=1.2 ms   bolusguard raised CONTROLLER_LOST (alarms 0x6)
+RESULT controller_lost_ms=1.2 polls=2
+== bolusguard-nopulse
+before: controller session c27766a1, alarms 0
+t=0.0 ms   SIGKILL controller pid 19558424
+t=1486.2 ms   bolusguard raised CONTROLLER_LOST (alarms 0x2)
+RESULT controller_lost_ms=1486.2 polls=737
+before: controller session 5fd84c1c, alarms 0
+t=0.0 ms   SIGKILL controller pid 19669016
+t=1486.4 ms   bolusguard raised CONTROLLER_LOST (alarms 0x2)
+RESULT controller_lost_ms=1486.4 polls=738
+before: controller session fd3df256, alarms 0
+t=0.0 ms   SIGKILL controller pid 19779608
+t=1489.1 ms   bolusguard raised CONTROLLER_LOST (alarms 0x2)
+RESULT controller_lost_ms=1489.1 polls=743
+before: controller session 9a873984, alarms 0
+t=0.0 ms   SIGKILL controller pid 19890200
+t=1488.3 ms   bolusguard raised CONTROLLER_LOST (alarms 0x2)
+RESULT controller_lost_ms=1488.3 polls=742
+before: controller session 37e84ffc, alarms 0
+t=0.0 ms   SIGKILL controller pid 20000792
+t=1487.8 ms   bolusguard raised CONTROLLER_LOST (alarms 0x2)
+RESULT controller_lost_ms=1487.8 polls=740

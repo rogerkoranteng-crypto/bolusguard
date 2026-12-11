@@ -1,0 +1,16 @@
+r17, 2026-12-10, recording take 1 of the supervision scene (submission/raw/s4_take1.*), secure -P 21 image.
+Sequence: slm start 06:04:13; SIGKILL bolusguard 06:04:16 (slm restart ~300 ms); SIGSTOP dosectl 06:04:20
+(bgwatch kill + new pid ~1.1 s); qnxuser 4 x FIFO 19 storm from ~06:04:27 for 20 s; host load average ~39.
+bgprobe events afterwards (copied from the root ssh session):
+#10   1230.1 min ACCEPT   NONE               Delivering 3 U bolus; 5.25 U on board after
+#11   1273.1 min ALARM    PUMP_DEADMAN       Pump stopped itself: no refresh from bolusguard in time
+#12   1273.1 min DELIVERY PUMP_DEADMAN       Pump had stopped on its own; delivery stays stopped
+#13   1273.1 min ALARM    PUMP_DEADMAN       Insulin delivery stopped; clinician must check the patient and acknowledge
+#15   1440.1 min VETO     DELIVERY_LOCKED    Refused 4 U bolus: delivery is stopped until acknowledged
+1273.1 min = 06:04:38 (inside the storm). The pump failed safe (stopped, alarm), but it is a stop the
+design should not need: pumpd 55f and bolusguard 50f were above the storm (pidin after: 55f/100f, 50f).
+Repeats on fresh boots, same image: kill-1.log (kill + storm), killhang-1.log, killhang-2.log (kill + hang +
+storm), and the final take 3 recording: no PUMP_DEADMAN in any (4 of 4 clean).
+Not proven: the cause. Candidates: host vCPU descheduling at load ~39 (1000 ms dead-man), or demand paging of the
+freshly restarted bolusguard while the disk driver (<= 19) is starved (bolusguard and pumpd do not mlockall;
+bgwatch does). Next: mlockall in bolusguard/pumpd (+ mem_lock in their secpol types), then repeat 10x.

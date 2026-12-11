@@ -1,0 +1,18 @@
+# order: S04 S11 S09 S14 S20 S15 S01 (summary lines only)
+  3 audit events, final mode RUNNING -> PASS
+exit=0
+  6 audit events, final mode RUNNING -> PASS
+exit=0
+  7 audit events, final mode STOPPED -> PASS
+exit=0
+  9 audit events, final mode RUNNING -> PASS
+exit=0
+  7 audit events, final mode STOPPED -> PASS
+exit=0
+  FAIL expect pump_write_denied  -> 0/0 denied
+  3 audit events, final mode RUNNING -> FAIL
+exit=1
+  7 audit events, final mode RUNNING -> PASS
+exit=0
+
+[exited with code 0]

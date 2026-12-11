@@ -1,0 +1,66 @@
+  827414          0 ham                 827414
+  839704          0 ham                 839704
+  843799          0 slm                 843799
+  856090       2101 pumpd               843799
+  856091       2102 bolusguard          843799
+  856092       2103 cgmfeed             843799
+  856093       2104 dosectl             843799
+  856094          0 bgwatch             843799
+== round 1: SIGSTOP dosectl 856093 at 19:23:00
+   round 1: new dosectl pid 1347613 after ~1200 ms (poll 100 ms); old pid state: STATE         
+== round 2: SIGSTOP dosectl 1347613 at 19:23:05
+   round 2: new dosectl pid 1933341 after ~1300 ms (poll 100 ms); old pid state: STATE         
+== round 3: SIGSTOP dosectl 1933341 at 19:23:09
+   round 3: new dosectl pid 2498589 after ~1300 ms (poll 100 ms); old pid state: STATE         
+== bgwatch log
+== ham -vvv log (tail)
+19.319682510s: Ham: Received heartbeat from Entity dosectl-2498589
+19.419675924s: Ham: Received heartbeat from Entity dosectl-2498589
+19.519679089s: Ham: Received heartbeat from Entity dosectl-2498589
+19.619682929s: Ham: Received heartbeat from Entity dosectl-2498589
+19.719687538s: Ham: Received heartbeat from Entity dosectl-2498589
+19.819694801s: Ham: Received heartbeat from Entity dosectl-2498589
+19.919679239s: Ham: Received heartbeat from Entity dosectl-2498589
+20.019687164s: Ham: Received heartbeat from Entity dosectl-2498589
+20.119688801s: Ham: Entity dosectl-1933341 missed heartbeat: severity high
+20.119854274s: Ham: Received heartbeat from Entity dosectl-2498589
+20.219678878s: Ham: Received heartbeat from Entity dosectl-2498589
+20.319687127s: Ham: Received heartbeat from Entity dosectl-2498589
+20.419691972s: Ham: Received heartbeat from Entity dosectl-2498589
+20.519691586s: Ham: Received heartbeat from Entity dosectl-2498589
+20.619688300s: Ham: Received heartbeat from Entity dosectl-2498589
+20.719694870s: Ham: Received heartbeat from Entity dosectl-2498589
+20.819688278s: Ham: Received heartbeat from Entity dosectl-2498589
+20.919687261s: Ham: Received heartbeat from Entity dosectl-2498589
+21.019686928s: Ham: Received heartbeat from Entity dosectl-2498589
+21.119696706s: Ham: Received heartbeat from Entity dosectl-2498589
+21.219689367s: Ham: Received heartbeat from Entity dosectl-2498589
+21.275905778s: Ham: Received process Death Pulse code 3
+21.275966216s: Ham: Process Pid 2547737 died
+21.278411027s: Ham: Received process Death Pulse code 3
+21.278439842s: Ham: Process Pid 2555929 died
+== slm/ham slog
+Nov 15 19:23:06.519                     slm.843799                 high      0  slm: Component 'dosectl' (pid 1347613) terminated by uncaught signal 9
+Nov 15 19:23:06.524                dosectl.1933341                audit*     0  HAM heartbeat 1000 ms as dosectl-1933341: armed
+Nov 15 19:23:06.524              bolusguard.856091                audit      0  #9 t=0.2min INFO NONE cgm=113: Controller session 722e2869 connected (pid 1933341)
+Nov 15 19:23:06.524              bolusguard.856091                audit      0  #10 t=0.2min CLEAR CONTROLLER_DIED cgm=113: Controller back; basal follows its schedule again
+Nov 15 19:23:11.028              bolusguard.856091                audit      0  controller session 722e2869 gone (connection closed)
+Nov 15 19:23:11.028              bolusguard.856091                audit      0  #11 t=0.3min DELIVERY CONTROLLER_DIED cgm=113: Controller gone; holding last basal for up to 30 min
+Nov 15 19:23:11.028              bolusguard.856091                audit      0  #12 t=0.3min ALARM CONTROLLER_DIED cgm=113: Dose controller stopped running
+Nov 15 19:23:11.028              bolusguard.856091                audit      0  #13 t=0.3min ALARM CRASH_LOOP cgm=113: Controller died 3 times in 60 s: crash loop
+Nov 15 19:23:11.028                     slm.843799                 high      0  slm: Component 'dosectl' (pid 1933341) terminated by uncaught signal 9
+Nov 15 19:23:11.031                dosectl.2498589                audit*     0  HAM heartbeat 1000 ms as dosectl-2498589: armed
+Nov 15 19:23:11.031              bolusguard.856091                audit      0  #14 t=0.3min INFO NONE cgm=113: Controller session ebc49a0d connected (pid 2498589)
+Nov 15 19:23:11.031              bolusguard.856091                audit      0  #15 t=0.3min CLEAR CONTROLLER_DIED cgm=113: Controller back; basal follows its schedule again
+== SIGKILL bolusguard 856091
+ 2654235       2102 bolusguard        
+#1      0.0 min ALARM    SUPERVISOR_RESTARTED Supervisor restarted; insulin on board rebuilt from 0 pump records
+== slm log
+slm: Component 'dosectl' (pid 1347613) terminated by uncaught signal 9
+bgwatch: 25429 ms watching dosectl pid 1933341
+bgwatch: 29437 ms dosectl pid 1933341 silent 1002 ms (2 misses): SIGKILL sent
+slm: Component 'dosectl' (pid 1933341) terminated by uncaught signal 9
+bgwatch: 29938 ms watching dosectl pid 2498589
+slm: Component 'bolusguard' (pid 856091) terminated by uncaught signal 9
+bgwatch: kill mode, file /tmp/bgslm/dosectl.beat, period 500 ms, 2 misses, FIFO 45
+bgwatch: 33387 ms watching dosectl pid 2654237

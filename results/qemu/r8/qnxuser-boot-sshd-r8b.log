@@ -1,0 +1,16 @@
+== Sun Nov 15 03:20:41 PM UTC 2026 ifs-r8b.bin (sshd_t setuid:1000-1006 now nonroot), login via the BOOT sshd on 2245
+     pid        uid name              
+  315406         47 sshd              
+uid=1000(qnxuser) gid=1000(qnxuser) groups=1000(qnxuser)
+-- prio 63
+bgload: SCHED_FIFO 63 not granted
+rc=0
+-- prio 22
+bgload: SCHED_FIFO 22 not granted
+rc=0
+-- prio 21
+bgload: SCHED_FIFO 21 not granted
+rc=0
+-- prio 20
+rc=0
+ssh_rc=0

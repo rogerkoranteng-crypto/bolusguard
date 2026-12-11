@@ -1,0 +1,23 @@
+== types
+  860181 pumpd              Nov 14 18:36
+  860181 pumpd              Nov 14 18:36
+  876566 bolusguard         Nov 14 18:36
+  892951 cgmfeed            Nov 14 18:36
+  892952 dosectl            Nov 14 18:36
+== pump
+motor      enabled
+basal      0.50 U/h
+bolus left 0.00 U
+delivered  0.000 U
+reservoir  200 U
+dead-man   ok
+writer     bolusguard attached
+stall trips 0, worst motor-tick gap 7 ms, watchdog worst late 3 ms
+mode RUNNING  cgm 113 mg/dL  predicted 113  iob 0.00 U  basal 0.50 U/h (prescribed 0.50)  alarms 0
+mode RUNNING  cgm 113 mg/dL  predicted 113  iob 0.00 U  basal 0.50 U/h (prescribed 0.50)  alarms 0
+#1      0.0 min INFO     NONE               Supervisor started; delivery held until the controller connects
+#2      0.0 min INFO     NONE               Controller session af3f4708 connected (pid 892952)
+#3      0.0 min ACCEPT   NONE               Basal set to 0.3 U/h
+#4      0.1 min ACCEPT   NONE               Basal set to 0.5 U/h
+== dosectl report
+Nov 14 18:36:41.809                 dosectl.892952                audit      0  direct pump write refused at open: Operation not permitted

@@ -1,0 +1,19 @@
+PASS  qcc x86_64 builds, 0 warnings
+PASS  qcc aarch64le builds, 0 warnings
+PASS  boot stack running, no motor stop since boot (a stall-watchdog stop here means the host starved the VM: see BUILD.md)
+PASS  every fault scenario passes
+PASS  qnxuser cannot write /dev/pump0 or take FIFO 21
+PASS  recall board, shipped: 12 of 14 refused, 0 runs failed
+PASS  recall board, no projection: runs fail
+PASS  pump:command: shipped pumpd refuses root
+PASS  pump:command: without it, root starts a bolus
+PASS  slm: bolusguard back before the 1 s dead-man, motor never stopped
+PASS  no slm: dead-man stops the motor within 1 s
+PASS  no dead-man: motor still running 10 s after the supervisor died
+PASS  slm repeat: every kill back, motor never stopped
+PASS  fixed priority: shipped keeps the pump running under a FIFO-20 spin
+PASS  fixed priority: without it the dead-man trips
+PASS  disconnect pulse: controller loss seen in under 10 ms
+PASS  disconnect pulse: without it, over 1 s
+PASS  -P 21: qnxuser refused FIFO 63, motor untouched
+PASS  no cap: qnxuser FIFO 63 stalls the motor tick

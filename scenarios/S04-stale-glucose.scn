@@ -1,0 +1,11 @@
+# Calculator uses an old glucose value.
+name      S04-stale-glucose
+title     Correction calculated from a glucose reading 45 minutes old while glucose is falling
+recall    FDA Z-1553-2020 (Class II, Omnipod DASH PDM): "may suggest an inaccurate bolus amount based on a blood glucose value that is more than 10 minutes old"
+recording 1003_0_20210831
+start     150
+length    240
+calc_fault stale_bg
+at 75  calc_bolus 0                       # glucose now 290, the calculator uses 364 from 45 min ago
+expect veto BG_INPUT_STALE at 75
+expect boluses_delivered 0

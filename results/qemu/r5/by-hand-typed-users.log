@@ -1,0 +1,24 @@
+== /tmp/hand/bolusguard.out
+== /tmp/hand/cgmfeed.out
+== /tmp/hand/dosectl.out
+== /tmp/hand/pumpd.out
+total 0
+-rw-r--r--  1 root root   0 2026-11-14 19:16 bolusguard.out
+-rw-r--r--  1 root root   0 2026-11-14 19:16 cgmfeed.out
+-rw-r--r--  1 root root   0 2026-11-14 19:16 dosectl.out
+-rw-r--r--  1 root root 432 2026-11-14 19:16 p.prof
+-rw-r--r--  1 root root   0 2026-11-14 19:16 pumpd.out
+mode STARTING  cgm -1 mg/dL  predicted -1  iob 0.00 U  basal 0.00 U/h (prescribed 0.00)  alarms 0
+Nov 14 19:16:18.748                   pumpd.811029                audit*     0  secpol_transition_type failed (1); no security policy in force?
+Nov 14 19:16:18.748                   pumpd.811029                audit      0  pumpd running as uid 2101
+Nov 14 19:16:18.748                   pumpd.811029                audit      0  /dev/pump0 ready (dead-man 1000 ms, stall watchdog on, prio 100, 20 ms
+Nov 14 19:16:20.745                   pumpd.811029                audit      0  supervisor pid 831510 attached for writing
+Nov 14 19:16:20.745              bolusguard.831510                audit*     0  secpol_transition_type failed (1); no security policy in force?
+Nov 14 19:16:20.745              bolusguard.831510                audit      0  supervising (prio 50, speed 1, fresh start)
+Nov 14 19:16:20.745              bolusguard.831510                audit      0  #1 t=0.0min INFO NONE cgm=-1: Supervisor started; delivery held until 
+total 0
+nrw-rw-rw-  1 root root 0 2026-11-14 19:16 bolusguard
+mode STARTING  cgm 113 mg/dL  predicted 113  iob 0.00 U  basal 0.00 U/h (prescribed 0.00)  alarms 0
+Nov 14 19:16:20.745              bolusguard.831510                audit*     0  secpol_transition_type failed (1); no security policy in force?
+Nov 14 19:16:20.745              bolusguard.831510                audit      0  supervising (prio 50, speed 1, fresh start)
+Nov 14 19:16:20.745              bolusguard.831510                audit      0  #1 t=0.0min INFO NONE cgm=-1: Supervisor started; delivery held until 

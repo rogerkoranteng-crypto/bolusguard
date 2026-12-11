@@ -1,0 +1,24 @@
+ 1318934          0 slm                1318934
+ 1331224       2101 pumpd              1318934
+ 1331225       2102 bolusguard         1318934
+ 1331226       2103 cgmfeed            1318934
+ 1331227       2104 dosectl            1318934
+total 0
+nrw-rw-rw-  1 root root 0 2026-11-15 21:23 bolusguard
+== hung 1 (root sends fake beats): SIGSTOP dosectl 1331227 at 21:23:13
+bgbeatattack: uid 0 name_open(bg-watch): No such file or directory
+   hung 1 (root sends fake beats): new dosectl pid NONE after ~10000 ms at 21:24:24; old pid 1331227 state: STOPPED       
+== stage2 as 0 prio:  1290261  25r, 21:24:24
+== hung 2 (during qnxuser storm): SIGSTOP dosectl  at 21:24:36
+usage: kill [ -s signame | -signum | -signame ] {pid|job}...
+       kill -l [exit_status]
+   hung 2 (during qnxuser storm): new dosectl pid NONE after ~10000 ms at 21:24:47; old pid  state: 
+== hung 3 (during qnxuser storm): SIGSTOP dosectl  at 21:24:53
+usage: kill [ -s signame | -signum | -signame ] {pid|job}...
+       kill -l [exit_status]
+   hung 3 (during qnxuser storm): new dosectl pid NONE after ~10000 ms at 21:25:04; old pid  state: 
+ 1331224       2101 pumpd              RECEIVE       
+ 1331224       2101 pumpd              NANOSLEEP     
+ 1331225       2102 bolusguard         RECEIVE       
+ 1331226       2103 cgmfeed            NANOSLEEP     
+ 1331227       2104 dosectl            STOPPED       

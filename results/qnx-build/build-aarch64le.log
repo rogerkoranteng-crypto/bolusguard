@@ -1,0 +1,180 @@
+-- The C compiler identification is QCC 12.2.0
+-- The CXX compiler identification is QCC 12.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: ~/qnx800/host/linux/x86_64/usr/bin/qcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: ~/qnx800/host/linux/x86_64/usr/bin/q++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: <repo>/build-qnx-aarch64le
+/usr/bin/cmake -S<repo> -B<repo>/build-qnx-aarch64le --check-build-system CMakeFiles/Makefile.cmake 0
+/usr/bin/cmake -E cmake_progress_start <repo>/build-qnx-aarch64le/CMakeFiles <repo>/build-qnx-aarch64le//CMakeFiles/progress.marks
+/usr/bin/gmake  -f CMakeFiles/Makefile2 all
+gmake[1]: Entering directory '<repo>/build-qnx-aarch64le'
+/usr/bin/gmake  -f CMakeFiles/bg_core.dir/build.make CMakeFiles/bg_core.dir/depend
+gmake[2]: Entering directory '<repo>/build-qnx-aarch64le'
+cd <repo>/build-qnx-aarch64le && /usr/bin/cmake -E cmake_depends "Unix Makefiles" <repo> <repo> <repo>/build-qnx-aarch64le <repo>/build-qnx-aarch64le <repo>/build-qnx-aarch64le/CMakeFiles/bg_core.dir/DependInfo.cmake "--color=" bg_core
+gmake[2]: Leaving directory '<repo>/build-qnx-aarch64le'
+/usr/bin/gmake  -f CMakeFiles/bg_core.dir/build.make CMakeFiles/bg_core.dir/build
+gmake[2]: Entering directory '<repo>/build-qnx-aarch64le'
+[  5%] Building CXX object CMakeFiles/bg_core.dir/src/core/policy.cpp.o
+[  5%] Building CXX object CMakeFiles/bg_core.dir/src/core/wire.cpp.o
+~/qnx800/host/linux/x86_64/usr/bin/q++ -Vgcc_ntoaarch64le_cxx -x c++ -D_QNX_SOURCE -I<repo>/src/core -O2 -g -DNDEBUG -O2 -g -DNDEBUG -std=c++17 -Wall -Wextra -Wshadow -Wconversion -Wno-sign-conversion -Wp,-MD,CMakeFiles/bg_core.dir/src/core/policy.cpp.o.d -Wp,-MT,CMakeFiles/bg_core.dir/src/core/policy.cpp.o -Wp,-MF,CMakeFiles/bg_core.dir/src/core/policy.cpp.o.d -o CMakeFiles/bg_core.dir/src/core/policy.cpp.o -c <repo>/src/core/policy.cpp
+~/qnx800/host/linux/x86_64/usr/bin/q++ -Vgcc_ntoaarch64le_cxx -x c++ -D_QNX_SOURCE -I<repo>/src/core -O2 -g -DNDEBUG -O2 -g -DNDEBUG -std=c++17 -Wall -Wextra -Wshadow -Wconversion -Wno-sign-conversion -Wp,-MD,CMakeFiles/bg_core.dir/src/core/wire.cpp.o.d -Wp,-MT,CMakeFiles/bg_core.dir/src/core/wire.cpp.o -Wp,-MF,CMakeFiles/bg_core.dir/src/core/wire.cpp.o.d -o CMakeFiles/bg_core.dir/src/core/wire.cpp.o -c <repo>/src/core/wire.cpp
+[  8%] Building CXX object CMakeFiles/bg_core.dir/src/core/insulin.cpp.o
+~/qnx800/host/linux/x86_64/usr/bin/q++ -Vgcc_ntoaarch64le_cxx -x c++ -D_QNX_SOURCE -I<repo>/src/core -O2 -g -DNDEBUG -O2 -g -DNDEBUG -std=c++17 -Wall -Wextra -Wshadow -Wconversion -Wno-sign-conversion -Wp,-MD,CMakeFiles/bg_core.dir/src/core/insulin.cpp.o.d -Wp,-MT,CMakeFiles/bg_core.dir/src/core/insulin.cpp.o -Wp,-MF,CMakeFiles/bg_core.dir/src/core/insulin.cpp.o.d -o CMakeFiles/bg_core.dir/src/core/insulin.cpp.o -c <repo>/src/core/insulin.cpp
+[ 10%] Building CXX object CMakeFiles/bg_core.dir/src/core/supervisor.cpp.o
+~/qnx800/host/linux/x86_64/usr/bin/q++ -Vgcc_ntoaarch64le_cxx -x c++ -D_QNX_SOURCE -I<repo>/src/core -O2 -g -DNDEBUG -O2 -g -DNDEBUG -std=c++17 -Wall -Wextra -Wshadow -Wconversion -Wno-sign-conversion -Wp,-MD,CMakeFiles/bg_core.dir/src/core/supervisor.cpp.o.d -Wp,-MT,CMakeFiles/bg_core.dir/src/core/supervisor.cpp.o -Wp,-MF,CMakeFiles/bg_core.dir/src/core/supervisor.cpp.o.d -o CMakeFiles/bg_core.dir/src/core/supervisor.cpp.o -c <repo>/src/core/supervisor.cpp
+[ 13%] Building CXX object CMakeFiles/bg_core.dir/src/core/supervisor_inputs.cpp.o
+~/qnx800/host/linux/x86_64/usr/bin/q++ -Vgcc_ntoaarch64le_cxx -x c++ -D_QNX_SOURCE -I<repo>/src/core -O2 -g -DNDEBUG -O2 -g -DNDEBUG -std=c++17 -Wall -Wextra -Wshadow -Wconversion -Wno-sign-conversion -Wp,-MD,CMakeFiles/bg_core.dir/src/core/supervisor_inputs.cpp.o.d -Wp,-MT,CMakeFiles/bg_core.dir/src/core/supervisor_inputs.cpp.o -Wp,-MF,CMakeFiles/bg_core.dir/src/core/supervisor_inputs.cpp.o.d -o CMakeFiles/bg_core.dir/src/core/supervisor_inputs.cpp.o -c <repo>/src/core/supervisor_inputs.cpp
+[ 16%] Building CXX object CMakeFiles/bg_core.dir/src/core/supervisor_commands.cpp.o
+~/qnx800/host/linux/x86_64/usr/bin/q++ -Vgcc_ntoaarch64le_cxx -x c++ -D_QNX_SOURCE -I<repo>/src/core -O2 -g -DNDEBUG -O2 -g -DNDEBUG -std=c++17 -Wall -Wextra -Wshadow -Wconversion -Wno-sign-conversion -Wp,-MD,CMakeFiles/bg_core.dir/src/core/supervisor_commands.cpp.o.d -Wp,-MT,CMakeFiles/bg_core.dir/src/core/supervisor_commands.cpp.o -Wp,-MF,CMakeFiles/bg_core.dir/src/core/supervisor_commands.cpp.o.d -o CMakeFiles/bg_core.dir/src/core/supervisor_commands.cpp.o -c <repo>/src/core/supervisor_commands.cpp
+[ 18%] Building CXX object CMakeFiles/bg_core.dir/src/core/names.cpp.o
+~/qnx800/host/linux/x86_64/usr/bin/q++ -Vgcc_ntoaarch64le_cxx -x c++ -D_QNX_SOURCE -I<repo>/src/core -O2 -g -DNDEBUG -O2 -g -DNDEBUG -std=c++17 -Wall -Wextra -Wshadow -Wconversion -Wno-sign-conversion -Wp,-MD,CMakeFiles/bg_core.dir/src/core/names.cpp.o.d -Wp,-MT,CMakeFiles/bg_core.dir/src/core/names.cpp.o -Wp,-MF,CMakeFiles/bg_core.dir/src/core/names.cpp.o.d -o CMakeFiles/bg_core.dir/src/core/names.cpp.o -c <repo>/src/core/names.cpp
+[ 21%] Building CXX object CMakeFiles/bg_core.dir/src/core/pump_model.cpp.o
+~/qnx800/host/linux/x86_64/usr/bin/q++ -Vgcc_ntoaarch64le_cxx -x c++ -D_QNX_SOURCE -I<repo>/src/core -O2 -g -DNDEBUG -O2 -g -DNDEBUG -std=c++17 -Wall -Wextra -Wshadow -Wconversion -Wno-sign-conversion -Wp,-MD,CMakeFiles/bg_core.dir/src/core/pump_model.cpp.o.d -Wp,-MT,CMakeFiles/bg_core.dir/src/core/pump_model.cpp.o -Wp,-MF,CMakeFiles/bg_core.dir/src/core/pump_model.cpp.o.d -o CMakeFiles/bg_core.dir/src/core/pump_model.cpp.o -c <repo>/src/core/pump_model.cpp
+[ 24%] Building CXX object CMakeFiles/bg_core.dir/src/core/replay.cpp.o
+~/qnx800/host/linux/x86_64/usr/bin/q++ -Vgcc_ntoaarch64le_cxx -x c++ -D_QNX_SOURCE -I<repo>/src/core -O2 -g -DNDEBUG -O2 -g -DNDEBUG -std=c++17 -Wall -Wextra -Wshadow -Wconversion -Wno-sign-conversion -Wp,-MD,CMakeFiles/bg_core.dir/src/core/replay.cpp.o.d -Wp,-MT,CMakeFiles/bg_core.dir/src/core/replay.cpp.o -Wp,-MF,CMakeFiles/bg_core.dir/src/core/replay.cpp.o.d -o CMakeFiles/bg_core.dir/src/core/replay.cpp.o -c <repo>/src/core/replay.cpp
+[ 27%] Building CXX object CMakeFiles/bg_core.dir/src/core/scenario.cpp.o
+~/qnx800/host/linux/x86_64/usr/bin/q++ -Vgcc_ntoaarch64le_cxx -x c++ -D_QNX_SOURCE -I<repo>/src/core -O2 -g -DNDEBUG -O2 -g -DNDEBUG -std=c++17 -Wall -Wextra -Wshadow -Wconversion -Wno-sign-conversion -Wp,-MD,CMakeFiles/bg_core.dir/src/core/scenario.cpp.o.d -Wp,-MT,CMakeFiles/bg_core.dir/src/core/scenario.cpp.o -Wp,-MF,CMakeFiles/bg_core.dir/src/core/scenario.cpp.o.d -o CMakeFiles/bg_core.dir/src/core/scenario.cpp.o -c <repo>/src/core/scenario.cpp
+[ 29%] Building CXX object CMakeFiles/bg_core.dir/src/core/controller.cpp.o
+~/qnx800/host/linux/x86_64/usr/bin/q++ -Vgcc_ntoaarch64le_cxx -x c++ -D_QNX_SOURCE -I<repo>/src/core -O2 -g -DNDEBUG -O2 -g -DNDEBUG -std=c++17 -Wall -Wextra -Wshadow -Wconversion -Wno-sign-conversion -Wp,-MD,CMakeFiles/bg_core.dir/src/core/controller.cpp.o.d -Wp,-MT,CMakeFiles/bg_core.dir/src/core/controller.cpp.o -Wp,-MF,CMakeFiles/bg_core.dir/src/core/controller.cpp.o.d -o CMakeFiles/bg_core.dir/src/core/controller.cpp.o -c <repo>/src/core/controller.cpp
+[ 32%] Building CXX object CMakeFiles/bg_core.dir/src/core/sim.cpp.o
+~/qnx800/host/linux/x86_64/usr/bin/q++ -Vgcc_ntoaarch64le_cxx -x c++ -D_QNX_SOURCE -I<repo>/src/core -O2 -g -DNDEBUG -O2 -g -DNDEBUG -std=c++17 -Wall -Wextra -Wshadow -Wconversion -Wno-sign-conversion -Wp,-MD,CMakeFiles/bg_core.dir/src/core/sim.cpp.o.d -Wp,-MT,CMakeFiles/bg_core.dir/src/core/sim.cpp.o -Wp,-MF,CMakeFiles/bg_core.dir/src/core/sim.cpp.o.d -o CMakeFiles/bg_core.dir/src/core/sim.cpp.o -c <repo>/src/core/sim.cpp
+[ 35%] Linking CXX static library libbg_core.a
+/usr/bin/cmake -P CMakeFiles/bg_core.dir/cmake_clean_target.cmake
+/usr/bin/cmake -E cmake_link_script CMakeFiles/bg_core.dir/link.txt --verbose=1
+~/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ar qc libbg_core.a CMakeFiles/bg_core.dir/src/core/wire.cpp.o CMakeFiles/bg_core.dir/src/core/policy.cpp.o CMakeFiles/bg_core.dir/src/core/insulin.cpp.o CMakeFiles/bg_core.dir/src/core/supervisor.cpp.o CMakeFiles/bg_core.dir/src/core/supervisor_inputs.cpp.o CMakeFiles/bg_core.dir/src/core/supervisor_commands.cpp.o CMakeFiles/bg_core.dir/src/core/names.cpp.o CMakeFiles/bg_core.dir/src/core/pump_model.cpp.o CMakeFiles/bg_core.dir/src/core/replay.cpp.o CMakeFiles/bg_core.dir/src/core/scenario.cpp.o CMakeFiles/bg_core.dir/src/core/controller.cpp.o CMakeFiles/bg_core.dir/src/core/sim.cpp.o
+~/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ranlib libbg_core.a
+gmake[2]: Leaving directory '<repo>/build-qnx-aarch64le'
+[ 35%] Built target bg_core
+/usr/bin/gmake  -f CMakeFiles/bg_platform.dir/build.make CMakeFiles/bg_platform.dir/depend
+/usr/bin/gmake  -f CMakeFiles/bg-sim.dir/build.make CMakeFiles/bg-sim.dir/depend
+gmake[2]: Entering directory '<repo>/build-qnx-aarch64le'
+cd <repo>/build-qnx-aarch64le && /usr/bin/cmake -E cmake_depends "Unix Makefiles" <repo> <repo> <repo>/build-qnx-aarch64le <repo>/build-qnx-aarch64le <repo>/build-qnx-aarch64le/CMakeFiles/bg-sim.dir/DependInfo.cmake "--color=" bg-sim
+gmake[2]: Entering directory '<repo>/build-qnx-aarch64le'
+cd <repo>/build-qnx-aarch64le && /usr/bin/cmake -E cmake_depends "Unix Makefiles" <repo> <repo> <repo>/build-qnx-aarch64le <repo>/build-qnx-aarch64le <repo>/build-qnx-aarch64le/CMakeFiles/bg_platform.dir/DependInfo.cmake "--color=" bg_platform
+gmake[2]: Leaving directory '<repo>/build-qnx-aarch64le'
+/usr/bin/gmake  -f CMakeFiles/bg-sim.dir/build.make CMakeFiles/bg-sim.dir/build
+gmake[2]: Entering directory '<repo>/build-qnx-aarch64le'
+gmake[2]: Leaving directory '<repo>/build-qnx-aarch64le'
+/usr/bin/gmake  -f CMakeFiles/bg_platform.dir/build.make CMakeFiles/bg_platform.dir/build
+gmake[2]: Entering directory '<repo>/build-qnx-aarch64le'
+[ 37%] Building CXX object CMakeFiles/bg-sim.dir/src/apps/sim_main.cpp.o
+~/qnx800/host/linux/x86_64/usr/bin/q++ -Vgcc_ntoaarch64le_cxx -x c++ -D_QNX_SOURCE -I<repo>/src/core -O2 -g -DNDEBUG -O2 -g -DNDEBUG -std=c++17 -Wall -Wextra -Wshadow -Wp,-MD,CMakeFiles/bg-sim.dir/src/apps/sim_main.cpp.o.d -Wp,-MT,CMakeFiles/bg-sim.dir/src/apps/sim_main.cpp.o -Wp,-MF,CMakeFiles/bg-sim.dir/src/apps/sim_main.cpp.o.d -o CMakeFiles/bg-sim.dir/src/apps/sim_main.cpp.o -c <repo>/src/apps/sim_main.cpp
+[ 40%] Building CXX object CMakeFiles/bg_platform.dir/src/platform/qnx/ipc_qnx.cpp.o
+~/qnx800/host/linux/x86_64/usr/bin/q++ -Vgcc_ntoaarch64le_cxx -x c++ -DBG_PLATFORM_QNX=1 -D_QNX_SOURCE -I<repo>/src/platform -I<repo>/src/core -O2 -g -DNDEBUG -O2 -g -DNDEBUG -std=c++17 -Wall -Wextra -Wshadow -Wp,-MD,CMakeFiles/bg_platform.dir/src/platform/qnx/ipc_qnx.cpp.o.d -Wp,-MT,CMakeFiles/bg_platform.dir/src/platform/qnx/ipc_qnx.cpp.o -Wp,-MF,CMakeFiles/bg_platform.dir/src/platform/qnx/ipc_qnx.cpp.o.d -o CMakeFiles/bg_platform.dir/src/platform/qnx/ipc_qnx.cpp.o -c <repo>/src/platform/qnx/ipc_qnx.cpp
+[ 43%] Building CXX object CMakeFiles/bg_platform.dir/src/platform/qnx/pump_port_qnx.cpp.o
+~/qnx800/host/linux/x86_64/usr/bin/q++ -Vgcc_ntoaarch64le_cxx -x c++ -DBG_PLATFORM_QNX=1 -D_QNX_SOURCE -I<repo>/src/platform -I<repo>/src/core -O2 -g -DNDEBUG -O2 -g -DNDEBUG -std=c++17 -Wall -Wextra -Wshadow -Wp,-MD,CMakeFiles/bg_platform.dir/src/platform/qnx/pump_port_qnx.cpp.o.d -Wp,-MT,CMakeFiles/bg_platform.dir/src/platform/qnx/pump_port_qnx.cpp.o -Wp,-MF,CMakeFiles/bg_platform.dir/src/platform/qnx/pump_port_qnx.cpp.o.d -o CMakeFiles/bg_platform.dir/src/platform/qnx/pump_port_qnx.cpp.o -c <repo>/src/platform/qnx/pump_port_qnx.cpp
+[ 45%] Building CXX object CMakeFiles/bg_platform.dir/src/platform/qnx/rt_qnx.cpp.o
+~/qnx800/host/linux/x86_64/usr/bin/q++ -Vgcc_ntoaarch64le_cxx -x c++ -DBG_PLATFORM_QNX=1 -D_QNX_SOURCE -I<repo>/src/platform -I<repo>/src/core -O2 -g -DNDEBUG -O2 -g -DNDEBUG -std=c++17 -Wall -Wextra -Wshadow -Wp,-MD,CMakeFiles/bg_platform.dir/src/platform/qnx/rt_qnx.cpp.o.d -Wp,-MT,CMakeFiles/bg_platform.dir/src/platform/qnx/rt_qnx.cpp.o -Wp,-MF,CMakeFiles/bg_platform.dir/src/platform/qnx/rt_qnx.cpp.o.d -o CMakeFiles/bg_platform.dir/src/platform/qnx/rt_qnx.cpp.o -c <repo>/src/platform/qnx/rt_qnx.cpp
+[ 48%] Linking CXX static library libbg_platform.a
+/usr/bin/cmake -P CMakeFiles/bg_platform.dir/cmake_clean_target.cmake
+/usr/bin/cmake -E cmake_link_script CMakeFiles/bg_platform.dir/link.txt --verbose=1
+~/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ar qc libbg_platform.a CMakeFiles/bg_platform.dir/src/platform/qnx/ipc_qnx.cpp.o CMakeFiles/bg_platform.dir/src/platform/qnx/pump_port_qnx.cpp.o CMakeFiles/bg_platform.dir/src/platform/qnx/rt_qnx.cpp.o
+~/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ranlib libbg_platform.a
+gmake[2]: Leaving directory '<repo>/build-qnx-aarch64le'
+[ 48%] Built target bg_platform
+/usr/bin/gmake  -f CMakeFiles/bolusguard.dir/build.make CMakeFiles/bolusguard.dir/depend
+gmake[2]: Entering directory '<repo>/build-qnx-aarch64le'
+cd <repo>/build-qnx-aarch64le && /usr/bin/cmake -E cmake_depends "Unix Makefiles" <repo> <repo> <repo>/build-qnx-aarch64le <repo>/build-qnx-aarch64le <repo>/build-qnx-aarch64le/CMakeFiles/bolusguard.dir/DependInfo.cmake "--color=" bolusguard
+gmake[2]: Leaving directory '<repo>/build-qnx-aarch64le'
+/usr/bin/gmake  -f CMakeFiles/bolusguard.dir/build.make CMakeFiles/bolusguard.dir/build
+gmake[2]: Entering directory '<repo>/build-qnx-aarch64le'
+[ 51%] Building CXX object CMakeFiles/bolusguard.dir/src/apps/bolusguard_main.cpp.o
+~/qnx800/host/linux/x86_64/usr/bin/q++ -Vgcc_ntoaarch64le_cxx -x c++ -DBG_PLATFORM_QNX=1 -D_QNX_SOURCE -I<repo>/src/platform -I<repo>/src/core -O2 -g -DNDEBUG -O2 -g -DNDEBUG -std=c++17 -Wall -Wextra -Wshadow -Wp,-MD,CMakeFiles/bolusguard.dir/src/apps/bolusguard_main.cpp.o.d -Wp,-MT,CMakeFiles/bolusguard.dir/src/apps/bolusguard_main.cpp.o -Wp,-MF,CMakeFiles/bolusguard.dir/src/apps/bolusguard_main.cpp.o.d -o CMakeFiles/bolusguard.dir/src/apps/bolusguard_main.cpp.o -c <repo>/src/apps/bolusguard_main.cpp
+[ 54%] Linking CXX executable bg-sim
+/usr/bin/cmake -E cmake_link_script CMakeFiles/bg-sim.dir/link.txt --verbose=1
+~/qnx800/host/linux/x86_64/usr/bin/q++ -Vgcc_ntoaarch64le_cxx  -O2 -g -DNDEBUG -O2 -g -DNDEBUG "CMakeFiles/bg-sim.dir/src/apps/sim_main.cpp.o" -o bg-sim  libbg_core.a
+gmake[2]: Leaving directory '<repo>/build-qnx-aarch64le'
+[ 54%] Built target bg-sim
+/usr/bin/gmake  -f CMakeFiles/dosectl.dir/build.make CMakeFiles/dosectl.dir/depend
+gmake[2]: Entering directory '<repo>/build-qnx-aarch64le'
+cd <repo>/build-qnx-aarch64le && /usr/bin/cmake -E cmake_depends "Unix Makefiles" <repo> <repo> <repo>/build-qnx-aarch64le <repo>/build-qnx-aarch64le <repo>/build-qnx-aarch64le/CMakeFiles/dosectl.dir/DependInfo.cmake "--color=" dosectl
+gmake[2]: Leaving directory '<repo>/build-qnx-aarch64le'
+/usr/bin/gmake  -f CMakeFiles/dosectl.dir/build.make CMakeFiles/dosectl.dir/build
+gmake[2]: Entering directory '<repo>/build-qnx-aarch64le'
+[ 56%] Building CXX object CMakeFiles/dosectl.dir/src/apps/dosectl_main.cpp.o
+~/qnx800/host/linux/x86_64/usr/bin/q++ -Vgcc_ntoaarch64le_cxx -x c++ -DBG_PLATFORM_QNX=1 -D_QNX_SOURCE -I<repo>/src/platform -I<repo>/src/core -O2 -g -DNDEBUG -O2 -g -DNDEBUG -std=c++17 -Wall -Wextra -Wshadow -Wp,-MD,CMakeFiles/dosectl.dir/src/apps/dosectl_main.cpp.o.d -Wp,-MT,CMakeFiles/dosectl.dir/src/apps/dosectl_main.cpp.o -Wp,-MF,CMakeFiles/dosectl.dir/src/apps/dosectl_main.cpp.o.d -o CMakeFiles/dosectl.dir/src/apps/dosectl_main.cpp.o -c <repo>/src/apps/dosectl_main.cpp
+[ 59%] Building CXX object CMakeFiles/bolusguard.dir/src/apps/common.cpp.o
+~/qnx800/host/linux/x86_64/usr/bin/q++ -Vgcc_ntoaarch64le_cxx -x c++ -DBG_PLATFORM_QNX=1 -D_QNX_SOURCE -I<repo>/src/platform -I<repo>/src/core -O2 -g -DNDEBUG -O2 -g -DNDEBUG -std=c++17 -Wall -Wextra -Wshadow -Wp,-MD,CMakeFiles/bolusguard.dir/src/apps/common.cpp.o.d -Wp,-MT,CMakeFiles/bolusguard.dir/src/apps/common.cpp.o -Wp,-MF,CMakeFiles/bolusguard.dir/src/apps/common.cpp.o.d -o CMakeFiles/bolusguard.dir/src/apps/common.cpp.o -c <repo>/src/apps/common.cpp
+[ 62%] Building CXX object CMakeFiles/dosectl.dir/src/apps/common.cpp.o
+~/qnx800/host/linux/x86_64/usr/bin/q++ -Vgcc_ntoaarch64le_cxx -x c++ -DBG_PLATFORM_QNX=1 -D_QNX_SOURCE -I<repo>/src/platform -I<repo>/src/core -O2 -g -DNDEBUG -O2 -g -DNDEBUG -std=c++17 -Wall -Wextra -Wshadow -Wp,-MD,CMakeFiles/dosectl.dir/src/apps/common.cpp.o.d -Wp,-MT,CMakeFiles/dosectl.dir/src/apps/common.cpp.o -Wp,-MF,CMakeFiles/dosectl.dir/src/apps/common.cpp.o.d -o CMakeFiles/dosectl.dir/src/apps/common.cpp.o -c <repo>/src/apps/common.cpp
+[ 64%] Linking CXX executable bolusguard
+/usr/bin/cmake -E cmake_link_script CMakeFiles/bolusguard.dir/link.txt --verbose=1
+~/qnx800/host/linux/x86_64/usr/bin/q++ -Vgcc_ntoaarch64le_cxx  -O2 -g -DNDEBUG -O2 -g -DNDEBUG CMakeFiles/bolusguard.dir/src/apps/bolusguard_main.cpp.o CMakeFiles/bolusguard.dir/src/apps/common.cpp.o -o bolusguard  libbg_platform.a libbg_core.a -lslog2 -lsecpol -lham
+gmake[2]: Leaving directory '<repo>/build-qnx-aarch64le'
+[ 64%] Built target bolusguard
+/usr/bin/gmake  -f CMakeFiles/cgmfeed.dir/build.make CMakeFiles/cgmfeed.dir/depend
+gmake[2]: Entering directory '<repo>/build-qnx-aarch64le'
+cd <repo>/build-qnx-aarch64le && /usr/bin/cmake -E cmake_depends "Unix Makefiles" <repo> <repo> <repo>/build-qnx-aarch64le <repo>/build-qnx-aarch64le <repo>/build-qnx-aarch64le/CMakeFiles/cgmfeed.dir/DependInfo.cmake "--color=" cgmfeed
+gmake[2]: Leaving directory '<repo>/build-qnx-aarch64le'
+/usr/bin/gmake  -f CMakeFiles/cgmfeed.dir/build.make CMakeFiles/cgmfeed.dir/build
+gmake[2]: Entering directory '<repo>/build-qnx-aarch64le'
+[ 67%] Building CXX object CMakeFiles/cgmfeed.dir/src/apps/cgmfeed_main.cpp.o
+~/qnx800/host/linux/x86_64/usr/bin/q++ -Vgcc_ntoaarch64le_cxx -x c++ -DBG_PLATFORM_QNX=1 -D_QNX_SOURCE -I<repo>/src/platform -I<repo>/src/core -O2 -g -DNDEBUG -O2 -g -DNDEBUG -std=c++17 -Wall -Wextra -Wshadow -Wp,-MD,CMakeFiles/cgmfeed.dir/src/apps/cgmfeed_main.cpp.o.d -Wp,-MT,CMakeFiles/cgmfeed.dir/src/apps/cgmfeed_main.cpp.o -Wp,-MF,CMakeFiles/cgmfeed.dir/src/apps/cgmfeed_main.cpp.o.d -o CMakeFiles/cgmfeed.dir/src/apps/cgmfeed_main.cpp.o -c <repo>/src/apps/cgmfeed_main.cpp
+[ 70%] Building CXX object CMakeFiles/cgmfeed.dir/src/apps/common.cpp.o
+~/qnx800/host/linux/x86_64/usr/bin/q++ -Vgcc_ntoaarch64le_cxx -x c++ -DBG_PLATFORM_QNX=1 -D_QNX_SOURCE -I<repo>/src/platform -I<repo>/src/core -O2 -g -DNDEBUG -O2 -g -DNDEBUG -std=c++17 -Wall -Wextra -Wshadow -Wp,-MD,CMakeFiles/cgmfeed.dir/src/apps/common.cpp.o.d -Wp,-MT,CMakeFiles/cgmfeed.dir/src/apps/common.cpp.o -Wp,-MF,CMakeFiles/cgmfeed.dir/src/apps/common.cpp.o.d -o CMakeFiles/cgmfeed.dir/src/apps/common.cpp.o -c <repo>/src/apps/common.cpp
+[ 72%] Linking CXX executable dosectl
+/usr/bin/cmake -E cmake_link_script CMakeFiles/dosectl.dir/link.txt --verbose=1
+~/qnx800/host/linux/x86_64/usr/bin/q++ -Vgcc_ntoaarch64le_cxx  -O2 -g -DNDEBUG -O2 -g -DNDEBUG CMakeFiles/dosectl.dir/src/apps/dosectl_main.cpp.o CMakeFiles/dosectl.dir/src/apps/common.cpp.o -o dosectl  libbg_platform.a libbg_core.a -lslog2 -lsecpol -lham
+gmake[2]: Leaving directory '<repo>/build-qnx-aarch64le'
+[ 72%] Built target dosectl
+/usr/bin/gmake  -f CMakeFiles/bgload.dir/build.make CMakeFiles/bgload.dir/depend
+gmake[2]: Entering directory '<repo>/build-qnx-aarch64le'
+cd <repo>/build-qnx-aarch64le && /usr/bin/cmake -E cmake_depends "Unix Makefiles" <repo> <repo> <repo>/build-qnx-aarch64le <repo>/build-qnx-aarch64le <repo>/build-qnx-aarch64le/CMakeFiles/bgload.dir/DependInfo.cmake "--color=" bgload
+gmake[2]: Leaving directory '<repo>/build-qnx-aarch64le'
+/usr/bin/gmake  -f CMakeFiles/bgload.dir/build.make CMakeFiles/bgload.dir/build
+gmake[2]: Entering directory '<repo>/build-qnx-aarch64le'
+[ 75%] Building CXX object CMakeFiles/bgload.dir/src/apps/bgload_main.cpp.o
+~/qnx800/host/linux/x86_64/usr/bin/q++ -Vgcc_ntoaarch64le_cxx -x c++ -DBG_PLATFORM_QNX=1 -D_QNX_SOURCE -I<repo>/src/platform -I<repo>/src/core -O2 -g -DNDEBUG -O2 -g -DNDEBUG -std=c++17 -Wall -Wextra -Wshadow -Wp,-MD,CMakeFiles/bgload.dir/src/apps/bgload_main.cpp.o.d -Wp,-MT,CMakeFiles/bgload.dir/src/apps/bgload_main.cpp.o -Wp,-MF,CMakeFiles/bgload.dir/src/apps/bgload_main.cpp.o.d -o CMakeFiles/bgload.dir/src/apps/bgload_main.cpp.o -c <repo>/src/apps/bgload_main.cpp
+[ 78%] Linking CXX executable cgmfeed
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cgmfeed.dir/link.txt --verbose=1
+~/qnx800/host/linux/x86_64/usr/bin/q++ -Vgcc_ntoaarch64le_cxx  -O2 -g -DNDEBUG -O2 -g -DNDEBUG CMakeFiles/cgmfeed.dir/src/apps/cgmfeed_main.cpp.o CMakeFiles/cgmfeed.dir/src/apps/common.cpp.o -o cgmfeed  libbg_platform.a libbg_core.a -lslog2 -lsecpol -lham
+gmake[2]: Leaving directory '<repo>/build-qnx-aarch64le'
+[ 78%] Built target cgmfeed
+/usr/bin/gmake  -f CMakeFiles/bgprobe.dir/build.make CMakeFiles/bgprobe.dir/depend
+gmake[2]: Entering directory '<repo>/build-qnx-aarch64le'
+cd <repo>/build-qnx-aarch64le && /usr/bin/cmake -E cmake_depends "Unix Makefiles" <repo> <repo> <repo>/build-qnx-aarch64le <repo>/build-qnx-aarch64le <repo>/build-qnx-aarch64le/CMakeFiles/bgprobe.dir/DependInfo.cmake "--color=" bgprobe
+gmake[2]: Leaving directory '<repo>/build-qnx-aarch64le'
+/usr/bin/gmake  -f CMakeFiles/bgprobe.dir/build.make CMakeFiles/bgprobe.dir/build
+gmake[2]: Entering directory '<repo>/build-qnx-aarch64le'
+[ 81%] Building CXX object CMakeFiles/bgprobe.dir/src/apps/bgprobe_main.cpp.o
+~/qnx800/host/linux/x86_64/usr/bin/q++ -Vgcc_ntoaarch64le_cxx -x c++ -DBG_PLATFORM_QNX=1 -D_QNX_SOURCE -I<repo>/src/platform -I<repo>/src/core -O2 -g -DNDEBUG -O2 -g -DNDEBUG -std=c++17 -Wall -Wextra -Wshadow -Wp,-MD,CMakeFiles/bgprobe.dir/src/apps/bgprobe_main.cpp.o.d -Wp,-MT,CMakeFiles/bgprobe.dir/src/apps/bgprobe_main.cpp.o -Wp,-MF,CMakeFiles/bgprobe.dir/src/apps/bgprobe_main.cpp.o.d -o CMakeFiles/bgprobe.dir/src/apps/bgprobe_main.cpp.o -c <repo>/src/apps/bgprobe_main.cpp
+[ 83%] Building CXX object CMakeFiles/bgload.dir/src/apps/common.cpp.o
+~/qnx800/host/linux/x86_64/usr/bin/q++ -Vgcc_ntoaarch64le_cxx -x c++ -DBG_PLATFORM_QNX=1 -D_QNX_SOURCE -I<repo>/src/platform -I<repo>/src/core -O2 -g -DNDEBUG -O2 -g -DNDEBUG -std=c++17 -Wall -Wextra -Wshadow -Wp,-MD,CMakeFiles/bgload.dir/src/apps/common.cpp.o.d -Wp,-MT,CMakeFiles/bgload.dir/src/apps/common.cpp.o -Wp,-MF,CMakeFiles/bgload.dir/src/apps/common.cpp.o.d -o CMakeFiles/bgload.dir/src/apps/common.cpp.o -c <repo>/src/apps/common.cpp
+[ 86%] Building CXX object CMakeFiles/bgprobe.dir/src/apps/common.cpp.o
+~/qnx800/host/linux/x86_64/usr/bin/q++ -Vgcc_ntoaarch64le_cxx -x c++ -DBG_PLATFORM_QNX=1 -D_QNX_SOURCE -I<repo>/src/platform -I<repo>/src/core -O2 -g -DNDEBUG -O2 -g -DNDEBUG -std=c++17 -Wall -Wextra -Wshadow -Wp,-MD,CMakeFiles/bgprobe.dir/src/apps/common.cpp.o.d -Wp,-MT,CMakeFiles/bgprobe.dir/src/apps/common.cpp.o -Wp,-MF,CMakeFiles/bgprobe.dir/src/apps/common.cpp.o.d -o CMakeFiles/bgprobe.dir/src/apps/common.cpp.o -c <repo>/src/apps/common.cpp
+[ 89%] Linking CXX executable bgload
+/usr/bin/cmake -E cmake_link_script CMakeFiles/bgload.dir/link.txt --verbose=1
+~/qnx800/host/linux/x86_64/usr/bin/q++ -Vgcc_ntoaarch64le_cxx  -O2 -g -DNDEBUG -O2 -g -DNDEBUG CMakeFiles/bgload.dir/src/apps/bgload_main.cpp.o CMakeFiles/bgload.dir/src/apps/common.cpp.o -o bgload  libbg_platform.a libbg_core.a -lslog2 -lsecpol -lham
+gmake[2]: Leaving directory '<repo>/build-qnx-aarch64le'
+[ 89%] Built target bgload
+/usr/bin/gmake  -f CMakeFiles/pumpd.dir/build.make CMakeFiles/pumpd.dir/depend
+gmake[2]: Entering directory '<repo>/build-qnx-aarch64le'
+cd <repo>/build-qnx-aarch64le && /usr/bin/cmake -E cmake_depends "Unix Makefiles" <repo> <repo> <repo>/build-qnx-aarch64le <repo>/build-qnx-aarch64le <repo>/build-qnx-aarch64le/CMakeFiles/pumpd.dir/DependInfo.cmake "--color=" pumpd
+gmake[2]: Leaving directory '<repo>/build-qnx-aarch64le'
+/usr/bin/gmake  -f CMakeFiles/pumpd.dir/build.make CMakeFiles/pumpd.dir/build
+gmake[2]: Entering directory '<repo>/build-qnx-aarch64le'
+[ 91%] Building CXX object CMakeFiles/pumpd.dir/src/platform/qnx/pumpd_resmgr.cpp.o
+~/qnx800/host/linux/x86_64/usr/bin/q++ -Vgcc_ntoaarch64le_cxx -x c++ -DBG_PLATFORM_QNX=1 -D_QNX_SOURCE -I<repo>/src/platform -I<repo>/src/core -O2 -g -DNDEBUG -O2 -g -DNDEBUG -std=c++17 -Wall -Wextra -Wshadow -Wp,-MD,CMakeFiles/pumpd.dir/src/platform/qnx/pumpd_resmgr.cpp.o.d -Wp,-MT,CMakeFiles/pumpd.dir/src/platform/qnx/pumpd_resmgr.cpp.o -Wp,-MF,CMakeFiles/pumpd.dir/src/platform/qnx/pumpd_resmgr.cpp.o.d -o CMakeFiles/pumpd.dir/src/platform/qnx/pumpd_resmgr.cpp.o -c <repo>/src/platform/qnx/pumpd_resmgr.cpp
+[ 94%] Building CXX object CMakeFiles/pumpd.dir/src/apps/common.cpp.o
+~/qnx800/host/linux/x86_64/usr/bin/q++ -Vgcc_ntoaarch64le_cxx -x c++ -DBG_PLATFORM_QNX=1 -D_QNX_SOURCE -I<repo>/src/platform -I<repo>/src/core -O2 -g -DNDEBUG -O2 -g -DNDEBUG -std=c++17 -Wall -Wextra -Wshadow -Wp,-MD,CMakeFiles/pumpd.dir/src/apps/common.cpp.o.d -Wp,-MT,CMakeFiles/pumpd.dir/src/apps/common.cpp.o -Wp,-MF,CMakeFiles/pumpd.dir/src/apps/common.cpp.o.d -o CMakeFiles/pumpd.dir/src/apps/common.cpp.o -c <repo>/src/apps/common.cpp
+[ 97%] Linking CXX executable bgprobe
+/usr/bin/cmake -E cmake_link_script CMakeFiles/bgprobe.dir/link.txt --verbose=1
+~/qnx800/host/linux/x86_64/usr/bin/q++ -Vgcc_ntoaarch64le_cxx  -O2 -g -DNDEBUG -O2 -g -DNDEBUG CMakeFiles/bgprobe.dir/src/apps/bgprobe_main.cpp.o CMakeFiles/bgprobe.dir/src/apps/common.cpp.o -o bgprobe  libbg_platform.a libbg_core.a -lslog2 -lsecpol -lham
+gmake[2]: Leaving directory '<repo>/build-qnx-aarch64le'
+[ 97%] Built target bgprobe
+[100%] Linking CXX executable pumpd
+/usr/bin/cmake -E cmake_link_script CMakeFiles/pumpd.dir/link.txt --verbose=1
+~/qnx800/host/linux/x86_64/usr/bin/q++ -Vgcc_ntoaarch64le_cxx  -O2 -g -DNDEBUG -O2 -g -DNDEBUG CMakeFiles/pumpd.dir/src/platform/qnx/pumpd_resmgr.cpp.o CMakeFiles/pumpd.dir/src/apps/common.cpp.o -o pumpd  libbg_platform.a libbg_core.a -lslog2 -lsecpol -lham
+gmake[2]: Leaving directory '<repo>/build-qnx-aarch64le'
+[100%] Built target pumpd
+gmake[1]: Leaving directory '<repo>/build-qnx-aarch64le'
+/usr/bin/cmake -E cmake_progress_start <repo>/build-qnx-aarch64le/CMakeFiles 0

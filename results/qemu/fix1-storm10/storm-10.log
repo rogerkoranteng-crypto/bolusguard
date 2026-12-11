@@ -1,0 +1,31 @@
+stack stopped (0 left)
+replay stack started: 11:32:59
+mode RUNNING  cgm 290 mg/dL  predicted 279  iob 0.00 U  basal 0.30 U/h (prescribed 0.30)  alarms 0
+[2m# kill the supervisor itself[0m
+11:32:59.644  SIGKILL bolusguard pid 33619994
+11:32:59.986  slm restarted bolusguard: pid 33796122 (~300 ms)
+#2   1074.4 min INFO     NONE               Controller session dc1b57ac connected (pid 33845276)
+#3   1074.4 min ACCEPT   NONE               Basal set to 0.3 U/h
+#4   1080.1 min ACCEPT   NONE               Delivering 4 U bolus; 4 U on board after
+[2m# freeze the dose controller, the way a hung app would[0m
+11:33:01.011  SIGSTOP dosectl pid 33845276 (controller frozen)
+11:33:02.151  bgwatch killed it; slm started dosectl pid 34279452 (~1000 ms)
+mode RUNNING  cgm 274 mg/dL  predicted 258  iob 3.97 U  basal 0.30 U/h (prescribed 0.30)  alarms 0
+[2m# waiting for qnxuser: bin/bgload --threads 4 --prio 19 (the highest a login may take)[0m
+11:33:12.585  qnxuser spinners on the CPU:
+35680288   1       1000 bgload              10r READY         
+35680288   2       1000 bgload              19f READY         
+35680288   3       1000 bgload              19f RUNNING       
+11:33:12.605  SIGSTOP dosectl pid 34279452 (controller frozen)
+11:33:13.616  bgwatch killed it; slm started dosectl pid 36122652 (~900 ms)
+mode RUNNING  cgm 288 mg/dL  predicted 283  iob 2.59 U  basal 0.40 U/h (prescribed 0.40)  alarms 0
+11:33:16.639  SIGSTOP dosectl pid 36122652 (controller frozen)
+11:33:17.649  bgwatch killed it; slm started dosectl pid 36544540 (~900 ms)
+mode RUNNING  cgm 275 mg/dL  predicted 260  iob 4.87 U  basal 0.40 U/h (prescribed 0.40)  alarms 0x4
+[2m# 3 controller deaths inside a minute: crash loop; basal continues, boluses refused until a person acknowledges[0m
+#19   1249.3 min ALARM    CRASH_LOOP         Controller died 3 times in 60 s: crash loop
+#24   1440.0 min VETO     CRASH_LOOP_BOLUS   Refused 4 U bolus: controller is crash-looping; basal only until acknowledged
+#25   1575.1 min VETO     CRASH_LOOP_BOLUS   Refused 2 U bolus: controller is crash-looping; basal only until acknowledged
+[2m# the clinician acknowledges[0m
+acknowledged
+mode RUNNING  cgm 173 mg/dL  predicted 159  iob 0.00 U  basal 0.20 U/h (prescribed 0.20)  alarms 0

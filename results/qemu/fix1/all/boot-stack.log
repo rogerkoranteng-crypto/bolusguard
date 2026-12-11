@@ -1,0 +1,12 @@
+
+## 3. the stack slm started at boot
+QNX [host] 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+  368659 slm                         0  30r RECEIVE       
+  368659 slm                         0  30r CONDVAR       
+  385045 pumpd                    2101  55f RECEIVE       
+  385045 pumpd                    2101 100f NANOSLEEP     
+  430082 bolusguard               2102  50f RECEIVE       
+  430098 cgmfeed                  2103  40f NANOSLEEP     
+  430102 dosectl                  2104  30f NANOSLEEP     
+crw-rw----  1 2101 2100 0,   1 2026-12-10 10:50 /dev/pump0
+mode RUNNING  cgm 113 mg/dL  predicted 113  iob 0.00 U  basal 0.30 U/h (prescribed 0.30)  alarms 0

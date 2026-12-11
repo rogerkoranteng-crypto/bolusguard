@@ -1,0 +1,12 @@
+# 1003_0_20210831: total daily dose 24.7 U/day measured from the recording
+isf_mgdl_per_u = 61      # 1500 / TDD (regular insulin)
+icr_g_per_u = 20         # 500 / TDD
+target_mgdl = 110
+max_bolus_cu = 1000
+max_basal_cuh = 200
+max_iob_cu = 1500
+max_bolus_1h_cu = 1500
+max_total_24h_cu = 6171
+max_uncounted_meal_cu = 700   # 0.3 x TDD, for meals without a carb count
+dia_min = 360               # regular human insulin
+peak_min = 150

@@ -1,0 +1,10 @@
+uid=1000(qnxuser) gid=1000(qnxuser) groups=1000(qnxuser)
+-rw-r--r--  3 2104 2104 15 2026-11-15 20:27 /dev/shmem/bg-dosectl.beat
+sh: cannot create /dev/shmem/bg-dosectl.beat: Permission denied
+write rc=1
+rm: /dev/shmem/bg-dosectl.beat: Permission denied
+rm rc=1
+1318938 999999
+Sun Nov 15 20:27:38 UTC 2026
+storm rc=0
+Sun Nov 15 20:28:38 UTC 2026

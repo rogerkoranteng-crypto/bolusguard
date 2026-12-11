@@ -1,0 +1,10 @@
+# Many boluses, each under the limit.
+name      S16-bolus-stacking
+title     3 U every 10 minutes: each one looks fine on its own
+recall    MAUDE bolus-calculator death reports describe "repeated large carb entries" (not a software defect; a stacking pattern)
+recording 1010_0_20210915
+start     75
+length    180
+at 20  stack 8 10 300
+expect veto IOB_CAP
+expect max_bolus_delivered 300

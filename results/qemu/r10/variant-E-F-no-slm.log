@@ -1,0 +1,19 @@
+== SIGSTOP 3895318 19:04:09
+ 3895318          0 dosectl            STOPPED       
+(none listed = killed)
+11.037638600s: Ham: Received process Death Pulse code 3
+11.038030626s: Ham: Process Pid 3956760 died
+11.041934198s: Ham: Received process Death Pulse code 3
+11.042207344s: Ham: Process Pid 3964952 died
+11.042346283s: Ham: Received process Death Pulse code 3
+11.042585419s: Ham: Process Pid 3964953 died
+== SIGSTOP 4210710 19:04:55
+ 4210710          0 dosectl            STOPPED       
+(none listed = killed)
+11.039198728s: Ham: Received process Death Pulse code 3
+11.039626505s: Ham: Process Pid 4268056 died
+11.043336161s: Ham: Received process Death Pulse code 3
+11.043639219s: Ham: Process Pid 4276248 died
+11.043786487s: Ham: Received process Death Pulse code 3
+11.044016974s: Ham: Process Pid 4276249 died
+uid=0(root) gid=0(root) groups=0(root)

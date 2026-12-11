@@ -1,0 +1,28 @@
+[  4%] Built target bgbeatattack
+[  6%] Building CXX object CMakeFiles/bg_core.dir/src/core/next_step.cpp.o
+[  8%] Building CXX object CMakeFiles/bg_core.dir/src/core/recall_board.cpp.o
+[ 10%] Linking CXX static library libbg_core.a
+[ 34%] Built target bg_core
+[ 36%] Building CXX object CMakeFiles/bg-sim.dir/src/apps/sim_main.cpp.o
+[ 44%] Built target bg_platform
+[ 46%] Linking CXX executable bgwatch
+[ 53%] Linking CXX executable cgmfeed
+[ 53%] Linking CXX executable bgprobe
+[ 53%] Linking CXX executable dosectl
+[ 55%] Linking CXX executable dosectl-test
+[ 57%] Linking CXX executable bgload
+[ 59%] Linking CXX executable pumpd
+[ 61%] Linking CXX executable bolusguard
+[ 63%] Building CXX object CMakeFiles/bg-e2e.dir/src/apps/e2e_main.cpp.o
+[ 65%] Built target bgwatch
+[ 69%] Built target bgload
+[ 73%] Built target bgprobe
+[ 77%] Built target pumpd
+[ 81%] Built target cgmfeed
+[ 85%] Built target bolusguard
+[ 89%] Built target dosectl
+[ 93%] Built target dosectl-test
+[ 95%] Linking CXX executable bg-sim
+[ 95%] Built target bg-sim
+[ 97%] Linking CXX executable bg-e2e
+[100%] Built target bg-e2e

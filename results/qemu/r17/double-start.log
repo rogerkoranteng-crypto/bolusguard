@@ -1,0 +1,3 @@
+refusing to start: bolusguard's slm or a component is already running: slm(5537814) pumpd(5550104) bolusguard(5550105) cgmfeed(5550106) dosectl(7172123) 
+stop it first (slay slm, then pumpd bolusguard cgmfeed dosectl bgwatch)
+rc=3

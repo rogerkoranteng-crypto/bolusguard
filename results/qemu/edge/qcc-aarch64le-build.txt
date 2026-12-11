@@ -1,0 +1,16 @@
+[  3%] Built target bgbeatattack
+[ 33%] Built target bg_core
+[ 41%] Built target bg_platform
+[ 45%] Built target bg-sim
+[ 47%] Building CXX object CMakeFiles/bg-fuzz.dir/src/apps/fuzz_main.cpp.o
+[ 64%] Built target bolusguard
+[ 64%] Built target bgload
+[ 64%] Built target dosectl
+[ 68%] Built target bgwatch
+[ 74%] Built target cgmfeed
+[ 80%] Built target bg-e2e
+[ 86%] Built target bgprobe
+[ 92%] Built target pumpd
+[ 98%] Built target dosectl-test
+[100%] Linking CXX executable bg-fuzz
+[100%] Built target bg-fuzz

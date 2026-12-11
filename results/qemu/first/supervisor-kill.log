@@ -1,0 +1,32 @@
+QNX [host] 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+       1 procnto-smp-instr -P 21 -mr -d 0777 -u 0777 
+== A. product stack under slm, dead-man 1000 ms
+stack stopped (0 left)
+motor      enabled
+basal      0.30 U/h
+before: motor running, basal 0.30 U/h, writer attached, dead-man ok, supervisor losses 0
+t=0.0 ms   SIGKILL pid 6729752
+t=2.5 ms   writer gone
+t=308.5 ms   writer attached again (supervisor back)
+after 10000 ms: motor running, basal 0.30 U/h, writer attached, dead-man ok, supervisor losses 1
+RESULT writer_gone_ms=2.5 supervisor_back_ms=308.5 motor_stopped_ms=-1.0 delivered_after_kill_mU=1 motor_running_at_end=1
+== B. same components, no slm, dead-man 1000 ms
+stack stopped (0 left)
+motor      enabled
+basal      0.30 U/h
+before: motor running, basal 0.30 U/h, writer attached, dead-man ok, supervisor losses 0
+t=0.0 ms   SIGKILL pid 7282710
+t=2.7 ms   writer gone
+t=929.7 ms   motor STOPPED (dead-man)
+after 10000 ms: motor stopped, basal 0.00 U/h, writer none, dead-man TRIPPED, supervisor losses 1
+RESULT writer_gone_ms=2.7 supervisor_back_ms=-1.0 motor_stopped_ms=929.7 delivered_after_kill_mU=0 motor_running_at_end=0
+== C. same components, no slm, dead-man 3600000 ms
+stack stopped (0 left)
+motor      enabled
+basal      0.30 U/h
+before: motor running, basal 0.30 U/h, writer attached, dead-man ok, supervisor losses 0
+t=0.0 ms   SIGKILL pid 7802902
+t=2.3 ms   writer gone
+after 10000 ms: motor running, basal 0.30 U/h, writer none, dead-man ok, supervisor losses 1
+RESULT writer_gone_ms=2.3 supervisor_back_ms=-1.0 motor_stopped_ms=-1.0 delivered_after_kill_mU=0 motor_running_at_end=1
+stack stopped (0 left)

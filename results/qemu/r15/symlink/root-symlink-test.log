@@ -1,0 +1,21 @@
+== before: 1988726636 573 /etc/passwd | 958535422 3989 /data/bg/system/slm/bolusguard-slm-qemu-secure.xml
+
+lrwxrwxrwx  1 qnxuser qnxuser   11 2026-11-15 22:00 /tmp/dosectl.crashloop -> /etc/passwd
+lrwxrwxrwx  1 qnxuser qnxuser   11 2026-11-15 22:00 /tmp/dosectl.report -> /etc/passwd
+
+/tmp/bgslm:
+total 0
+lrwxrwxrwx  1 qnxuser qnxuser 11 2026-11-15 22:00 dosectl.crashloop -> /etc/passwd
+lrwxrwxrwx  1 qnxuser qnxuser 50 2026-11-15 22:00 dosectl.report -> /data/bg/system/slm/bolusguard-slm-qemu-secure.xml
+== A after 20 s of slm: SIGABRT lines 0, signal 9 lines 0
+mode RUNNING  cgm 290 mg/dL  predicted 296  iob 2.42 U  basal 0.40 U/h (prescribed 0.40)  alarms 0
+ 3174425       2102 bolusguard        
+ 3174427       2104 dosectl           
+== A targets: 1988726636 573 /etc/passwd | 958535422 3989 /data/bg/system/slm/bolusguard-slm-qemu-secure.xml
+== deployed dosectl has no state-file code: 0 matches (test build: 1)
+total 16
+drwx------  2 2104 2104 4096 2026-11-15 22:00 .
+drwxr-xr-x  4 2101 2101 4096 2026-11-15 22:00 ..
+lrwxrwxrwx  1 root root   11 2026-11-15 22:00 dosectl.crashloop -> /etc/passwd
+lrwxrwxrwx  1 root root   50 2026-11-15 22:00 dosectl.report -> /data/bg/system/slm/bolusguard-slm-qemu-secure.xml
+== B dosectl-test pid 3391510 still alive after 4 s (no abort): dosectl-test             2104

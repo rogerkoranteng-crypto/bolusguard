@@ -1,0 +1,21 @@
+# slog2info on the guest after the 10 runs, pumpd dead-man/stall lines (host load average 15-19 during the runs, other QEMU guests running)
+Dec 10 11:26:07.517                 pumpd.12337177                audit      0  writer closed /dev/pump0; dead-man timer still running
+Dec 10 11:27:11.256                 pumpd.12337177                audit      0  writer closed /dev/pump0; dead-man timer still running
+Dec 10 11:27:11.278                 pumpd.15892505                audit      0  /dev/pump0 ready (dead-man 1000 ms, stall watchdog on, prio 100, 20 ms)
+Dec 10 11:27:16.297                 pumpd.15892505                audit      0  writer closed /dev/pump0; dead-man timer still running
+Dec 10 11:28:20.020                 pumpd.15892505                audit      0  writer closed /dev/pump0; dead-man timer still running
+Dec 10 11:28:20.044                 pumpd.19451929                audit      0  /dev/pump0 ready (dead-man 1000 ms, stall watchdog on, prio 100, 20 ms)
+Dec 10 11:28:25.073                 pumpd.19451929                audit      0  writer closed /dev/pump0; dead-man timer still running
+Dec 10 11:28:50.471                 pumpd.19451929                audit      0  stall watchdog: motor tick silent for 21 ms, motor stopped
+Dec 10 11:29:28.272                 pumpd.19451929                audit      0  writer closed /dev/pump0; dead-man timer still running
+Dec 10 11:29:28.298                 pumpd.22863897                audit      0  /dev/pump0 ready (dead-man 1000 ms, stall watchdog on, prio 100, 20 ms)
+Dec 10 11:29:33.321                 pumpd.22863897                audit      0  writer closed /dev/pump0; dead-man timer still running
+Dec 10 11:30:37.015                 pumpd.22863897                audit      0  writer closed /dev/pump0; dead-man timer still running
+Dec 10 11:30:37.039                 pumpd.26505241                audit      0  /dev/pump0 ready (dead-man 1000 ms, stall watchdog on, prio 100, 20 ms)
+Dec 10 11:30:42.070                 pumpd.26505241                audit      0  writer closed /dev/pump0; dead-man timer still running
+Dec 10 11:31:46.275                 pumpd.26505241                audit      0  writer closed /dev/pump0; dead-man timer still running
+Dec 10 11:31:46.300                 pumpd.30208025                audit      0  /dev/pump0 ready (dead-man 1000 ms, stall watchdog on, prio 100, 20 ms)
+Dec 10 11:31:51.326                 pumpd.30208025                audit      0  writer closed /dev/pump0; dead-man timer still running
+Dec 10 11:32:54.595                 pumpd.30208025                audit      0  writer closed /dev/pump0; dead-man timer still running
+Dec 10 11:32:54.625                 pumpd.33619993                audit      0  /dev/pump0 ready (dead-man 1000 ms, stall watchdog on, prio 100, 20 ms)
+Dec 10 11:32:59.647                 pumpd.33619993                audit      0  writer closed /dev/pump0; dead-man timer still running

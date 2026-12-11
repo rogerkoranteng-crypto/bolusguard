@@ -1,0 +1,87 @@
+ 1261590          0 slm                1261590
+ 1273880       2101 pumpd              1261590
+ 1273881       2102 bolusguard         1261590
+ 1273882       2103 cgmfeed            1261590
+ 1273883       2104 dosectl            1261590
+total 0
+nrw-rw-rw-  1 root root 0 2026-11-15 21:27 bg-watch
+nrw-rw-rw-  1 root root 0 2026-11-15 21:27 bolusguard
+drwxr-xr-x  2 2101 2101 4096 2026-11-15 21:27 /data/bg/run
+/data/bg/run:
+total 0
+-rw-r--r--  1 root root 6 2026-11-15 21:27 bg-t0
+
+/dev/shmem:
+total 0
+dr-xr-xr-x  2 root root 0 2026-11-15 21:27 pci
+dr-xr-xr-x  2 root root 0 2026-11-15 21:27 slogger2
+== hung 1 (root sends fake beats): SIGSTOP dosectl 1273883 at 21:27:11
+bgbeatattack: uid 0 name_open(bg-watch): Operation not permitted
+   hung 1 (root sends fake beats): new dosectl pid 1777691 after ~1100 ms at 21:27:13; old pid 1273883 state: STATE         
+== stage2 as 0 prio:  1208341  25r, 21:27:13
+== hung 2 (during qnxuser storm): SIGSTOP dosectl 1777691 at 21:27:25
+   hung 2 (during qnxuser storm): new dosectl pid 2383899 after ~1000 ms at 21:27:26; old pid 1777691 state: STATE         
+== hung 3 (during qnxuser storm): SIGSTOP dosectl 2383899 at 21:27:32
+   hung 3 (during qnxuser storm): new dosectl pid 2953243 after ~1400 ms at 21:27:33; old pid 2383899 state: STATE         
+ 1273880       2101 pumpd              RECEIVE       
+ 1273880       2101 pumpd              NANOSLEEP     
+ 1273881       2102 bolusguard         RECEIVE       
+ 1273882       2103 cgmfeed            NANOSLEEP     
+ 1273884       2105 bgwatch            NANOSLEEP     
+ 1273884       2105 bgwatch            RECEIVE       
+ 2953243       2104 dosectl            NANOSLEEP     
+== after S18 (therapy clock), 21:29:13
+mode RUNNING  cgm 221 mg/dL  predicted 206  iob 0.00 U  basal 0.50 U/h (prescribed 0.50)  alarms 0x4
+events: 31 lines
+mode RUNNING  cgm 221 mg/dL  predicted 206  iob 0.00 U  basal 0.50 U/h (prescribed 0.50)  alarms 0x4
+#1   1021.0 min INFO     NONE               Supervisor started; delivery held until the controller connects
+#2   1022.0 min INFO     NONE               Controller session fd3a7929 connected (pid 1273883)
+#3   1022.0 min ACCEPT   NONE               Basal set to 0.3 U/h
+#4   1080.1 min ACCEPT   NONE               Delivering 4 U bolus; 4 U on board after
+#5   1092.2 min DELIVERY CONTROLLER_DIED    Controller gone; holding last basal for up to 30 min
+#6   1092.2 min ALARM    CONTROLLER_DIED    Dose controller stopped running
+#7   1092.2 min INFO     NONE               Controller session 74baa247 connected (pid 1777691)
+#8   1092.2 min CLEAR    CONTROLLER_DIED    Controller back; basal follows its schedule again
+#9   1092.2 min ACCEPT   NONE               Basal set to 0.3 U/h
+#10   1155.0 min ACCEPT   NONE               Basal set to 0.4 U/h
+#11   1222.4 min DELIVERY CONTROLLER_DIED    Controller gone; holding last basal for up to 30 min
+#12   1222.4 min ALARM    CONTROLLER_DIED    Dose controller stopped running
+#13   1222.4 min INFO     NONE               Controller session 9a60bf66 connected (pid 2383899)
+#14   1222.4 min CLEAR    CONTROLLER_DIED    Controller back; basal follows its schedule again
+#15   1222.4 min ACCEPT   NONE               Basal set to 0.4 U/h
+#16   1230.0 min ACCEPT   NONE               Delivering 3 U bolus; 5.25 U on board after
+#17   1297.6 min DELIVERY CONTROLLER_DIED    Controller gone; holding last basal for up to 30 min
+#18   1297.6 min ALARM    CONTROLLER_DIED    Dose controller stopped running
+#19   1297.6 min ALARM    CRASH_LOOP         Controller died 3 times in 60 s: crash loop
+#20   1297.6 min INFO     NONE               Controller session 8b914d82 connected (pid 2953243)
+#21   1297.6 min CLEAR    CONTROLLER_DIED    Controller back; basal follows its schedule again
+#22   1297.6 min ACCEPT   NONE               Basal set to 0.4 U/h
+#23   1395.1 min ACCEPT   NONE               Basal set to 0.3 U/h
+#24   1440.1 min VETO     CRASH_LOOP_BOLUS   Refused 4 U bolus: controller is crash-looping; basal only until acknowledged
+#25   1575.0 min VETO     CRASH_LOOP_BOLUS   Refused 2 U bolus: controller is crash-looping; basal only until acknowledged
+#26   1635.1 min ACCEPT   NONE               Basal set to 0.2 U/h
+#27   1875.0 min ACCEPT   NONE               Basal set to 0.3 U/h
+#28   2055.0 min ACCEPT   NONE               Basal set to 0.4 U/h
+#29   2235.1 min ACCEPT   NONE               Basal set to 0.5 U/h
+#30   2280.1 min VETO     CRASH_LOOP_BOLUS   Refused 6 U bolus: controller is crash-looping; basal only until acknowledged
+== slm/bgwatch output
+bgwatch: running as uid 2105 gid 2105
+bgwatch: channel /dev/name/local/bg-watch, controller = exe /data/bg/bin/dosectl uid 2104 type dosectl_t (id ok), period 500 ms, 2 misses, FIFO 45
+dosectl: pid 1273883 start mono 15490 ms, shared clock read in 0 ms
+dosectl: pid 1273883 first verdict at mono 15491 ms (1 ms after start): #2 Basal set to 0.3 U/h
+bgwatch: 15991 ms watching verified dosectl pid 1273883
+bgwatch: 22504 ms verified dosectl pid 1273883 sent no beat for 1002 ms (2 misses): SIGKILL sent
+slm: Component 'dosectl' (pid 1273883) terminated by uncaught signal 9
+dosectl: pid 1777691 start mono 22507 ms, shared clock read in 1 ms
+dosectl: pid 1777691 first verdict at mono 22508 ms (1 ms after start): #2 Basal set to 0.3 U/h
+bgwatch: 23006 ms watching verified dosectl pid 1777691
+bgwatch: 35531 ms verified dosectl pid 1777691 sent no beat for 1002 ms (2 misses): SIGKILL sent
+slm: Component 'dosectl' (pid 1777691) terminated by uncaught signal 9
+dosectl: pid 2383899 start mono 35532 ms, shared clock read in 0 ms
+dosectl: pid 2383899 first verdict at mono 35533 ms (1 ms after start): #2 Basal set to 0.4 U/h
+bgwatch: 36032 ms watching verified dosectl pid 2383899
+bgwatch: 43046 ms verified dosectl pid 2383899 sent no beat for 1002 ms (2 misses): SIGKILL sent
+slm: Component 'dosectl' (pid 2383899) terminated by uncaught signal 9
+dosectl: pid 2953243 start mono 43048 ms, shared clock read in 0 ms
+dosectl: pid 2953243 first verdict at mono 43049 ms (1 ms after start): #2 Basal set to 0.4 U/h
+bgwatch: 43547 ms watching verified dosectl pid 2953243

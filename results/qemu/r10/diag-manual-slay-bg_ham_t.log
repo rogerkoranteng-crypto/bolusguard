@@ -1,0 +1,20 @@
+  909341       2104 dosectl            STOPPED       
+== slog all last
+Nov 15 18:59:41.750                 io_sock.221197          main_buffer     34  iousb0: detached
+Nov 15 18:59:42.757              io_usb_otg.360467           io-usb-otg     12  usbdi_client_connect(62)[tid:8]: pid 221197 proc=io-sock 221197 usbdi_client 43bb21a1d0
+Nov 15 18:59:42.757              io_usb_otg.360467           io-usb-otg     12  usbdi_sci1xx_connect(53)[tid:8]: 
+Nov 15 18:59:42.757              io_usb_otg.360467           io-usb-otg     12  usbdi_resmgr_connect(313)[tid:8]: usbdi_resmgr_connect: pid 221197 usbdi_client 43bb21a1d0 
+Nov 15 18:59:42.757              io_usb_otg.360467           io-usb-otg     12  usbdi_client_disconnect(102)[tid:8]: pid 221197 proc=io-sock 221197 usbdi_client 43bb21a1d0
+Nov 15 18:59:42.757              io_usb_otg.360467           io-usb-otg     12  usbdi_sci1xx_disconnect(118)[tid:8]: usbdi_client 0x43bb21a1d0, 43bb1c2860
+Nov 15 18:59:42.757                 io_sock.221197          main_buffer     34  iousb0: <io-usb-otg> on QNX
+Nov 15 18:59:42.757              io_usb_otg.360467           io-usb-otg     12  usbdi_client_connect(62)[tid:8]: pid 221197 proc=io-sock 221197 usbdi_client 43bb20f8b0
+Nov 15 18:59:42.757              io_usb_otg.360467           io-usb-otg     12  usbdi_sci1xx_connect(53)[tid:8]: 
+Nov 15 18:59:42.757              io_usb_otg.360467           io-usb-otg     12  usbdi_resmgr_connect(313)[tid:8]: usbdi_resmgr_connect: pid 221197 usbdi_client 43bb20f8b0 
+Nov 15 18:59:42.757              io_usb_otg.360467           io-usb-otg     12  usbdi_client_connect(62)[tid:8]: pid 221197 proc=io-sock 221197 usbdi_client 43bb20cc50
+Nov 15 18:59:42.757              io_usb_otg.360467           io-usb-otg     12  usbdi_sci1xx_connect(53)[tid:8]: 
+Nov 15 18:59:42.757              io_usb_otg.360467           io-usb-otg     12  usbdi_resmgr_connect(313)[tid:8]: usbdi_resmgr_connect: pid 221197 usbdi_client 43bb20cc50 
+Nov 15 18:59:44.548        sshd_session.1101826..1                 slog*     0  <38>Nov 15 18:59:44 sshd-session[1101826-1]: Postponed publickey for root from 10.0.2.2 port 60894 ssh2 [preauth]
+Nov 15 18:59:44.554        sshd_session.1101826..2                 slog*     0  <38>Nov 15 18:59:44 sshd-session[1101826-1]: Accepted publickey for root from 10.0.2.2 port 60894 ssh2: ED25519 SHA256:<redacted>
+== manual slay as bg_ham_t
+rc=1
+ 1191957       2104 dosectl            NANOSLEEP     

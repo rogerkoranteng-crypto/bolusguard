@@ -1,0 +1,60 @@
+QNX [host] 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+       1 procnto-smp-instr -P 21 -mr -d 0777 -u 0777 
+stack stopped (0 left)
+== bolusguard
+-- t=1 s: FIFO-20 spinner on CPU 0 for 3 s
+-- during the spin (priority column):
+14589973 pumpd                1  55f RECEIVE       
+14589973 pumpd                2 100f NANOSLEEP     
+14606358 bolusguard           1  50f RECEIVE       
+14622744 dosectl              1  10f NANOSLEEP     
+14647321 bgload               1  20f NANOSLEEP     
+14647321 bgload               2  20f RUNNING       
+-- /dev/pump0 read every 2 ms from CPU 1 (t=0 is 1 s before the spin):
+before: motor running, basal 0.00 U/h, writer attached, dead-man ok, supervisor losses 0
+t=0.0 ms   watching (no kill)
+after 7000 ms: motor running, basal 0.00 U/h, writer attached, dead-man ok, supervisor losses 0
+RESULT writer_gone_ms=-1.0 supervisor_back_ms=-1.0 motor_stopped_ms=-1.0 delivered_after_kill_mU=0 motor_running_at_end=1
+-- controller round trips (MsgSend to verdict, 20,000 commands):
+dosectl: pid 14622744 start mono 814588 ms, shared clock read in 0 ms
+{"commands": 20000, "vetoed": 20000, "rtt_us": {"p50": 35.9, "p99": 511.3, "p999": 2374.7, "max": 3419.6}}
+-- pump:
+motor      enabled
+basal      0.00 U/h
+bolus left 0.00 U
+delivered  0.000 U
+reservoir  200 U
+dead-man   ok
+writer     bolusguard attached
+stall trips 0, worst motor-tick gap 7 ms, watchdog worst late 3 ms
+-- bolusguard alarms:
+mode HOLDOVER  cgm -1 mg/dL  predicted -1  iob 0.00 U  basal 0.00 U/h (prescribed 0.00)  alarms 0x2
+== bolusguard-noprio
+-- t=1 s: FIFO-20 spinner on CPU 0 for 3 s
+-- during the spin (priority column):
+14802965 pumpd                1  55f RECEIVE       
+14802965 pumpd                2 100f NANOSLEEP     
+14819350 bolusguard-noprio    1  20f READY         
+14835736 dosectl              1  10f REPLY         
+14860313 bgload               1  20f NANOSLEEP     
+14860313 bgload               2  20f RUNNING       
+-- /dev/pump0 read every 2 ms from CPU 1 (t=0 is 1 s before the spin):
+before: motor running, basal 0.00 U/h, writer attached, dead-man ok, supervisor losses 0
+t=0.0 ms   watching (no kill)
+t=1898.3 ms   motor STOPPED (dead-man)
+after 7000 ms: motor stopped, basal 0.00 U/h, writer attached, dead-man TRIPPED, supervisor losses 0
+RESULT writer_gone_ms=-1.0 supervisor_back_ms=-1.0 motor_stopped_ms=1898.3 delivered_after_kill_mU=0 motor_running_at_end=0
+-- controller round trips (MsgSend to verdict, 20,000 commands):
+dosectl: pid 14835736 start mono 835362 ms, shared clock read in 0 ms
+{"commands": 20000, "vetoed": 20000, "rtt_us": {"p50": 42.0, "p99": 779.4, "p999": 3055.1, "max": 3001052.0}}
+-- pump:
+motor      stopped
+basal      0.00 U/h
+bolus left 0.00 U
+delivered  0.000 U
+reservoir  200 U
+dead-man   TRIPPED
+writer     bolusguard attached
+stall trips 0, worst motor-tick gap 10 ms, watchdog worst late 6 ms
+-- bolusguard alarms:
+mode STOPPED  cgm -1 mg/dL  predicted -1  iob 0.00 U  basal 0.00 U/h (prescribed 0.00)  alarms 0x4a

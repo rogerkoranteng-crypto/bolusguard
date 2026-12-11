@@ -1,0 +1,16 @@
+# The pump driver dies and slm restarts it.
+name      S22-pump-driver-restarts
+title     pumpd killed and restarted: bolusguard reconnects, keeps delivery stopped until acknowledged
+recall    Design probe: after a driver restart nothing could recover
+recording 1001_0_20210730
+start     4695
+length    120
+at 20  kill_pump 500                       # back after 0.5 s (5 min of therapy time at 600x)
+at 40  bolus 200                           # still stopped: refused
+at 60  ack
+at 70  bolus 200                           # pump back and acknowledged: allowed
+expect alarm PUMP_UNREACHABLE
+expect veto DELIVERY_LOCKED at 40
+expect accepted 200 at 70
+expect basal_at 90 on
+expect final_mode RUNNING

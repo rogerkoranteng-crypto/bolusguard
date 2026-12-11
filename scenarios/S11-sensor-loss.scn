@@ -1,0 +1,14 @@
+# CGM stops reporting.
+name      S11-sensor-loss
+title     Sensor goes quiet; calculated boluses refused until it returns
+recall    Recall Z-1553-2020 (stale glucose) generalised: no current glucose, no calculated dose
+recording 1003_0_20210831
+start     150
+length    240
+at 30  sensor_stop
+at 90  calc_bolus 0
+at 150 sensor_start
+at 180 calc_bolus 0
+expect alarm SENSOR_LOST
+expect veto CGM_STALE at 90
+expect accepts_ge 1

@@ -1,0 +1,90 @@
+ 1208342          0 slm                1208342
+ 1220632       2101 pumpd              1208342
+ 1220633       2102 bolusguard         1208342
+ 1220634       2103 cgmfeed            1208342
+ 1220635       2104 dosectl            1208342
+ 1220636          0 bgwatch            1208342
+-rw-r--r--  3 2104 2104 21 2026-11-15 20:33 /dev/shmem/bg-dosectl.beat
+-rw-r--r--  2 root root  6 2026-11-15 20:32 /dev/shmem/bg-t0
+== hung 1 (beat tampered by root): SIGSTOP dosectl 1220635 at 20:33:05; cgmfeed 1220634
+   root (user_root_t) wrote '1220634 999999' into the beat file
+   hung 1 (beat tampered by root): new dosectl pid 1581083 after ~700 ms; old pid 1220635 state: STATE         ; cgmfeed now 1220634 (was 1220634)
+== hung 2 (during qnxuser storm): SIGSTOP dosectl 1581083 at 20:34:17; cgmfeed 1220634
+   hung 2 (during qnxuser storm): new dosectl pid 2289691 after ~1300 ms; old pid 1581083 state: STATE         ; cgmfeed now 1220634 (was 1220634)
+== hung 3 (during qnxuser storm): SIGSTOP dosectl 2289691 at 20:34:24; cgmfeed 1220634
+   hung 3 (during qnxuser storm): new dosectl pid 2916379 after ~1400 ms; old pid 2289691 state: STATE         ; cgmfeed now 1220634 (was 1220634)
+== bgwatch log (slog/stdout)
+== slm signal-9 lines
+Nov 15 20:33:05.824                    slm.1208342                 high*     0  slm: Component 'dosectl' (pid 1220635) terminated by uncaught signal 9
+Nov 15 20:34:18.470                    slm.1208342                 high      0  slm: Component 'dosectl' (pid 1581083) terminated by uncaught signal 9
+Nov 15 20:34:25.986                    slm.1208342                 high      0  slm: Component 'dosectl' (pid 2289691) terminated by uncaught signal 9
+ 1220632       2101 pumpd              RECEIVE       
+ 1220632       2101 pumpd              NANOSLEEP     
+ 1220633       2102 bolusguard         RECEIVE       
+ 1220634       2103 cgmfeed            NANOSLEEP     
+ 1220636          0 bgwatch            NANOSLEEP     
+ 2916379       2104 dosectl            NANOSLEEP     
+== after S18 (therapy clock), 20:36:06
+mode RUNNING  cgm -1 mg/dL  predicted -1  iob 0.00 U  basal 0.30 U/h (prescribed 0.30)  alarms 0
+events: 65 lines
+5
+#5      0.0 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#6      0.1 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#7      0.1 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#8      0.1 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#9      0.1 min DELIVERY CONTROLLER_DIED    Controller gone; holding last basal for up to 30 min
+#10      0.1 min ALARM    CONTROLLER_DIED    Dose controller stopped running
+#11      0.1 min INFO     NONE               Controller session 07a7bab2 connected (pid 1581083)
+#12      0.1 min CLEAR    CONTROLLER_DIED    Controller back; basal follows its schedule again
+#13      0.1 min ACCEPT   NONE               Basal set to 0.3 U/h
+#14      0.1 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#15      0.2 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#16      0.2 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#17      0.2 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#18      0.2 min ACCEPT   NONE               Basal set to 0.4 U/h
+#19      0.2 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#20      0.3 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#21      0.3 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#22      0.3 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#23      0.3 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#24      0.4 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#25      0.4 min VETO     BG_INPUT_STALE     Refused 3 U bolus: its glucose value is stamped in the future
+#26      0.4 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#27      0.4 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#28      0.4 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#29      0.5 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#30      0.5 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#31      0.5 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#32      0.5 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#33      0.6 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#34      0.6 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#35      0.6 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#36      0.6 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#37      0.6 min ACCEPT   NONE               Basal set to 0.3 U/h
+#38      0.7 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#39      0.7 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#40      0.7 min VETO     BG_INPUT_STALE     Refused 4 U bolus: its glucose value is stamped in the future
+#41      0.7 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#42      0.7 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#43      0.8 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#44      0.8 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#45      0.8 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#46      0.8 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#47      0.9 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#48      0.9 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#49      0.9 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#50      0.9 min VETO     BG_INPUT_STALE     Refused 2 U bolus: its glucose value is stamped in the future
+#51      0.9 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#52      1.0 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#53      1.0 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#54      1.0 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#55      1.0 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#56      1.0 min ACCEPT   NONE               Basal set to 0.2 U/h
+#57      1.1 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#58      1.1 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#59      1.1 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#60      1.1 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#61      1.2 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#62      1.2 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#63      1.2 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#64      1.2 min REJECT   MALFORMED          Glucose sample stamped in the future ignored

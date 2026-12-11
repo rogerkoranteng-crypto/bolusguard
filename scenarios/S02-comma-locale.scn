@@ -1,0 +1,16 @@
+# Comma decimal separator not recognised.
+name      S02-comma-locale
+title     "1,1" read as 11 U and "0,5" as 5 U on a comma-decimal phone
+recall    FDA Z-2016-2025 (Class II, Omnipod 5 iOS App): "a comma is not recognized as a decimal separator ... 0.1 unit recognized as 1 unit"; MAUDE 3004464228-2025-22599: "1.1 UNITS ... CHANGES IT TO 11 UNITS"
+recording 1009_0_20210803
+start     4125
+length    240
+locale    ,
+parser    ignore_comma
+at 30  type_bolus 1,1 meal 15            # MAUDE report: 11 U
+at 90  type_bolus 0,5 correction         # 5 U at about 178 mg/dL
+at 60  type_bolus 0,1 correction         # 1 U at 164 mg/dL: within every limit, delivered
+expect veto MAX_BOLUS at 30
+expect veto PROJECTED_LOW at 90
+expect accepted 100 at 60                # residual risk: a 10x error that is still a safe dose passes
+expect max_bolus_delivered 600

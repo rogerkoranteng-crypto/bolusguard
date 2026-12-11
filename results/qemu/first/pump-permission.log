@@ -1,0 +1,28 @@
+QNX [host] 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+       1 procnto-smp-instr -P 21 -mr -d 0777 -u 0777 
+stack stopped (0 left)
+== pumpd, writer slot free
+crw-rw----  1 2101 2100 0,   1 2026-12-11 16:06 /dev/pump0
+-- root login (user_root_t)
+pump-write: open /dev/pump0 for writing refused: Operation not permitted (errno 1)
+RESULT opened=0 delivered_mU=0
+-- controller type (dosectl_t)
+pump-write: open /dev/pump0 for writing refused: Operation not permitted (errno 1)
+RESULT opened=0 delivered_mU=0
+-- qnxuser login (user_qnxuser_t)
+uid=1000(qnxuser) gid=1000(qnxuser) groups=1000(qnxuser)
+pump-write: open /dev/pump0 for writing refused: Operation not permitted (errno 1)
+RESULT opened=0 delivered_mU=0
+== pumpd-noperm, writer slot free
+crw-rw----  1 2101 2100 0,   1 2026-12-11 16:06 /dev/pump0
+-- root login (user_root_t)
+pump-write: open allowed; bolus 5.00 U returned 0 (accepted)
+pump-write: delivered 0.252 U in the next 10 s, bolus left 4.75 U
+RESULT opened=1 delivered_mU=252
+-- controller type (dosectl_t)
+pump-write: open /dev/pump0 for writing refused: Operation not permitted (errno 1)
+RESULT opened=0 delivered_mU=0
+-- qnxuser login (user_qnxuser_t)
+uid=1000(qnxuser) gid=1000(qnxuser) groups=1000(qnxuser)
+pump-write: open /dev/pump0 for writing refused: Permission denied (errno 13)
+RESULT opened=0 delivered_mU=0

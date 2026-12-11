@@ -1,0 +1,9 @@
+== second start while the first runs, 22:31:28
+refusing to start: bolusguard's slm or a component is already running: slm(1450006) pumpd(1462296) bolusguard(1462297) cgmfeed(1462298) dosectl(1978395) 
+stop it first (slay slm, then pumpd bolusguard cgmfeed dosectl bgwatch)
+rc=3
+== symlink script
+refusing to start: bolusguard's slm or a component is already running: slm(1450006) pumpd(1462296) bolusguard(1462297) cgmfeed(1462298) dosectl(1978395) 
+stop it first (slay slm, then pumpd bolusguard cgmfeed dosectl bgwatch)
+rc=3
+0

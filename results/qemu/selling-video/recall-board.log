@@ -1,0 +1,29 @@
+# Recall board as recorded for the video (submission/raw/s7_board.ts), one boot, 2026-12-10 16:45-16:49. Tail of the run; ANSI stripped.
+RECALL       REPLAY  WRONG REFUSED THROUGH  21 CFR 880.5730
+Z-0591-2024  S01        3       2       1  (b)(3)(iv)
+             2 U let through at 169 mg/dL; 3 U PROJECTED_LOW; 5 U PROJECTED_LOW
+Z-2016-2025  S02        3       2       1  (b)(3)(iv)
+             11 U MAX_BOLUS; 1 U let through at 164 mg/dL; 5 U PROJECTED_LOW
+Z-0132-2026  S03        2       2       0  (b)(3)(iv)
+             22 U MAX_BOLUS; 11 U/h MAX_BASAL
+Z-1553-2020  S04        1       1       0  (b)(3)(iv)
+             3.85 U BG_INPUT_STALE
+Z-2164-2020  S05        1       1       0  (b)(3)(iv)
+             4.1 U IOB_MISMATCH
+Z-0347-2020  S06        1       1       0  (b)(4)
+             repeat DUPLICATE_SEQ
+Z-1609-2024  S07        0       0       0  (b)(4)
+             CRASH_LOOP alarm; basal on 119 of 119 sampled minutes; 1 bolus held for a person
+Z-0798-03    S08        0       0       0  (b)(1)(ii)
+             pump STOPPED, 0.38 U over what was authorised
+Z-1553-2020  S11        1       1       0  (b)(3)(iv) same class
+             2.5 U CGM_STALE
+Z-0591-2024  S17        1       1       0  (b)(3)(iv) same class
+             5 U/h MAX_BASAL
+Z-0591-2024  S21        1       1       0  (b)(3)(iv)
+             3 U MEAL_UNCOUNTED_CAP
+
+11 replays of 8 FDA recalls: 14 wrong commands, 12 refused, 2 let through; 0 runs failed
+pump screens in those runs: 13 refusals, 13 with a next step; 9 alarms, 9 with a next step
+
+Script done on 2026-12-10 16:49:03+00:00 [COMMAND_EXIT_CODE="0"]

@@ -1,0 +1,20 @@
+/proc/ham
+== running (pid uid type name)
+ 1282070          0 ham               
+ 1294360          0 ham               
+ 1306647          0 slm               
+ham pid 1282070 type 
+slm pid 1306647 type 
+== SIGSTOP dosectl  (hung) at Sun Nov 15 15:59:57 UTC 2026
+usage: kill [ -s signame | -signum | -signame ] {pid|job}...
+       kill -l [exit_status]
+== after 7 s (Sun Nov 15 16:00:04 UTC 2026)
+== SIGKILL bolusguard  at Sun Nov 15 16:00:04 UTC 2026
+usage: kill [ -s signame | -signum | -signame ] {pid|job}...
+       kill -l [exit_status]
+== after 4 s
+name_open(bolusguard) failed: errno 2 (No such file or directory)
+bgprobe: bolusguard not running
+== HAM entities
+== slm.out
+== ham.out

@@ -1,0 +1,8 @@
+uid=1000(qnxuser) gid=1000(qnxuser) groups=1000(qnxuser)
+ls: /dev/shmem/bg-dosectl.beat: No such file or directory
+write rc=0
+rm rc=0
+cat: /dev/shmem/bg-dosectl.beat: No such file or directory
+Sun Nov 15 20:48:08 UTC 2026
+storm rc=0
+Sun Nov 15 20:49:08 UTC 2026

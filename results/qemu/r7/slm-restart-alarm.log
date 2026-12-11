@@ -1,0 +1,23 @@
+== plain -P 21 image (ifs-cap.bin), slm -R 600/min, 1 kill of bolusguard, Sun Nov 15 03:05:02 PM UTC 2026
+     pid Arguments
+== slm -R 600/min: running before
+  737304   1 pumpd             
+  737304   2 pumpd             
+  737305   1 bolusguard        
+  737306   1 cgmfeed           
+  737307   1 dosectl           
+tools/slm_crashloop_qnx.sh[15]: kill: 737305: No such process
+slm: Compokill 0: pid 737305
+nent 'bolusguard' (pid 737305) terminated by uncaught signal 9
+== after 1 kills
+  737304 pumpd             
+  839705 bolusguard        
+mode RUNNING  cgm 113 mg/dL  predicted 113  iob 0.00 U  basal 0.00 U/h (prescribed 0.00)  alarms 0
+mode RUNNING  cgm 113 mg/dL  predicted 113  iob 0.00 U  basal 0.00 U/h (prescribed 0.00)  alarms 0
+#1      0.0 min ALARM    SUPERVISOR_RESTARTED Supervisor restarted; insulin on board rebuilt from 0 pump records
+#2      0.0 min INFO     NONE               Controller session 7705914a connected (pid 839707)
+motor      enabled
+dead-man   ok
+stall trips 0, worst motor-tick gap 6 ms, watchdog worst late 2 ms
+Nov 15 15:05:05.753                     slm.729110                 high*     0  slm: Component 'bolusguard' (pid 737305) terminated by uncaught signal 9
+VM stopped Sun Nov 15 03:05:11 PM UTC 2026

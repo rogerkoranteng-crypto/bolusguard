@@ -1,0 +1,99 @@
+Test project bolusguard/build
+      Start  1: unit
+      Start  2: sim/S01-decimal-dropped
+      Start  4: sim/S02-comma-locale
+      Start  6: sim/S03-digit-duplicated
+      Start  8: sim/S04-stale-glucose
+      Start 10: sim/S05-iob-not-subtracted
+      Start 12: sim/S06-retransmit
+      Start 14: sim/S07-crash-loop
+ 1/47 Test  #2: sim/S01-decimal-dropped ...........   Passed    0.01 sec
+ 2/47 Test  #4: sim/S02-comma-locale ..............   Passed    0.00 sec
+ 3/47 Test  #6: sim/S03-digit-duplicated ..........   Passed    0.00 sec
+ 4/47 Test  #8: sim/S04-stale-glucose .............   Passed    0.00 sec
+ 5/47 Test #10: sim/S05-iob-not-subtracted ........   Passed    0.00 sec
+ 6/47 Test #12: sim/S06-retransmit ................   Passed    0.00 sec
+      Start 16: sim/S08-motor-overdelivery
+      Start 18: sim/S09-controller-hang
+      Start 20: sim/S10-corrupt-messages
+      Start 22: sim/S11-sensor-loss
+      Start 24: sim/S12-real-hypo-suspend
+      Start 26: sim/S13-bolus-at-low
+ 7/47 Test #14: sim/S07-crash-loop ................   Passed    0.01 sec
+ 8/47 Test  #1: unit ..............................   Passed    0.01 sec
+ 9/47 Test #16: sim/S08-motor-overdelivery ........   Passed    0.01 sec
+10/47 Test #18: sim/S09-controller-hang ...........   Passed    0.00 sec
+11/47 Test #20: sim/S10-corrupt-messages ..........   Passed    0.00 sec
+12/47 Test #22: sim/S11-sensor-loss ...............   Passed    0.00 sec
+      Start 28: sim/S14-supervisor-killed
+      Start 30: sim/S15-unauthorized-pump-write
+      Start 32: sim/S16-bolus-stacking
+      Start 34: sim/S17-basal-decimal
+      Start 36: sim/S18-clean-day
+      Start 38: sim/S19-pump-refuses-bolus
+13/47 Test #24: sim/S12-real-hypo-suspend .........   Passed    0.01 sec
+14/47 Test #26: sim/S13-bolus-at-low ..............   Passed    0.01 sec
+15/47 Test #28: sim/S14-supervisor-killed .........   Passed    0.00 sec
+16/47 Test #30: sim/S15-unauthorized-pump-write ...   Passed    0.00 sec
+17/47 Test #32: sim/S16-bolus-stacking ............   Passed    0.00 sec
+18/47 Test #34: sim/S17-basal-decimal .............   Passed    0.00 sec
+      Start 40: sim/S20-pump-driver-dies
+      Start 42: sim/S21-decimal-slip-as-meal
+      Start 44: sim/S22-pump-driver-restarts
+      Start 46: fuzz/dose-numbers
+      Start 47: sim/real-data-sweep
+19/47 Test #36: sim/S18-clean-day .................   Passed    0.01 sec
+20/47 Test #38: sim/S19-pump-refuses-bolus ........   Passed    0.01 sec
+21/47 Test #40: sim/S20-pump-driver-dies ..........   Passed    0.00 sec
+22/47 Test #42: sim/S21-decimal-slip-as-meal ......   Passed    0.00 sec
+23/47 Test #44: sim/S22-pump-driver-restarts ......   Passed    0.00 sec
+24/47 Test #46: fuzz/dose-numbers .................   Passed    0.03 sec
+25/47 Test #47: sim/real-data-sweep ...............   Passed    0.04 sec
+      Start  3: e2e/S01-decimal-dropped
+26/47 Test  #3: e2e/S01-decimal-dropped ...........   Passed   24.46 sec
+      Start  5: e2e/S02-comma-locale
+27/47 Test  #5: e2e/S02-comma-locale ..............   Passed   24.46 sec
+      Start  7: e2e/S03-digit-duplicated
+28/47 Test  #7: e2e/S03-digit-duplicated ..........   Passed   24.46 sec
+      Start  9: e2e/S04-stale-glucose
+29/47 Test  #9: e2e/S04-stale-glucose .............   Passed   24.46 sec
+      Start 11: e2e/S05-iob-not-subtracted
+30/47 Test #11: e2e/S05-iob-not-subtracted ........   Passed   24.46 sec
+      Start 13: e2e/S06-retransmit
+31/47 Test #13: e2e/S06-retransmit ................   Passed   12.46 sec
+      Start 15: e2e/S07-crash-loop
+32/47 Test #15: e2e/S07-crash-loop ................   Passed   18.46 sec
+      Start 17: e2e/S08-motor-overdelivery
+33/47 Test #17: e2e/S08-motor-overdelivery ........   Passed   12.47 sec
+      Start 19: e2e/S09-controller-hang
+34/47 Test #19: e2e/S09-controller-hang ...........   Passed   15.46 sec
+      Start 21: e2e/S10-corrupt-messages
+35/47 Test #21: e2e/S10-corrupt-messages ..........   Passed    9.46 sec
+      Start 23: e2e/S11-sensor-loss
+36/47 Test #23: e2e/S11-sensor-loss ...............   Passed   24.46 sec
+      Start 25: e2e/S12-real-hypo-suspend
+37/47 Test #25: e2e/S12-real-hypo-suspend .........   Passed   20.46 sec
+      Start 27: e2e/S13-bolus-at-low
+38/47 Test #27: e2e/S13-bolus-at-low ..............   Passed   18.46 sec
+      Start 29: e2e/S14-supervisor-killed
+39/47 Test #29: e2e/S14-supervisor-killed .........   Passed   12.46 sec
+      Start 31: e2e/S15-unauthorized-pump-write
+40/47 Test #31: e2e/S15-unauthorized-pump-write ...   Passed    6.46 sec
+      Start 33: e2e/S16-bolus-stacking
+41/47 Test #33: e2e/S16-bolus-stacking ............   Passed   18.46 sec
+      Start 35: e2e/S17-basal-decimal
+42/47 Test #35: e2e/S17-basal-decimal .............   Passed   12.47 sec
+      Start 37: e2e/S18-clean-day
+43/47 Test #37: e2e/S18-clean-day .................   Passed   29.26 sec
+      Start 39: e2e/S19-pump-refuses-bolus
+44/47 Test #39: e2e/S19-pump-refuses-bolus ........   Passed   12.47 sec
+      Start 41: e2e/S20-pump-driver-dies
+45/47 Test #41: e2e/S20-pump-driver-dies ..........   Passed    9.46 sec
+      Start 43: e2e/S21-decimal-slip-as-meal
+46/47 Test #43: e2e/S21-decimal-slip-as-meal ......   Passed   15.46 sec
+      Start 45: e2e/S22-pump-driver-restarts
+47/47 Test #45: e2e/S22-pump-driver-restarts ......   Passed   12.46 sec
+
+100% tests passed, 0 tests failed out of 47
+
+Total Test time (real) = 383.02 sec

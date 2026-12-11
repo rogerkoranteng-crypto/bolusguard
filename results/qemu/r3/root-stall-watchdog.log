@@ -1,0 +1,40 @@
+== /dev/pump0 as uid 1000
+crw-rw----  1 root root 0,   1 2026-11-14 18:28 /dev/pump0
+cat: /dev/pump0: Operation not permitted
+uid1000 open exit=1
+== before stall
+motor      enabled
+basal      0.00 U/h
+bolus left 0.00 U
+delivered  0.000 U
+reservoir  200 U
+dead-man   ok
+writer     bolusguard attached
+stall trips 0, worst motor-tick gap 7 ms, watchdog worst late 3 ms
+mode RUNNING  cgm 113 mg/dL  predicted 113  iob 0.00 U  basal 0.00 U/h (prescribed 0.00)  alarms 0
+== root: 2 threads SCHED_FIFO 63 for 3 s
+Sat Nov 14 18:28:35 UTC 2026
+Sat Nov 14 18:28:38 UTC 2026
+== after stall
+motor      stopped
+basal      0.00 U/h
+bolus left 0.00 U
+delivered  0.000 U
+reservoir  200 U
+dead-man   TRIPPED
+writer     bolusguard attached
+stall trips 1, worst motor-tick gap 3003 ms, watchdog worst late 3 ms
+mode STOPPED  cgm 113 mg/dL  predicted 113  iob 0.00 U  basal 0.00 U/h (prescribed 0.00)  alarms 0x4a
+mode STOPPED  cgm 113 mg/dL  predicted 113  iob 0.00 U  basal 0.00 U/h (prescribed 0.00)  alarms 0x4a
+#1      0.0 min INFO     NONE               Supervisor started; delivery held until the controller connects
+#2      0.0 min INFO     NONE               Controller session ffc4dbc9 connected (pid 1118233)
+#3      0.1 min ALARM    PUMP_DEADMAN       Pump stopped itself: no refresh from bolusguard in time
+#4      0.1 min DELIVERY PUMP_DEADMAN       Pump had stopped on its own; delivery stays stopped
+#5      0.1 min ALARM    PUMP_DEADMAN       Insulin delivery stopped; clinician must check the patient and acknowledge
+#6      0.1 min DELIVERY CONTROLLER_SILENT  No heartbeat for 3214 ms; controller not trusted, holding basal
+#7      0.1 min ALARM    CONTROLLER_SILENT  Dose controller not responding
+Nov 14 18:28:30.111                  pumpd.1093654                audit      0  /dev/pump0 ready (dead-man 1000 ms, stall watchdog on, prio 100, 20 ms)
+Nov 14 18:28:35.157                  pumpd.1093654                audit      0  stall watchdog: motor tick silent for 25 ms, motor stopped
+Nov 14 18:28:38.136             bolusguard.1105943                audit      0  #3 t=0.1min ALARM PUMP_DEADMAN cgm=113: Pump stopped itself: no refresh from bolusguard in time
+Nov 14 18:28:38.136             bolusguard.1105943                audit      0  #4 t=0.1min DELIVERY PUMP_DEADMAN cgm=113: Pump had stopped on its own; delivery stays stopped
+Nov 14 18:28:38.136             bolusguard.1105943                audit      0  #5 t=0.1min ALARM PUMP_DEADMAN cgm=113: Insulin delivery stopped; clinician must check the patient and acknowledge

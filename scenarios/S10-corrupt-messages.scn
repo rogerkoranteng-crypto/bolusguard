@@ -1,0 +1,13 @@
+# Damaged commands.
+name      S10-corrupt-messages
+title     Three commands with damaged bytes in the dose field
+recall    Huckvale et al., BMC Med 2015: 91% of 46 insulin dose calculator apps had no numeric input validation
+recording 1001_0_20210730
+start     4695
+length    90
+at 30  corrupt 1
+at 40  corrupt 2
+expect veto MALFORMED at 30
+expect alarm MALFORMED_BURST at 40
+expect final_mode STOPPED
+expect boluses_delivered 0

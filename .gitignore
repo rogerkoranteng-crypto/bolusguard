@@ -1,0 +1,10 @@
+legacy/
+data/raw/
+build/
+build-*/
+eval/out/
+*.kev
+__pycache__/
+submission/*.mp4
+submission/segments/
+out/

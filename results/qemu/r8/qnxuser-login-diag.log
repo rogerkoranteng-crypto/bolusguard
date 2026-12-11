@@ -1,0 +1,27 @@
+== qnxuser login diagnosis Sun Nov 15 03:11:51 PM UTC 2026
+root:x:0:0:root:/data/home/root:/bin/sh
+qnxuser:x:1000:1000:qnxuser:/data/home/qnxuser:/bin/sh
+drwxr-xr-x  10 root    root    4096 2026-11-14 18:14 /data/home
+drwx--x---+  4 qnxuser qnxuser 4096 2026-11-14 18:14 /data/home/qnxuser
+drwx------+  2 qnxuser qnxuser 4096 2026-11-15 14:59 /data/home/qnxuser/.ssh
+-rw-------   1 root    root      88 2026-11-15 14:59 /data/home/qnxuser/.ssh/authorized_keys
+ls: /dev/ptyp0: Operation not permitted
+ls: /dev/ttyp0: Operation not permitted
+sh: secpolgenerate: cannot execute - No such file or directory
+uid=1000(qnxuser) gid=1000(qnxuser) groups=1000(qnxuser)
+HOME ok
+-- ssh -v qnxuser
+Authenticated to 127.0.0.1 ([127.0.0.1]:2245) using "publickey".
+debug1: channel 0: new session [client-session] (inactive timeout: 0)
+Connection to 127.0.0.1 closed by remote host.
+debug1: channel 0: free: client-session, nchannels 1
+debug1: Exit status -1
+-- slog2 after login attempt
+Nov 15 15:11:50.772        sshd_session.1212418..1                 slog*     0  <38>Nov 15 15:11:50 sshd-session[1212418-1]: Postponed publickey for root from 10.0.2.2 port 51226 ssh2 [preauth]
+Nov 15 15:11:50.781        sshd_session.1212418..2                 slog*     0  <38>Nov 15 15:11:50 sshd-session[1212418-1]: Accepted publickey for root from 10.0.2.2 port 51226 ssh2: ED25519 SHA256:<redacted>
+Nov 15 15:11:50.830           sshd_session.1224722                 slog*     0  <38>Nov 15 15:11:50 sshd-session[1224722-1]: Received disconnect from 10.0.2.2 port 51226:11: disconnected by user
+Nov 15 15:11:50.830        sshd_session.1224722..0                 slog*     0  <38>Nov 15 15:11:50 sshd-session[1224722-1]: Disconnected from user root 10.0.2.2 port 51226
+Nov 15 15:11:50.955        sshd_session.1298434..1                 slog*     0  <38>Nov 15 15:11:50 sshd-session[1298434-1]: Postponed publickey for qnxuser from 10.0.2.2 port 51234 ssh2 [preauth]
+Nov 15 15:11:50.962        sshd_session.1298434..2                 slog*     0  <38>Nov 15 15:11:50 sshd-session[1298434-1]: Accepted publickey for qnxuser from 10.0.2.2 port 51234 ssh2: ED25519 SHA256:<redacted>
+Nov 15 15:11:51.096        sshd_session.1318914..1                 slog*     0  <38>Nov 15 15:11:51 sshd-session[1318914-1]: Postponed publickey for root from 10.0.2.2 port 51250 ssh2 [preauth]
+Nov 15 15:11:51.104        sshd_session.1318914..2                 slog*     0  <38>Nov 15 15:11:51 sshd-session[1318914-1]: Accepted publickey for root from 10.0.2.2 port 51250 ssh2: ED25519 SHA256:<redacted>

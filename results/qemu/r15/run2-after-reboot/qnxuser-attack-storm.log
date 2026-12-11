@@ -1,0 +1,24 @@
+uid=1000(qnxuser) gid=1000(qnxuser) groups=1000(qnxuser)
+sh: cannot create /data/bg/run/dosectl/dosectl.crashloop: Permission denied
+run/dosectl counter rc=1
+run counter rc=1
+sh: cannot create /data/bg/run/dosectl.crashloop: Permission denied
+rm: /data/bg/run/dosectl: Permission denied
+rm run/dosectl rc=1
+mv: bad '/data/bg/run/dosectl': Permission denied
+mv run/dosectl rc=1
+total 16
+drwx------  2 2104 2104 4096 2026-11-15 21:51 .
+drwxr-xr-x  3 2101 2101 4096 2026-11-15 21:55 ..
+ls rc=0
+re-plant rc=0
+sh: cannot create /data/bg/run/bg-t0: Permission denied
+overwrite-run-t0 rc=1
+bgbeatattack: uid 1000 name_attach(bg-watch): Invalid argument
+dosectl pid seen:
+bgbeatattack: uid 1000 name_open(bg-watch): Operation not permitted
+Sun Nov 15 21:56:08 UTC 2026
+storm done
+Sun Nov 15 21:57:08 UTC 2026
+5
+5

@@ -1,0 +1,12 @@
+motor      enabled
+basal      0.30 U/h
+== kill 1
+RESULT writer_gone_ms=2.4 supervisor_back_ms=305.4 motor_stopped_ms=-1.0 delivered_after_kill_mU=0 motor_running_at_end=1
+== kill 2
+RESULT writer_gone_ms=2.3 supervisor_back_ms=308.4 motor_stopped_ms=-1.0 delivered_after_kill_mU=0 motor_running_at_end=1
+== kill 3
+RESULT writer_gone_ms=2.5 supervisor_back_ms=308.5 motor_stopped_ms=-1.0 delivered_after_kill_mU=0 motor_running_at_end=1
+== kill 4
+RESULT writer_gone_ms=2.4 supervisor_back_ms=305.4 motor_stopped_ms=-1.0 delivered_after_kill_mU=0 motor_running_at_end=1
+== kill 5
+RESULT writer_gone_ms=2.5 supervisor_back_ms=308.4 motor_stopped_ms=-1.0 delivered_after_kill_mU=1 motor_running_at_end=1

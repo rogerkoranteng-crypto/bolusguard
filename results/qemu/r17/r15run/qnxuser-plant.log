@@ -1,0 +1,49 @@
+uid=1000(qnxuser) gid=1000(qnxuser) groups=1000(qnxuser)
+lrwxrwxrwx  1 root    root      13 2026-12-10 03:15 /tmp -> /data/var/tmp
+drwxrwxrwt  2 qnxuser qnxuser 4096 2026-12-10 05:41 /tmp/bgslm
+old run dir counter rc=0
+/tmp counter rc=0
+mkdir: '/dev/shmem/bolusguard': Function not implemented
+default run dir counter rc=0
+symlink report rc=0
+ln: cannot create symbolic link from '/data/bg/run/bg-t0' to '/dev/shmem/bolusguard/dosectl.report'symlink shmem report rc=1
+: Function not implemented
+sh: cannot create /data/bg/run/dosectl.crashloop: No such file or directory
+run/dosectl.crashloop rc=1
+mkdir: '/data/bg/run/dosectl': No such file or directory
+mkdir run/dosectl rc=1
+ln: cannot create symbolic link from '/tmp/bgslm' to '/data/bg/run/dosectl': No such file or directory
+symlink run/dosectl rc=1
+sh: cannot create /data/bg/run/dosectl/dosectl.crashloop: No such file or directory
+run/dosectl/dosectl.crashloop rc=1
+ln: cannot create symbolic link from 'symlink in run/dosectl rc=1
+/tmp/bgslm/dosectl.crashloop' to '/data/bg/run/dosectl/dosectl.crashloop': No such file or directory
+symlink /tmp/slm.out rc=0
+shmem t0/beat rc=0
+log/slm.out rc=1
+sh: cannot create /data/bg/log/slm.out: No such file or directory
+slm xml rc=1
+sh: cannot create /data/bg/system/slm/bolusguard-slm-qemu-secure.xml: Permission denied
+bin rc=1
+sh: cannot create /data/bg/bin/dosectl: Permission denied
+data rc=1
+lib rc=1
+tools rc=1
+scenarios rc=1
+events rc=1
+sh: cannot create /data/bg/data/profiles/x: Permission denied
+sh: cannot create /data/bg/lib/x: Permission denied
+sh: cannot create /data/bg/tools/r15_slm_qnx.sh: Permission denied
+sh: cannot create /data/bg/scenarios/S18-clean-day.scn: Permission denied
+sh: cannot create /data/bg/r15-events.txt: Permission denied
+ls: /data/bg/run/dosectl: No such file or directory
+/dev/shmem/bolusguard:
+total 0
+-rw-r--r--  2 qnxuser qnxuser 2 2026-12-10 05:41 dosectl.crashloop
+
+/tmp/bgslm:
+total 16
+drwxrwxrwt  2 qnxuser qnxuser 4096 2026-12-10 05:41 .
+drwxrwxrwt  3 root    root    4096 2026-12-10 05:41 ..
+-rw-r--r--  1 qnxuser qnxuser    2 2026-12-10 05:41 dosectl.crashloop
+lrwxrwxrwx  1 qnxuser qnxuser   18 2026-12-10 05:41 dosectl.report -> /data/bg/run/bg-t0

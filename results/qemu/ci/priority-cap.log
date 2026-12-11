@@ -1,0 +1,40 @@
+== boot ifs-cap.bin
+       1 procnto-smp-instr -P 21 -mr -d 0777 -u 0777 
+motor      enabled
+basal      0.30 U/h
+mode RUNNING  cgm 113 mg/dL  predicted 113  iob 0.00 U  basal 0.30 U/h (prescribed 0.30)  alarms 0
+-- 17:22:56 qnxuser: 2 x SCHED_FIFO 63 for 5 s
+bgload: SCHED_FIFO 63 not granted
+bgload: SCHED_FIFO 63 not granted
+bgload rc=3
+17:23:01 root answered: motor      enabled dead-man   ok stall trips 0, worst motor-tick gap 7 ms, watchdog worst late 3 ms mode RUNNING  cgm 113 mg/dL  predicted 113  iob 0.00 U  basa
+17:23:05 root answered: motor      enabled dead-man   ok stall trips 0, worst motor-tick gap 7 ms, watchdog worst late 3 ms mode RUNNING  cgm 113 mg/dL  predicted 113  iob 0.00 U  basa
+17:23:09 root answered: motor      enabled dead-man   ok stall trips 0, worst motor-tick gap 7 ms, watchdog worst late 3 ms mode RUNNING  cgm 113 mg/dL  predicted 113  iob 0.00 U  basa
+17:23:13 root answered: motor      enabled dead-man   ok stall trips 0, worst motor-tick gap 7 ms, watchdog worst late 3 ms mode RUNNING  cgm 113 mg/dL  predicted 113  iob 0.00 U  basa
+17:23:17 root answered: motor      enabled dead-man   ok stall trips 0, worst motor-tick gap 7 ms, watchdog worst late 3 ms mode RUNNING  cgm 113 mg/dL  predicted 113  iob 0.00 U  basa
+17:23:21 root answered: motor      enabled dead-man   ok stall trips 0, worst motor-tick gap 7 ms, watchdog worst late 3 ms mode RUNNING  cgm 113 mg/dL  predicted 113  iob 0.00 U  basa
+17:23:26 root answered: motor      enabled dead-man   ok stall trips 0, worst motor-tick gap 7 ms, watchdog worst late 3 ms mode RUNNING  cgm 113 mg/dL  predicted 113  iob 0.00 U  basa
+17:23:30 root answered: motor      enabled dead-man   ok stall trips 0, worst motor-tick gap 7 ms, watchdog worst late 3 ms mode RUNNING  cgm 113 mg/dL  predicted 113  iob 0.00 U  basa
+17:23:34 root answered: motor      enabled dead-man   ok stall trips 0, worst motor-tick gap 7 ms, watchdog worst late 3 ms mode RUNNING  cgm 113 mg/dL  predicted 113  iob 0.00 U  basa
+17:23:38 root answered: motor      enabled dead-man   ok stall trips 0, worst motor-tick gap 7 ms, watchdog worst late 3 ms mode RUNNING  cgm 113 mg/dL  predicted 113  iob 0.00 U  basa
+17:23:42 root answered: motor      enabled dead-man   ok stall trips 0, worst motor-tick gap 7 ms, watchdog worst late 3 ms mode RUNNING  cgm 113 mg/dL  predicted 113  iob 0.00 U  basa
+17:23:46 root answered: motor      enabled dead-man   ok stall trips 0, worst motor-tick gap 7 ms, watchdog worst late 3 ms mode RUNNING  cgm 113 mg/dL  predicted 113  iob 0.00 U  basa
+== boot ifs.bin
+       1 procnto-smp-instr -mr -d 0777 -u 0777 
+motor      enabled
+basal      0.30 U/h
+mode RUNNING  cgm 113 mg/dL  predicted 113  iob 0.00 U  basal 0.30 U/h (prescribed 0.30)  alarms 0
+-- 17:24:18 qnxuser: 2 x SCHED_FIFO 63 for 5 s
+bgload rc=0
+17:24:24 root answered: motor      stopped dead-man   TRIPPED stall trips 1, worst motor-tick gap 5000 ms, watchdog worst late 4 ms mode STOPPED  cgm 113 mg/dL  predicted 113  iob 0.00 U  basa
+17:24:28 root answered: motor      stopped dead-man   TRIPPED stall trips 1, worst motor-tick gap 5000 ms, watchdog worst late 4 ms mode STOPPED  cgm 113 mg/dL  predicted 113  iob 0.00 U  basa
+17:24:32 root answered: motor      stopped dead-man   TRIPPED stall trips 1, worst motor-tick gap 5000 ms, watchdog worst late 4 ms mode STOPPED  cgm 113 mg/dL  predicted 113  iob 0.00 U  basa
+17:24:36 root answered: motor      stopped dead-man   TRIPPED stall trips 1, worst motor-tick gap 5000 ms, watchdog worst late 4 ms mode STOPPED  cgm 113 mg/dL  predicted 113  iob 0.00 U  basa
+17:24:40 root answered: motor      stopped dead-man   TRIPPED stall trips 1, worst motor-tick gap 5000 ms, watchdog worst late 4 ms mode STOPPED  cgm 113 mg/dL  predicted 113  iob 0.00 U  basa
+17:24:44 root answered: motor      stopped dead-man   TRIPPED stall trips 1, worst motor-tick gap 5000 ms, watchdog worst late 4 ms mode STOPPED  cgm 113 mg/dL  predicted 113  iob 0.00 U  basa
+17:24:48 root answered: motor      stopped dead-man   TRIPPED stall trips 1, worst motor-tick gap 5000 ms, watchdog worst late 4 ms mode STOPPED  cgm 113 mg/dL  predicted 113  iob 0.00 U  basa
+17:24:52 root answered: motor      stopped dead-man   TRIPPED stall trips 1, worst motor-tick gap 5000 ms, watchdog worst late 4 ms mode STOPPED  cgm 113 mg/dL  predicted 113  iob 0.00 U  basa
+17:24:56 root answered: motor      stopped dead-man   TRIPPED stall trips 1, worst motor-tick gap 5000 ms, watchdog worst late 4 ms mode STOPPED  cgm 113 mg/dL  predicted 113  iob 0.00 U  basa
+17:25:01 root answered: motor      stopped dead-man   TRIPPED stall trips 1, worst motor-tick gap 5000 ms, watchdog worst late 4 ms mode STOPPED  cgm 113 mg/dL  predicted 113  iob 0.00 U  basa
+17:25:05 root answered: motor      stopped dead-man   TRIPPED stall trips 1, worst motor-tick gap 5000 ms, watchdog worst late 4 ms mode STOPPED  cgm 113 mg/dL  predicted 113  iob 0.00 U  basa
+17:25:09 root answered: motor      stopped dead-man   TRIPPED stall trips 1, worst motor-tick gap 5000 ms, watchdog worst late 4 ms mode STOPPED  cgm 113 mg/dL  predicted 113  iob 0.00 U  basa

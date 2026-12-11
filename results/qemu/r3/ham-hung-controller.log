@@ -1,0 +1,23 @@
+/proc/ham
+== dosectl pid 4272157; slog:
+Nov 14 18:33:43.730                dosectl.4272157                audit*     0  HAM heartbeat 1000 ms as dosectl-4272157: armed
+== SIGSTOP dosectl 4272157 (hung)
+Sat Nov 14 18:33:47 UTC 2026
+slm: Component 'dosectl' (pid 4272157) terminated by uncaught signal 9
+Sat Nov 14 18:33:54 UTC 2026
+== after 7 s
+ 4341789 dosectl            NANOSLEEP     
+mode RUNNING  cgm 113 mg/dL  predicted 113  iob 0.00 U  basal 0.00 U/h (prescribed 0.00)  alarms 0
+mode RUNNING  cgm 113 mg/dL  predicted 113  iob 0.00 U  basal 0.00 U/h (prescribed 0.00)  alarms 0
+#1      0.0 min INFO     NONE               Supervisor started; delivery held until the controller connects
+#2      0.0 min INFO     NONE               Controller session 390c1792 connected (pid 4272157)
+#3      0.1 min DELIVERY CONTROLLER_SILENT  No heartbeat for 1501 ms; controller not trusted, holding basal
+#4      0.1 min ALARM    CONTROLLER_SILENT  Dose controller not responding
+#5      0.1 min INFO     NONE               Controller session 2a50037d connected (pid 4341789)
+#6      0.1 min CLEAR    CONTROLLER_DIED    Controller back; basal follows its schedule again
+Nov 14 18:33:43.730                dosectl.4272157                audit*     0  HAM heartbeat 1000 ms as dosectl-4272157: armed
+Nov 14 18:33:49.065             bolusguard.4272155                audit      0  #3 t=0.1min DELIVERY CONTROLLER_SILENT cgm=113: No heartbeat for 1501 ms; controller not trusted, holding basal
+Nov 14 18:33:49.065             bolusguard.4272155                audit      0  #4 t=0.1min ALARM CONTROLLER_SILENT cgm=113: Dose controller not responding
+Nov 14 18:33:50.842                    slm.4263959                 high*     0  slm: Component 'dosectl' (pid 4272157) terminated by uncaught signal 9
+Nov 14 18:33:50.851                dosectl.4341789                audit*     0  HAM heartbeat 1000 ms as dosectl-4341789: armed
+Nov 14 18:33:50.851             bolusguard.4272155                audit      0  #6 t=0.1min CLEAR CONTROLLER_DIED cgm=113: Controller back; basal follows its schedule again

@@ -1,0 +1,11 @@
+uid=1000(qnxuser) gid=1000(qnxuser) groups=1000(qnxuser)
+head: /etc/shadow: Permission denied
+sh: cannot create /dev/pump0: Operation not permitted
+cat: /dev/pump0: Operation not permitted
+bgload: SCHED_FIFO 63 not granted
+prio 63 rc=3
+bgload: SCHED_FIFO 21 not granted
+prio 21 rc=3
+prio 20 rc=0
+on: Operation not permitted (true)on-p30 rc=1
+

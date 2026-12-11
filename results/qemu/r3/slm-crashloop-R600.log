@@ -1,0 +1,52 @@
+== slm -R 600/min: running before
+ 2687000   1 pumpd             
+ 2687000   2 pumpd             
+ 2687001   1 bolusguard        
+ 2687002   1 cgmfeed           
+ 2687003   1 dosectl           
+/data/bg/slm_crashloop_qnx.sh[15]: kill: 2687001: No such process
+kill 0: pid 2687001
+slm: Component 'bolusguard' (pid 2687001) terminated by uncaught signal 9
+slm: Componkill 1: pid 2773017
+ent 'bolusguard' (pid 2773017) terminated by uncaught signal 9
+/data/bg/slm_crashloop_qnx.sh[15]: kill: 2773017: No such process
+slm: Component 'bolusguard' (pid 2834457) terminated by uncaught signal 9
+kill 2: pid 2834457
+/data/bg/slm_crashloop_qnx.sh[15]: kill: 2834457: No such process
+slm: Componekill 3: pid 2895897
+nt 'bolusguard' (pid 2895897) terminated by uncaught signal 9
+/data/bg/slm_crashloop_qnx.sh[15]: kill: 2895897: No such process
+kill 4: pid 2957337
+slm: Component 'bolusguard' (pid 2957337) terminated by uncaught signal 9
+/data/bg/slm_crashloop_qnx.sh[15]: kill: 2957337: No such process
+slm: Component 'bolusguard' (pid 3018777) terminated by uncaught signal 9
+kill 5: pid 3018777
+/data/bg/slm_crashloop_qnx.sh[15]: kill: 3018777: No such process
+slm: Component 'bolusguard' (pid 3080217) terminated by uncaught signal 9
+/data/bg/slm_crashloop_qnx.sh[15]: kill: 3080217: No such process
+kill 6: pid 3080217
+slm: Component 'bolusguard' (pid 3141657) terminated by uncaught signal 9
+kill 7: pid 3141657
+/data/bg/slm_crashloop_qnx.sh[15]: kill: 3141657: No such process
+kill 8: pid 3203097
+slm: Component 'bolusguard' (pid 3203097) terminated by uncaught signal 9
+/data/bg/slm_crashloop_qnx.sh[15]: kill: 3203097: No such process
+kill 9: pid 3264537
+/data/bg/slm_crashloop_qnx.sh[15]: kill: 3264537: No such process
+slm: Component 'bolusguard' (pid 3264537) terminated by uncaught signal 9
+slm: Component 'bolusguard' (pid 3325977) terminated by uncaught signal 9
+kill 10: pid 3325977
+/data/bg/slm_crashloop_qnx.sh[15]: kill: 3325977: No such process
+kill 11: pid 3387417
+slm: Component 'bolusguard' (pid 3387417) terminated by uncaught signal 9
+== after 12 kills
+ 2687000 pumpd             
+ 3448857 bolusguard        
+mode RUNNING  cgm 113 mg/dL  predicted 113  iob 0.00 U  basal 0.00 U/h (prescribed 0.00)  alarms 0
+motor      enabled
+dead-man   ok
+stall trips 0, worst motor-tick gap 10 ms, watchdog worst late 7 ms
+Nov 14 18:32:18.895                    slm.2678806                 high      0  slm: Component 'bolusguard' (pid 3203097) terminated by uncaught signal 9
+Nov 14 18:32:19.920                    slm.2678806                 high      0  slm: Component 'bolusguard' (pid 3264537) terminated by uncaught signal 9
+Nov 14 18:32:20.936                    slm.2678806                 high      0  slm: Component 'bolusguard' (pid 3325977) terminated by uncaught signal 9
+Nov 14 18:32:21.962                    slm.2678806                 high      0  slm: Component 'bolusguard' (pid 3387417) terminated by uncaught signal 9

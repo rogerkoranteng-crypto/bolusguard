@@ -1,0 +1,15 @@
+Nov 14 18:55:59.324                   pumpd.933910                audit*     0  secpol_transition_type failed (1); no security policy in force?
+Nov 14 18:55:59.324                   pumpd.933910                audit      0  pumpd running as uid 2101
+Nov 14 18:55:59.324                   pumpd.933910                audit      0  /dev/pump0 ready (dead-man 1000 ms, stall watchdog on, prio 100, 20 ms)
+Nov 14 18:55:59.337                   pumpd.933910                audit      0  supervisor pid 942103 attached for writing
+Nov 14 18:55:59.337              bolusguard.942103                audit*     0  secpol_transition_type failed (1); no security policy in force?
+Nov 14 18:55:59.337              bolusguard.942103                audit      0  supervising (prio 50, speed 600, fresh start)
+Nov 14 18:55:59.337              bolusguard.942103                audit      0  #1 t=4691.4min INFO NONE cgm=-1: Supervisor started; delivery held until the controller connects
+Nov 14 18:57:19.826                   pumpd.933910                audit      0  stall watchdog: motor tick silent for 21 ms, motor stopped
+Nov 14 18:57:19.940              bolusguard.942103                audit      0  #2 t=5497.4min ALARM PUMP_DEADMAN cgm=-1: Pump stopped itself: no refresh from bolusguard in time
+Nov 14 18:57:19.940              bolusguard.942103                audit      0  #3 t=5497.4min DELIVERY PUMP_DEADMAN cgm=-1: Pump had stopped on its own; delivery stays stopped
+Nov 14 18:57:19.940              bolusguard.942103                audit      0  #4 t=5497.4min ALARM PUMP_DEADMAN cgm=-1: Insulin delivery stopped; clinician must check the patient and acknowledge
+# second boot, 18:58: bg-e2e --typed /proc/boot/on --users yes S15 (pidin from the root ssh session, sshd_t)
+  749589 bg-e2e             REPLY          1
+# pumpd (uid 2101) and bolusguard (uid 2102) started and logged; pidin from sshd_t lists neither; bg-e2e
+# stays REPLY-blocked on procnto (pid 1) before cgmfeed starts. Not diagnosed.

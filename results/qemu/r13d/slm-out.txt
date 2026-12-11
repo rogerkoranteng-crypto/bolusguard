@@ -1,0 +1,13 @@
+bgwatch: running as uid 2105 gid 2105
+bgwatch: file /dev/shmem/bg-dosectl.beat, controller = exe /data/bg/bin/dosectl uid 2104 type dosectl_t (id ok), period 500 ms, 2 misses, FIFO 45
+bgwatch: 11529 ms watching verified dosectl pid 1204251
+bgwatch: 17040 ms pid 1204251: beat names another pid (counted as a miss)
+bgwatch: 17541 ms verified dosectl pid 1204251 silent 1002 ms (2 misses): SIGKILL sent
+slm: Component 'dosectl' (pid 1204251) terminated by uncaught signal 9
+bgwatch: 18043 ms watching verified dosectl pid 1548315
+bgwatch: 31069 ms verified dosectl pid 1548315 silent 1002 ms (2 misses): SIGKILL sent
+slm: Component 'dosectl' (pid 1548315) terminated by uncaught signal 9
+bgwatch: 31570 ms watching verified dosectl pid 2261019
+bgwatch: 38083 ms verified dosectl pid 2261019 silent 1002 ms (2 misses): SIGKILL sent
+slm: Component 'dosectl' (pid 2261019) terminated by uncaught signal 9
+bgwatch: 38584 ms watching verified dosectl pid 2752539

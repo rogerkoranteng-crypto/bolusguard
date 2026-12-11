@@ -1,0 +1,2 @@
+idle: pairs 7362  p50 5.2 us  p99 13.7 us  p99.9 24.6 us  max 62.0 us  (CYCLES_PER_SEC 2995913933)
+load: pairs 6921  p50 6.5 us  p99 24.1 us  p99.9 72.2 us  max 1231.5 us  (CYCLES_PER_SEC 2995913933)

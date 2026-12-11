@@ -1,0 +1,24 @@
+== slm -R default: running before
+ 3616792   1 pumpd             
+ 3616792   2 pumpd             
+ 3616793   1 bolusguard        
+ 3616794   1 cgmfeed           
+ 3616795   1 dosectl           
+slm: Componenkill 0: pid 3616793
+t 'bolusguard' (pid 3616793) terminated by uncaught signal 9
+slm: Component 'bolusguard' (pid 3702809) terminated by uncaught signal 9
+kill 1: pid 3702809
+slm: Component 'bolusguard' (pid 3764249) terminated by uncaught signal 9
+kill 2: pid 3764249
+kill 3: bolusguard NOT running (slm gave up)
+kill 4: bolusguard NOT running (slm gave up)
+kill 5: bolusguard NOT running (slm gave up)
+== after 6 kills
+ 3616792 pumpd             
+bgprobe: bolusguard not running
+motor      stopped
+dead-man   TRIPPED
+stall trips 0, worst motor-tick gap 9 ms, watchdog worst late 5 ms
+Nov 14 18:32:36.726                    slm.3608598                 high*     0  slm: Component 'bolusguard' (pid 3616793) terminated by uncaught signal 9
+Nov 14 18:32:37.742                    slm.3608598                 high      0  slm: Component 'bolusguard' (pid 3702809) terminated by uncaught signal 9
+Nov 14 18:32:38.755                    slm.3608598                 high      0  slm: Component 'bolusguard' (pid 3764249) terminated by uncaught signal 9

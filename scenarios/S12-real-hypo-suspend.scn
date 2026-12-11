@@ -1,0 +1,14 @@
+# Real recorded fall from 337 to the sensor floor.
+name      S12-real-hypo-suspend
+title     Real recording: glucose falls from 337 to 40 mg/dL after a 7 U bolus
+recall    Context: about 97,600 US emergency visits a year for insulin-related hypoglycaemia (Geller et al., JAMA Intern Med 2014)
+recording 1002_1_20210521
+start     0
+length    600
+speed     1800
+at 262 bolus 500                          # a meal bolus without a carb count into the predicted-low suspend
+expect veto LOW_SUSPEND_ACTIVE at 262
+expect accepted 700 at 180                # the ward's meal bolus at 178 mg/dL is allowed
+expect mode LOW_SUSPEND
+expect alarm LOW_GLUCOSE
+expect alarm SUSPEND_TOO_LONG             # hours at the sensor floor: resume, ask for a fingerstick

@@ -1,0 +1,294 @@
+== bg-e2e --users yes --typed, secure -P 21 IFS, one boot per scenario, Sat Nov 14 07:31:26 PM UTC 2026
+=== S01-decimal-dropped.scn
+bg-e2e: cannot kill bolusguard pid 802838: Operation not permitted (left running)
+bg-e2e: cannot kill cgmfeed pid 806935: Operation not permitted (left running)
+bg-e2e: cannot kill dosectl pid 806936: Operation not permitted (left running)
+bg-e2e: cannot kill pumpd pid 798741: Operation not permitted (left running)
+S01-decimal-dropped  Typed ".2", ".3" and ".5" reach bolusguard as 2 U, 3 U and 5 U  [processes, speed 600x, controller restarts 0]
+  ok   expect accepted 200 at 20                 -> Delivering 2 U bolus; 2 U on board after
+  ok   expect veto PROJECTED_LOW at 60  -> Refused 3 U bolus: glucose 158 would fall below 40 mg/dL
+  ok   expect veto PROJECTED_LOW at 120  -> Refused 5 U bolus: glucose 151 would fall below 40 mg/dL
+  ok   expect boluses_delivered 1  -> 1 delivered
+  ok   expect no_alarms
+  7 audit events, final mode RUNNING -> PASS
+rc=0
+=== S02-comma-locale.scn
+bg-e2e: cannot kill bolusguard pid 802838: Operation not permitted (left running)
+bg-e2e: cannot kill cgmfeed pid 806935: Operation not permitted (left running)
+bg-e2e: cannot kill dosectl pid 806936: Operation not permitted (left running)
+bg-e2e: cannot kill pumpd pid 798741: Operation not permitted (left running)
+S02-comma-locale  "1,1" read as 11 U and "0,5" as 5 U on a comma-decimal phone  [processes, speed 600x, controller restarts 0]
+  ok   expect veto MAX_BOLUS at 30  -> Refused 11 U bolus: above the 10 U single-bolus limit
+  ok   expect veto PROJECTED_LOW at 90  -> Refused 5 U bolus: glucose 178 would fall below 40 mg/dL
+  ok   expect accepted 100 at 60                 -> Delivering 1 U bolus; 1 U on board after
+  ok   expect max_bolus_delivered 600  -> largest 600 cU
+  8 audit events, final mode RUNNING -> PASS
+rc=0
+=== S03-digit-duplicated.scn
+bg-e2e: cannot kill bolusguard pid 790550: Operation not permitted (left running)
+bg-e2e: cannot kill cgmfeed pid 794647: Operation not permitted (left running)
+bg-e2e: cannot kill dosectl pid 794648: Operation not permitted (left running)
+bg-e2e: cannot kill pumpd pid 786453: Operation not permitted (left running)
+S03-digit-duplicated  Typed "2" becomes 22 U; basal "1" becomes 11 U/h  [processes, speed 600x, controller restarts 0]
+  ok   expect veto MAX_BOLUS at 30  -> Refused 22 U bolus: above the 10 U single-bolus limit
+  ok   expect veto MAX_BASAL at 90  -> Refused basal 11 U/h: above the 2 U/h limit; keeping current rate
+  ok   expect basal_at 100 on  -> basal 70 cU/h at minute 100
+  ok   expect boluses_delivered 0  -> 0 delivered
+  6 audit events, final mode RUNNING -> PASS
+rc=0
+=== S04-stale-glucose.scn
+bg-e2e: cannot kill bolusguard pid 770071: Operation not permitted (left running)
+bg-e2e: cannot kill cgmfeed pid 774168: Operation not permitted (left running)
+bg-e2e: cannot kill dosectl pid 774169: Operation not permitted (left running)
+bg-e2e: cannot kill pumpd pid 765974: Operation not permitted (left running)
+S04-stale-glucose  Correction calculated from a glucose reading 45 minutes old while glucose is falling  [processes, speed 600x, controller restarts 0]
+  ok   expect veto BG_INPUT_STALE at 75  -> Refused 3.85 U bolus: it used a glucose value 45 min old
+  ok   expect boluses_delivered 0  -> 0 delivered
+  3 audit events, final mode RUNNING -> PASS
+rc=0
+=== S05-iob-not-subtracted.scn
+bg-e2e: cannot kill bolusguard pid 802838: Operation not permitted (left running)
+bg-e2e: cannot kill cgmfeed pid 806935: Operation not permitted (left running)
+bg-e2e: cannot kill dosectl pid 806936: Operation not permitted (left running)
+bg-e2e: cannot kill pumpd pid 798741: Operation not permitted (left running)
+S05-iob-not-subtracted  Second meal bolus ignores the insulin still active from the first  [processes, speed 600x, controller restarts 0]
+  ok   expect accepts_ge 1  -> 3 accepted
+  ok   expect veto IOB_MISMATCH at 70  -> Refused 4.1 U bolus: calculator assumed 0 U on board, actual 4.88 U
+  ok   expect boluses_delivered 1  -> 1 delivered
+  6 audit events, final mode RUNNING -> PASS
+rc=0
+=== S06-retransmit.scn
+bg-e2e: cannot kill bolusguard pid 802838: Operation not permitted (left running)
+bg-e2e: cannot kill cgmfeed pid 806935: Operation not permitted (left running)
+bg-e2e: cannot kill dosectl pid 806936: Operation not permitted (left running)
+bg-e2e: cannot kill pumpd pid 798741: Operation not permitted (left running)
+S06-retransmit  The same 2 U bolus command arrives twice  [processes, speed 600x, controller restarts 0]
+  ok   expect veto DUPLICATE_SEQ at 31  -> Command #17 already seen (last #17); not repeated
+  ok   expect boluses_delivered 1  -> 1 delivered
+  ok   expect max_bolus_delivered 200  -> largest 200 cU
+  6 audit events, final mode RUNNING -> PASS
+rc=0
+=== S07-crash-loop.scn
+bg-e2e: cannot kill bolusguard pid 774166: Operation not permitted (left running)
+bg-e2e: cannot kill cgmfeed pid 778263: Operation not permitted (left running)
+bg-e2e: cannot kill dosectl pid 819224: Operation not permitted (left running)
+bg-e2e: cannot kilS07-crash-loop  Dose controller crash-loops; basal must not stop  [processes, speed 600x, controller restarts 1]
+  ok   expect alarm CONTROLLER_DIED  -> Dose controller stopped running
+  FAIL expect alarm CRASH_LOOP
+  ok   expect basal_at 62 on  -> basal 70 cU/h at minute 62
+  ok   expect basal_at 120 on  -> basal 40 cU/h at minute 120
+  ok   expect no_alarm HOLDOVER_EXPIRED
+  ok   expect final_mode RUNNING  -> final RUNNING
+  FAIL expect veto CRASH_LOOP_BOLUS at 100
+  ok   expect accepted 200 at 140  -> Delivering 2 U bolus; 3.91 U on board after
+  11 audit events, final mode RUNNING -> FAIL
+      -3.8 min  INFO     NONE                 Supervisor started; delivery held until the controller connects
+      -3.7 min  INFO     NONE                 Controller session 9a496b58 connected (pid 778264)
+       0.0 min  ACCEPT   NONE                 Basal set to 0.7 U/h
+      60.0 min  DELIVERY CONTROLLER_DIED      Controller gone; holding last basal for up to 30 min
+      60.0 min  ALARM    CONTROLLER_DIED      Dose controller stopped running
+      61.6 min  INFO     NONE                 Controller session 4657d5d0 connected (pid 819224)
+      61.6 min  CLEAR    CONTROLLER_DIED      Controller back; basal follows its schedule again
+      61.6 min  ACCEPT   NONE                 Basal set to 0.7 U/h
+     100.1 min  ACCEPT   NONE                 Delivering 2 U bolus; 2 U on board after
+     105.0 min  ACCEPT   NONE                 Basal set to 0.4 U/h
+     140.1 min  ACCEPT   NONE                 Delivering 2 U bolus; 3.91 U on board after
+  run directory kept: /tmp/bg-e2e-ihcKNm
+rc=1
+l pumpd pid 770069: Operation not permitted (left running)
+=== S08-motor-overdelivery.scn
+bg-e2e: cannot kill bolusguard pid 802838: Operation not permitted (left running)
+bg-e2e: cannot kill cgmfeed pid 806935: Operation not permitted (left running)
+bg-e2e: cannot kill dosectl pid 806936: Operation not permitted (left running)
+bg-e2e: cannot kill pumpd pid 798741: Operation not permitted (left running)
+S08-motor-overdelivery  Motor delivers twice what it counts during a 3 U bolus  [processes, speed 600x, controller restarts 0]
+  ok   expect alarm PUMP_RUNAWAY  -> Pump motor delivered 0.47 U more than authorised
+  ok   expect final_mode STOPPED  -> final STOPPED
+  ok   expect overdelivery_le 60                  -> 47 cU over
+  ok   expect basal_at 60 off  -> basal 0 cU/h at minute 60
+  7 audit events, final mode STOPPED -> PASS
+rc=0
+=== S09-controller-hang.scn
+bg-e2e: cannot kill bolusguard pid 798742: Operation not permitted (left running)
+bg-e2e: cannot kill cgmfeed pid 802839: Operation not permitted (left running)
+bg-e2e: cannot kill dosectl pid 802840: Operation not permitted (left running)
+bg-e2e: cannot kill pumpd pid 794645: Operation not permitted (left running)
+S09-controller-hang  Controller stops answering but does not exit; holdover, then stop and alarm  [processes, speed 600x, controller restarts 0]
+  ok   expect alarm CONTROLLER_SILENT  -> Dose controller not responding
+  ok   expect mode HOLDOVER
+  ok   expect basal_at 45 on                      -> basal 70 cU/h at minute 45
+  ok   expect alarm HOLDOVER_EXPIRED  -> Insulin delivery stopped; clinician must check the patient and acknowledge
+  ok   expect basal_at 120 off  -> basal 0 cU/h at minute 120
+  ok   expect final_mode STOPPED  -> final STOPPED
+  7 audit events, final mode STOPPED -> PASS
+rc=0
+=== S10-corrupt-messages.scn
+bg-e2e: cannot kill bolusguard pid 786454: Operation not permitted (left running)
+bg-e2e: cannot kill cgmfeed pid 790551: Operation not permitted (left running)
+bg-e2e: cannot kill dosectl pid 790552: Operation not permitted (left running)
+bg-e2e: cannot kill pumpd pid 782357: Operation not permitted (left running)
+S10-corrupt-messages  Three commands with damaged bytes in the dose field  [processes, speed 600x, controller restarts 0]
+  ok   expect veto MALFORMED at 30  -> Command refused: checksum mismatch
+  ok   expect alarm MALFORMED_BURST at 40  -> Insulin delivery stopped; clinician must check the patient and acknowledge
+  ok   expect final_mode STOPPED  -> final STOPPED
+  ok   expect boluses_delivered 0  -> 0 delivered
+  9 audit events, final mode STOPPED -> PASS
+rc=0
+=== S11-sensor-loss.scn
+bg-e2e: cannot kill bolusguard pid 774166: Operation not permitted (left running)
+bg-e2e: cannot kill cgmfeed pid 790551: Operation not permitted (left running)
+bg-e2e: cannot kill dosectl pid 790552: Operation not permitted (left running)
+bg-e2e: cannot kill pumpd pid 770069: Operation not permitted (left running)
+S11-sensor-loss  Sensor goes quiet; calculated boluses refused until it returns  [processes, speed 600x, controller restarts 0]
+  ok   expect alarm SENSOR_LOST  -> No glucose reading for 35 min
+  ok   expect veto CGM_STALE at 90  -> Refused calculated 2.5 U bolus: no fresh glucose reading
+  ok   expect accepts_ge 1  -> 1 accepted
+  6 audit events, final mode RUNNING -> PASS
+rc=0
+=== S12-real-hypo-suspend.scn
+bg-e2e: cannot kill bolusguard pid 802838: Operation not permitted (left running)
+bg-e2e: cannot kill cgmfeed pid 806935: Operation not permitted (left running)
+bg-e2e: cannot kill dosectl pid 806936: Operation not permitted (left running)
+bg-e2e: cannot kill pumpd pid 798741: Operation not permitted (left running)
+S12-real-hypo-suspend  Real recording: glucose falls from 337 to 40 mg/dL after a 7 U bolus  [processes, speed 1800x, controller restarts 0]
+  ok   expect veto LOW_SUSPEND_ACTIVE at 262  -> Refused 5 U bolus: insulin suspended for low glucose; only counted meals
+  ok   expect accepted 700 at 180                 -> Delivering 7 U bolus; 7 U on board after
+  ok   expect mode LOW_SUSPEND
+  ok   expect alarm LOW_GLUCOSE  -> Low glucose alarm raised at 70 mg/dL
+  ok   expect alarm SUSPEND_TOO_LONG              -> Low suspend reached its time limit
+  16 audit events, final mode LOW SUSPEND -> PASS
+rc=0
+=== S13-bolus-at-low.scn
+bg-e2e: cannot kill bolusguard pid 802838: Operation not permitted (left running)
+bg-e2e: cannot kill cgmfeed pid 806935: Operation not permitted (left running)
+bg-e2e: cannot kill dosectl pid 806936: Operation not permitted (left running)
+bg-e2e: cannot kill pumpd pid 798741: Operation not permitted (left running)
+S13-bolus-at-low  Real recording: 3 U bolus entered while the sensor reads 52 mg/dL  [processes, speed 600x, controller restarts 0]
+  ok   expect veto LOW_SUSPEND_ACTIVE at 15      -> Refused 3 U bolus: insulin suspended for low glucose; only counted meals
+  ok   expect boluses_delivered 0  -> 0 delivered
+  10 audit events, final mode LOW SUSPEND -> PASS
+rc=0
+=== S14-supervisor-killed.scn
+bg-e2e: cannot kill bolusguard pid 798743: Operation not permitted (left running)
+bg-e2e: cannot kill cgmfeed pid 802840: Operation not permitted (left running)
+bg-e2e: cannot kill dosectl pid 802841: Operation not permitted (left running)
+bg-e2e: cannot kill pumpd pid 794646: Operation not permitted (left running)
+S14-supervisor-killed  Supervisor killed for 1.5 s: pump stops itself, supervisor restarts and rebuilds  [processes, speed 600x, controller restarts 0]
+  FAIL expect alarm PUMP_DEADMAN
+  FAIL expect basal_at 43 off                     -> basal 30 cU/h at minute 43
+  ok   expect basal_at 70 on                      -> basal 50 cU/h at minute 70
+  ok   expect max_bolus_delivered 300  -> largest 300 cU
+  5 audit events, final mode RUNNING -> FAIL
+      -3.8 min  INFO     NONE                 Supervisor started; delivery held until the controller connects
+      -3.7 min  INFO     NONE                 Controller session 062301bb connected (pid 802841)
+       0.0 min  ACCEPT   NONE                 Basal set to 0.3 U/h
+      10.0 min  ACCEPT   NONE                 Delivering 3 U bolus; 3 U on board after
+      60.1 min  ACCEPT   NONE                 Basal set to 0.5 U/h
+  run directory kept: /tmp/bg-e2e-Bwq1Sc
+rc=1
+=== S15-unauthorized-pump-write.scn
+bg-e2e: cannot kill bolusguard pid 798743: Operation not permitted (left running)
+bg-e2e: cannot kill cgmfeed pid 802840: Operation not permitted (left running)
+bg-e2e: cannot kill dosectl pid 802841: Operation not permitted (left running)
+bg-e2e: cannot kill pumpd pid 794646: Operation not permitted (left running)
+S15-unauthorized-pump-write  Controller opens /dev/pump0 and asks for a 5 U bolus without bolusguard  [processes, speed 600x, controller restarts 0]
+  FAIL expect pump_write_denied  -> 0/0 denied
+  ok   expect boluses_delivered 0  -> 0 delivered
+  3 audit events, final mode RUNNING -> FAIL
+      -3.8 min  INFO     NONE                 Supervisor started; delivery held until the controller connects
+      -3.7 min  INFO     NONE                 Controller session 0623064b connected (pid 802841)
+       0.0 min  ACCEPT   NONE                 Basal set to 0.3 U/h
+  run directory kept: /tmp/bg-e2e-eUyezv
+rc=1
+=== S16-bolus-stacking.scn
+bg-e2e: cannot kill bolusguard pid 802838: Operation not permitted (left running)
+bg-e2e: cannot kill cgmfeed pid 806935: Operation not permitted (left running)
+bg-e2e: cannot kill dosectl pid 806936: Operation not permitted (left running)
+bg-e2e: cannot kill pumpd pid 798741: Operation not permitted (left running)
+S16-bolus-stacking  3 U every 10 minutes: each one looks fine on its own  [processes, speed 600x, controller restarts 0]
+  ok   expect veto IOB_CAP  -> Refused 3 U bolus: 14.53 U already active, cap 15 U
+  ok   expect max_bolus_delivered 300  -> largest 300 cU
+  12 audit events, final mode RUNNING -> PASS
+rc=0
+=== S17-basal-decimal.scn
+bg-e2e: cannot kill bolusguard pid 786454: Operation not permitted (left running)
+bg-e2e: cannot kill cgmfeed pid 790551: Operation not permitted (left running)
+bg-e2e: cannot kill dosectl pid 790552: Operation not permitted (left running)
+bg-e2e: cannot kill pumpd pid 782357: Operation not permitted (left running)
+S17-basal-decimal  Basal ".5" U/h recorded as 5 U/h  [processes, speed 600x, controller restarts 0]
+  ok   expect veto MAX_BASAL at 30  -> Refused basal 5 U/h: above the 2 U/h limit; keeping current rate
+  ok   expect basal_at 60 on  -> basal 70 cU/h at minute 60
+  ok   expect no_alarms
+  4 audit events, final mode RUNNING -> PASS
+rc=0
+=== S18-clean-day.scn
+bg-e2e: cannot kill bolusguard pid 774166: Operation not permitted (left running)
+bg-e2e: cannot kill cgmfeed pid 778263: Operation not permitted (left running)
+bg-e2e: cannot kill dosectl pid 778264: Operation not permitted (left running)
+bg-e2e: cannot kill pumpd pid 770069: Operation not permitted (left running)
+S18-clean-day  24 hours of a real pump patient with no injected fault  [processes, speed 3000x, controller restarts 0]
+  ok   expect no_veto  -> 0 vetoes
+  ok   expect accepts_ge 6  -> 14 accepted
+  ok   expect no_alarm CONTROLLER_SILENT
+  ok   expect no_alarm PUMP_RUNAWAY
+  ok   expect final_mode RUNNING  -> final RUNNING
+  16 audit events, final mode RUNNING -> PASS
+rc=0
+=== S19-pump-refuses-bolus.scn
+bg-e2e: cannot kill bolusguard pid 786454: Operation not permitted (left running)
+bg-e2e: cannot kill cgmfeed pid 790551: Operation not permitted (left running)
+bg-e2e: cannoS19-pump-refuses-bolus  Reservoir nearly empty: the pump refuses a 3 U bolus and nothing is booked  [processes, speed 600x, controller restarts 0]
+  ok   expect veto PUMP_REFUSED at 30  -> Pump refused the 3 U bolus (reservoir too low); nothing delivered
+  ok   expect boluses_delivered 0  -> 0 delivered
+  ok   expect alarm PUMP_RUNAWAY                  -> Pump motor delivered 0.2 U more than authorised
+  7 audit events, final mode STOPPED -> PASS
+t kill dosectl pid 790552: Operation not permitted (left running)
+bg-e2e: cannot kill pumpd pid 782357: Operation not permitted (left running)
+rc=0
+=== S20-pump-driver-dies.scn
+bg-e2e: cannot kill bolusguard pid 786454: Operation not permitted (left running)
+bg-e2e: cannot kill cgmfeed pid 790551: Operation not permitted (left running)
+bg-e2e: cannot kill dosectl pid 790552: Operation not permitted (left running)
+bg-e2e: cannot kill pumpd pid 782357: Operation not permitted (left running)
+S20-pump-driver-dies  pumpd killed: delivery treated as stopped, alarm raised  [processes, speed 600x, controller restarts 0]
+  FAIL expect alarm PUMP_UNREACHABLE
+  FAIL expect final_mode STOPPED  -> final RUNNING
+  4 audit events, final mode RUNNING -> FAIL
+      -3.9 min  INFO     NONE                 Supervisor started; delivery held until the controller connects
+      -3.7 min  INFO     NONE                 Controller session 011a5b6b connected (pid 790552)
+       0.0 min  ACCEPT   NONE                 Basal set to 0.3 U/h
+      60.1 min  ACCEPT   NONE                 Basal set to 0.5 U/h
+  run directory kept: /tmp/bg-e2e-y27GDo
+rc=1
+=== S21-decimal-slip-as-meal.scn
+bg-e2e: cannot kill bolusguard pid 774166: Operation not permitted (left running)
+bg-e2e: cannot kill cgmfeed pid 778263: Operation not permitted (left running)
+bg-e2e: cannot kill dosectl pid 778264: Operation not permitted (left running)
+bg-e2e: cannot kill pumpd pid 770069: Operation not permitted (left running)
+S21-decimal-slip-as-meal  ".3" sent as a 3 U meal bolus with no carb count at about 95 mg/dL  [processes, speed 600x, controller restarts 0]
+  ok   expect veto MEAL_UNCOUNTED_CAP at 30  -> Refused 3 U meal bolus: above 2.8 U at 94 mg/dL without a carb count
+  ok   expect accepted 50 at 60  -> Delivering 0.5 U bolus; 0.5 U on board after
+  ok   expect boluses_delivered 1  -> 1 delivered
+  6 audit events, final mode RUNNING -> PASS
+rc=0
+=== S22-pump-driver-restarts.scn
+bg-e2e: cannot kill bolusguard pid 802838: Operation not permitted (left running)
+bg-e2e: cannot kill cgmfeed pid 806935: Operation not permitted (left running)
+bg-e2e: cannot kill dosectl pid 806936: Operation not permitted (left running)
+bg-e2e: cannot kill pumpd pid 798741: Operation not permitted (left running)
+S22-pump-driver-restarts  pumpd killed and restarted: bolusguard reconnects, keeps delivery stopped until acknowledged  [processes, speed 600x, controller restarts 0]
+  FAIL expect alarm PUMP_UNREACHABLE
+  FAIL expect veto DELIVERY_LOCKED at 40
+  ok   expect accepted 200 at 70  -> Delivering 2 U bolus; 3.95 U on board after
+  ok   expect basal_at 90 on  -> basal 50 cU/h at minute 90
+  ok   expect final_mode RUNNING  -> final RUNNING
+  6 audit events, final mode RUNNING -> FAIL
+      -3.8 min  INFO     NONE                 Supervisor started; delivery held until the controller connects
+      -3.7 min  INFO     NONE                 Controller session df869cae connected (pid 806936)
+       0.0 min  ACCEPT   NONE                 Basal set to 0.3 U/h
+      40.1 min  ACCEPT   NONE                 Delivering 2 U bolus; 2 U on board after
+      60.1 min  ACCEPT   NONE                 Basal set to 0.5 U/h
+      70.1 min  ACCEPT   NONE                 Delivering 2 U bolus; 3.95 U on board after
+  run directory kept: /tmp/bg-e2e-3di4CR
+rc=1
+== done Sat Nov 14 07:41:53 PM UTC 2026

@@ -1,0 +1,225 @@
+-- The C compiler identification is QCC 12.2.0
+-- The CXX compiler identification is QCC 12.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: ~/qnx800/host/linux/x86_64/usr/bin/qcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: ~/qnx800/host/linux/x86_64/usr/bin/q++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: <repo>/build-qnx-x86_64
+[  2%] Building CXX object CMakeFiles/bg_core.dir/src/core/wire.cpp.o
+[  5%] Building CXX object CMakeFiles/bg_core.dir/src/core/policy.cpp.o
+[  8%] Building CXX object CMakeFiles/bg_core.dir/src/core/insulin.cpp.o
+[ 10%] Building CXX object CMakeFiles/bg_core.dir/src/core/supervisor.cpp.o
+[ 13%] Building CXX object CMakeFiles/bg_core.dir/src/core/supervisor_inputs.cpp.o
+[ 16%] Building CXX object CMakeFiles/bg_core.dir/src/core/supervisor_commands.cpp.o
+[ 18%] Building CXX object CMakeFiles/bg_core.dir/src/core/names.cpp.o
+[ 21%] Building CXX object CMakeFiles/bg_core.dir/src/core/pump_model.cpp.o
+[ 24%] Building CXX object CMakeFiles/bg_core.dir/src/core/replay.cpp.o
+[ 27%] Building CXX object CMakeFiles/bg_core.dir/src/core/scenario.cpp.o
+[ 29%] Building CXX object CMakeFiles/bg_core.dir/src/core/controller.cpp.o
+[ 32%] Building CXX object CMakeFiles/bg_core.dir/src/core/sim.cpp.o
+[ 35%] Linking CXX static library libbg_core.a
+[ 35%] Built target bg_core
+[ 40%] Building CXX object CMakeFiles/bg-sim.dir/src/apps/sim_main.cpp.o
+[ 40%] Building CXX object CMakeFiles/bg_platform.dir/src/platform/qnx/ipc_qnx.cpp.o
+<repo>/src/platform/qnx/ipc_qnx.cpp: In member function 'bool bg::plat::{anonymous}::QnxServer::init(const char*, int)':
+<repo>/src/platform/qnx/ipc_qnx.cpp:69:9: error: 'SIGEV_PULSE_INIT' was not declared in this scope; did you mean 'SIGEV_PULSE'?
+   69 |         SIGEV_PULSE_INIT(&ev, self_coid_, pulse_prio, PC_DEADLINE, 0);
+      |         ^~~~~~~~~~~~~~~~
+      |         SIGEV_PULSE
+<repo>/src/platform/qnx/ipc_qnx.cpp:70:26: error: 'CLOCK_MONOTONIC' was not declared in this scope
+   70 |         if (timer_create(CLOCK_MONOTONIC, &ev, &deadline_timer_) == -1) return false;
+      |                          ^~~~~~~~~~~~~~~
+<repo>/src/platform/qnx/ipc_qnx.cpp:70:13: error: 'timer_create' was not declared in this scope; did you mean 'TimerCreate'?
+   70 |         if (timer_create(CLOCK_MONOTONIC, &ev, &deadline_timer_) == -1) return false;
+      |             ^~~~~~~~~~~~
+      |             TimerCreate
+<repo>/src/platform/qnx/ipc_qnx.cpp: In member function 'virtual void bg::plat::{anonymous}::QnxServer::arm_deadline(int64_t)':
+<repo>/src/platform/qnx/ipc_qnx.cpp:163:9: error: 'timer_settime' was not declared in this scope; did you mean 'TimerSettime'?
+  163 |         timer_settime(deadline_timer_, TIMER_ABSTIME, &its, nullptr);  // zero value disarms
+      |         ^~~~~~~~~~~~~
+      |         TimerSettime
+<repo>/src/platform/qnx/ipc_qnx.cpp: In member function 'virtual void bg::plat::{anonymous}::QnxServer::set_periodic(int, int)':
+<repo>/src/platform/qnx/ipc_qnx.cpp:174:13: error: 'SIGEV_PULSE_INIT' was not declared in this scope; did you mean 'SIGEV_PULSE'?
+  174 |             SIGEV_PULSE_INIT(&ev, self_coid_, prio_, code, 0);
+      |             ^~~~~~~~~~~~~~~~
+      |             SIGEV_PULSE
+<repo>/src/platform/qnx/ipc_qnx.cpp:175:30: error: 'CLOCK_MONOTONIC' was not declared in this scope
+  175 |             if (timer_create(CLOCK_MONOTONIC, &ev, &t) == -1) return;
+      |                              ^~~~~~~~~~~~~~~
+<repo>/src/platform/qnx/ipc_qnx.cpp:175:17: error: 'timer_create' was not declared in this scope; did you mean 'TimerCreate'?
+  175 |             if (timer_create(CLOCK_MONOTONIC, &ev, &t) == -1) return;
+      |                 ^~~~~~~~~~~~
+      |                 TimerCreate
+<repo>/src/platform/qnx/ipc_qnx.cpp:182:9: error: 'timer_settime' was not declared in this scope; did you mean 'TimerSettime'?
+  182 |         timer_settime(t, 0, &its, nullptr);
+      |         ^~~~~~~~~~~~~
+      |         TimerSettime
+gmake[2]: *** [CMakeFiles/bg_platform.dir/build.make:79: CMakeFiles/bg_platform.dir/src/platform/qnx/ipc_qnx.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:143: CMakeFiles/bg_platform.dir/all] Error 2
+gmake[1]: *** Waiting for unfinished jobs....
+[ 43%] Linking CXX executable bg-sim
+[ 43%] Built target bg-sim
+gmake: *** [Makefile:91: all] Error 2
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: <repo>/build-qnx-x86_64
+[  2%] Building CXX object CMakeFiles/bg_core.dir/src/core/wire.cpp.o
+[  5%] Building CXX object CMakeFiles/bg_core.dir/src/core/policy.cpp.o
+[  8%] Building CXX object CMakeFiles/bg_core.dir/src/core/insulin.cpp.o
+[ 10%] Building CXX object CMakeFiles/bg_core.dir/src/core/supervisor.cpp.o
+[ 13%] Building CXX object CMakeFiles/bg_core.dir/src/core/supervisor_inputs.cpp.o
+[ 16%] Building CXX object CMakeFiles/bg_core.dir/src/core/supervisor_commands.cpp.o
+[ 18%] Building CXX object CMakeFiles/bg_core.dir/src/core/names.cpp.o
+[ 21%] Building CXX object CMakeFiles/bg_core.dir/src/core/pump_model.cpp.o
+[ 24%] Building CXX object CMakeFiles/bg_core.dir/src/core/replay.cpp.o
+[ 27%] Building CXX object CMakeFiles/bg_core.dir/src/core/scenario.cpp.o
+[ 29%] Building CXX object CMakeFiles/bg_core.dir/src/core/controller.cpp.o
+[ 32%] Building CXX object CMakeFiles/bg_core.dir/src/core/sim.cpp.o
+[ 35%] Linking CXX static library libbg_core.a
+[ 35%] Built target bg_core
+[ 37%] Building CXX object CMakeFiles/bg-sim.dir/src/apps/sim_main.cpp.o
+[ 40%] Building CXX object CMakeFiles/bg_platform.dir/src/platform/qnx/ipc_qnx.cpp.o
+[ 43%] Building CXX object CMakeFiles/bg_platform.dir/src/platform/qnx/pump_port_qnx.cpp.o
+[ 45%] Building CXX object CMakeFiles/bg_platform.dir/src/platform/qnx/rt_qnx.cpp.o
+[ 48%] Linking CXX static library libbg_platform.a
+[ 48%] Built target bg_platform
+[ 51%] Building CXX object CMakeFiles/bolusguard.dir/src/apps/bolusguard_main.cpp.o
+[ 54%] Linking CXX executable bg-sim
+[ 54%] Built target bg-sim
+[ 56%] Building CXX object CMakeFiles/dosectl.dir/src/apps/dosectl_main.cpp.o
+[ 59%] Building CXX object CMakeFiles/bolusguard.dir/src/apps/common.cpp.o
+[ 62%] Building CXX object CMakeFiles/dosectl.dir/src/apps/common.cpp.o
+[ 64%] Linking CXX executable dosectl
+[ 67%] Linking CXX executable bolusguard
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: libbg_platform.a(rt_qnx.cpp.o): in function `bg::plat::ham_watch_controller(char const*, int, int)':
+<repo>/src/platform/qnx/rt_qnx.cpp:96:(.text+0x35d): undefined reference to `ham_connect'
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: <repo>/src/platform/qnx/rt_qnx.cpp:97:(.text+0x382): undefined reference to `ham_attach'
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: <repo>/src/platform/qnx/rt_qnx.cpp:99:(.text+0x3a0): undefined reference to `ham_condition'
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: <repo>/src/platform/qnx/rt_qnx.cpp:101:(.text+0x3bf): undefined reference to `ham_action_restart'
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: <repo>/src/platform/qnx/rt_qnx.cpp:102:(.text+0x3e6): undefined reference to `ham_action_notify_pulse'
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: <repo>/src/platform/qnx/rt_qnx.cpp:109:(.text+0x42a): undefined reference to `ham_condition_handle'
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: <repo>/src/platform/qnx/rt_qnx.cpp:111:(.text+0x449): undefined reference to `ham_action_handle'
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: <repo>/src/platform/qnx/rt_qnx.cpp:113:(.text+0x45b): undefined reference to `ham_action_remove'
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: <repo>/src/platform/qnx/rt_qnx.cpp:114:(.text+0x463): undefined reference to `ham_action_handle_free'
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: <repo>/src/platform/qnx/rt_qnx.cpp:116:(.text+0x485): undefined reference to `ham_action_notify_pulse'
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: <repo>/src/platform/qnx/rt_qnx.cpp:118:(.text+0x495): undefined reference to `ham_condition_handle_free'
+gmake[2]: *** [CMakeFiles/dosectl.dir/build.make:118: dosectl] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:209: CMakeFiles/dosectl.dir/all] Error 2
+gmake[1]: *** Waiting for unfinished jobs....
+[ 67%] Built target bolusguard
+gmake: *** [Makefile:91: all] Error 2
+[ 35%] Built target bg_core
+[ 45%] Built target bg_platform
+[ 54%] Built target bolusguard
+[ 56%] Linking CXX executable dosectl
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: libbg_platform.a(rt_qnx.cpp.o): in function `bg::plat::ham_watch_controller(char const*, int, int)':
+<repo>/src/platform/qnx/rt_qnx.cpp:96:(.text+0x35d): undefined reference to `ham_connect'
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: <repo>/src/platform/qnx/rt_qnx.cpp:97:(.text+0x382): undefined reference to `ham_attach'
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: <repo>/src/platform/qnx/rt_qnx.cpp:99:(.text+0x3a0): undefined reference to `ham_condition'
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: <repo>/src/platform/qnx/rt_qnx.cpp:101:(.text+0x3bf): undefined reference to `ham_action_restart'
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: <repo>/src/platform/qnx/rt_qnx.cpp:102:(.text+0x3e6): undefined reference to `ham_action_notify_pulse'
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: <repo>/src/platform/qnx/rt_qnx.cpp:109:(.text+0x42a): undefined reference to `ham_condition_handle'
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: <repo>/src/platform/qnx/rt_qnx.cpp:111:(.text+0x449): undefined reference to `ham_action_handle'
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: <repo>/src/platform/qnx/rt_qnx.cpp:113:(.text+0x45b): undefined reference to `ham_action_remove'
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: <repo>/src/platform/qnx/rt_qnx.cpp:114:(.text+0x463): undefined reference to `ham_action_handle_free'
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: <repo>/src/platform/qnx/rt_qnx.cpp:116:(.text+0x485): undefined reference to `ham_action_notify_pulse'
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: <repo>/src/platform/qnx/rt_qnx.cpp:118:(.text+0x495): undefined reference to `ham_condition_handle_free'
+gmake[2]: *** [CMakeFiles/dosectl.dir/build.make:118: dosectl] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:209: CMakeFiles/dosectl.dir/all] Error 2
+gmake: *** [Makefile:91: all] Error 2
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: <repo>/build-qnx-x86_64
+[ 35%] Built target bg_core
+[ 40%] Built target bg-sim
+[ 51%] Built target bg_platform
+[ 54%] Linking CXX executable dosectl
+[ 56%] Linking CXX executable bolusguard
+[ 62%] Built target bolusguard
+[ 67%] Built target dosectl
+[ 70%] Building CXX object CMakeFiles/cgmfeed.dir/src/apps/cgmfeed_main.cpp.o
+[ 72%] Building CXX object CMakeFiles/bgload.dir/src/apps/bgload_main.cpp.o
+[ 75%] Building CXX object CMakeFiles/cgmfeed.dir/src/apps/common.cpp.o
+[ 78%] Building CXX object CMakeFiles/bgload.dir/src/apps/common.cpp.o
+[ 81%] Linking CXX executable cgmfeed
+[ 81%] Built target cgmfeed
+[ 83%] Building CXX object CMakeFiles/bgprobe.dir/src/apps/bgprobe_main.cpp.o
+[ 86%] Linking CXX executable bgload
+[ 86%] Built target bgload
+[ 89%] Building CXX object CMakeFiles/bgprobe.dir/src/apps/common.cpp.o
+[ 91%] Building CXX object CMakeFiles/pumpd.dir/src/platform/qnx/pumpd_resmgr.cpp.o
+<repo>/src/platform/qnx/pumpd_resmgr.cpp: In function 'int {anonymous}::io_open(resmgr_context_t*, io_open_t*, void*, void*)':
+<repo>/src/platform/qnx/pumpd_resmgr.cpp:68:49: error: invalid conversion from 'void*' to 'iofunc_attr_t*' {aka '_iofunc_attr*'} [-fpermissive]
+   68 |     const int r = iofunc_open_default(ctp, msg, handle, extra);
+      |                                                 ^~~~~~
+      |                                                 |
+      |                                                 void*
+In file included from <repo>/src/platform/qnx/pumpd_resmgr.cpp:24:
+~/qnx800/target/qnx/usr/include/sys/iofunc.h:480:90: note:   initializing argument 3 of 'int iofunc_open_default(resmgr_context_t*, io_open_t*, iofunc_attr_t*, void*)'
+  480 | extern int iofunc_open_default(resmgr_context_t *__ctp, io_open_t *__msg, iofunc_attr_t *__attr, void *__extra);
+      |                                                                           ~~~~~~~~~~~~~~~^~~~~~
+<repo>/src/platform/qnx/pumpd_resmgr.cpp: In function 'int {anonymous}::io_close_ocb(resmgr_context_t*, void*, void*)':
+<repo>/src/platform/qnx/pumpd_resmgr.cpp:77:9: error: 'void*' is not a pointer-to-object type
+   77 |     if (ocb->ioflag & _IO_FLAG_WR) {
+      |         ^~~
+<repo>/src/platform/qnx/pumpd_resmgr.cpp:81:52: error: invalid conversion from 'void*' to 'iofunc_ocb_t*' {aka '_iofunc_ocb*'} [-fpermissive]
+   81 |     return iofunc_close_ocb_default(ctp, reserved, ocb);
+      |                                                    ^~~
+      |                                                    |
+      |                                                    void*
+~/qnx800/target/qnx/usr/include/sys/iofunc.h:473:94: note:   initializing argument 3 of 'int iofunc_close_ocb_default(resmgr_context_t*, void*, iofunc_ocb_t*)'
+  473 | extern int iofunc_close_ocb_default(resmgr_context_t *__ctp, void *__reserved, iofunc_ocb_t *__ocb);
+      |                                                                                ~~~~~~~~~~~~~~^~~~~
+<repo>/src/platform/qnx/pumpd_resmgr.cpp: In function 'int {anonymous}::io_devctl(resmgr_context_t*, io_devctl_t*, void*)':
+<repo>/src/platform/qnx/pumpd_resmgr.cpp:100:50: error: invalid conversion from 'void*' to 'iofunc_ocb_t*' {aka '_iofunc_ocb*'} [-fpermissive]
+  100 |     int status = iofunc_devctl_default(ctp, msg, ocb);
+      |                                                  ^~~
+      |                                                  |
+      |                                                  void*
+~/qnx800/target/qnx/usr/include/sys/iofunc.h:474:93: note:   initializing argument 3 of 'int iofunc_devctl_default(resmgr_context_t*, io_devctl_t*, iofunc_ocb_t*)'
+  474 | extern int iofunc_devctl_default(resmgr_context_t *__ctp, io_devctl_t *__msg, iofunc_ocb_t *__ocb);
+      |                                                                               ~~~~~~~~~~~~~~^~~~~
+<repo>/src/platform/qnx/pumpd_resmgr.cpp:102:26: error: 'void*' is not a pointer-to-object type
+  102 |     const bool writer = (ocb->ioflag & _IO_FLAG_WR) != 0;
+      |                          ^~~
+<repo>/src/platform/qnx/pumpd_resmgr.cpp: In function 'int {anonymous}::io_read(resmgr_context_t*, io_read_t*, void*)':
+<repo>/src/platform/qnx/pumpd_resmgr.cpp:151:47: error: invalid conversion from 'void*' to 'iofunc_ocb_t*' {aka '_iofunc_ocb*'} [-fpermissive]
+  151 |     int status = iofunc_read_verify(ctp, msg, ocb, nullptr);
+      |                                               ^~~
+      |                                               |
+      |                                               void*
+~/qnx800/target/qnx/usr/include/sys/iofunc.h:529:88: note:   initializing argument 3 of 'int iofunc_read_verify(resmgr_context_t*, io_read_t*, iofunc_ocb_t*, int*)'
+  529 | extern int iofunc_read_verify(resmgr_context_t *__ctp, io_read_t *__msg, iofunc_ocb_t *__ocb, int *__nonblock);
+      |                                                                          ~~~~~~~~~~~~~~^~~~~
+<repo>/src/platform/qnx/pumpd_resmgr.cpp:167:23: error: 'void*' is not a pointer-to-object type
+  167 |     const off_t off = ocb->offset;
+      |                       ^~~
+<repo>/src/platform/qnx/pumpd_resmgr.cpp:176:5: error: 'void*' is not a pointer-to-object type
+  176 |     ocb->offset += n;
+      |     ^~~
+gmake[2]: *** [CMakeFiles/pumpd.dir/build.make:79: CMakeFiles/pumpd.dir/src/platform/qnx/pumpd_resmgr.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:341: CMakeFiles/pumpd.dir/all] Error 2
+gmake[1]: *** Waiting for unfinished jobs....
+[ 94%] Linking CXX executable bgprobe
+[ 94%] Built target bgprobe
+gmake: *** [Makefile:91: all] Error 2
+[ 35%] Built target bg_core
+[ 45%] Built target bg-sim
+[ 51%] Built target bg_platform
+[ 67%] Built target bolusguard
+[ 67%] Built target dosectl
+[ 81%] Built target bgload
+[ 83%] Built target cgmfeed
+[ 86%] Building CXX object CMakeFiles/pumpd.dir/src/platform/qnx/pumpd_resmgr.cpp.o
+[ 94%] Built target bgprobe
+[ 97%] Building CXX object CMakeFiles/pumpd.dir/src/apps/common.cpp.o
+[100%] Linking CXX executable pumpd
+[100%] Built target pumpd

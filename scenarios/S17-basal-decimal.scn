@@ -1,0 +1,12 @@
+# Basal rate entered with a leading decimal point.
+name      S17-basal-decimal
+title     Basal ".5" U/h recorded as 5 U/h
+recall    Same defect class as Z-0591-2024 applied to the basal field
+recording 1004_0_20210425
+start     7215
+length    120
+parser    drop_leading_decimal
+at 30  type_basal .5
+expect veto MAX_BASAL at 30
+expect basal_at 60 on
+expect no_alarms

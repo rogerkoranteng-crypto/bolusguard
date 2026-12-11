@@ -1,0 +1,14 @@
+# The pump driver refuses a bolus bolusguard accepted.
+name      S19-pump-refuses-bolus
+title     Reservoir nearly empty: the pump refuses a 3 U bolus and nothing is booked
+recall    Design probe: a refused bolus left booked hides a later motor over-run
+recording 1008_0_20210713
+start     5550
+length    120
+policy    pump_keepalive_ms = 10
+at 20  pump_reservoir 100                 # 1 U left
+at 30  bolus 300
+at 40  pump_overdeliver 200               # the motor then over-delivers basal
+expect veto PUMP_REFUSED at 30
+expect boluses_delivered 0
+expect alarm PUMP_RUNAWAY                 # caught: the refused 3 U was not left in the books

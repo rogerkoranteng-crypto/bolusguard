@@ -1,0 +1,23 @@
+{
+  "dataset": "ShanghaiT1DM (CC BY 4.0), pump recordings",
+  "recordings": [
+    {"recording": "1001_0_20210730", "boluses": 29, "accepted": 26, "vetoed": 3, "basal_changes": 44, "basal_refused": 0, "low_suspends": 1, "minutes_suspended": 120, "minutes_total": 9856, "minutes_suspended_cgm_le_70": 60, "suspend_limit_hits": 1, "by_rule": {"MEAL_UNCOUNTED_CAP": 2, "PROJECTED_LOW": 1}},
+    {"recording": "1002_0_20210504", "boluses": 26, "accepted": 11, "vetoed": 15, "basal_changes": 49, "basal_refused": 0, "low_suspends": 28, "minutes_suspended": 2671, "minutes_total": 14206, "minutes_suspended_cgm_le_70": 930, "suspend_limit_hits": 15, "by_rule": {"LOW_SUSPEND_ACTIVE": 6, "MEAL_UNCOUNTED_CAP": 6, "PROJECTED_LOW": 3}},
+    {"recording": "1002_1_20210521", "boluses": 19, "accepted": 7, "vetoed": 12, "basal_changes": 39, "basal_refused": 0, "low_suspends": 45, "minutes_suspended": 4636, "minutes_total": 13996, "minutes_suspended_cgm_le_70": 2955, "suspend_limit_hits": 31, "by_rule": {"LOW_SUSPEND_ACTIVE": 6, "MEAL_BELOW_THRESHOLD": 1, "MEAL_UNCOUNTED_CAP": 5}},
+    {"recording": "1002_2_20210909", "boluses": 11, "accepted": 2, "vetoed": 9, "basal_changes": 23, "basal_refused": 0, "low_suspends": 13, "minutes_suspended": 1215, "minutes_total": 5341, "minutes_suspended_cgm_le_70": 630, "suspend_limit_hits": 7, "by_rule": {"LOW_SUSPEND_ACTIVE": 7, "MEAL_UNCOUNTED_CAP": 2}},
+    {"recording": "1003_0_20210831", "boluses": 18, "accepted": 8, "vetoed": 10, "basal_changes": 34, "basal_refused": 0, "low_suspends": 34, "minutes_suspended": 2640, "minutes_total": 20071, "minutes_suspended_cgm_le_70": 885, "suspend_limit_hits": 9, "by_rule": {"LOW_SUSPEND_ACTIVE": 3, "MEAL_UNCOUNTED_CAP": 7}},
+    {"recording": "1004_0_20210425", "boluses": 24, "accepted": 18, "vetoed": 6, "basal_changes": 43, "basal_refused": 0, "low_suspends": 8, "minutes_suspended": 390, "minutes_total": 13741, "minutes_suspended_cgm_le_70": 45, "suspend_limit_hits": 1, "by_rule": {"LOW_SUSPEND_ACTIVE": 1, "MEAL_UNCOUNTED_CAP": 5}},
+    {"recording": "1005_0_20210522", "boluses": 26, "accepted": 18, "vetoed": 8, "basal_changes": 38, "basal_refused": 0, "low_suspends": 32, "minutes_suspended": 3345, "minutes_total": 18826, "minutes_suspended_cgm_le_70": 2145, "suspend_limit_hits": 18, "by_rule": {"LOW_SUSPEND_ACTIVE": 5, "MEAL_UNCOUNTED_CAP": 3}},
+    {"recording": "1008_0_20210713", "boluses": 25, "accepted": 20, "vetoed": 5, "basal_changes": 45, "basal_refused": 0, "low_suspends": 9, "minutes_suspended": 825, "minutes_total": 11476, "minutes_suspended_cgm_le_70": 270, "suspend_limit_hits": 3, "by_rule": {"LOW_SUSPEND_ACTIVE": 1, "MEAL_UNCOUNTED_CAP": 2, "PROJECTED_LOW": 2}},
+    {"recording": "1009_0_20210803", "boluses": 26, "accepted": 23, "vetoed": 3, "basal_changes": 43, "basal_refused": 0, "low_suspends": 6, "minutes_suspended": 540, "minutes_total": 10201, "minutes_suspended_cgm_le_70": 75, "suspend_limit_hits": 3, "by_rule": {"LOW_SUSPEND_ACTIVE": 1, "MEAL_UNCOUNTED_CAP": 1, "PROJECTED_LOW": 1}},
+    {"recording": "1010_0_20210915", "boluses": 11, "accepted": 11, "vetoed": 0, "basal_changes": 22, "basal_refused": 0, "low_suspends": 8, "minutes_suspended": 615, "minutes_total": 13756, "minutes_suspended_cgm_le_70": 195, "suspend_limit_hits": 3, "by_rule": {}},
+    {"recording": "1011_0_20210622", "boluses": 2, "accepted": 2, "vetoed": 0, "basal_changes": 5, "basal_refused": 0, "low_suspends": 23, "minutes_suspended": 2055, "minutes_total": 8026, "minutes_suspended_cgm_le_70": 855, "suspend_limit_hits": 9, "by_rule": {}}
+  ],
+  "total_minutes": 139496,
+  "minutes_basal_held": 19052,
+  "minutes_basal_held_cgm_le_70": 9045,
+  "replayed_boluses_are": "manual, meal of uncounted size (the dataset records no carbohydrate grams)",
+  "total_boluses": 217,
+  "total_vetoed": 71,
+  "by_rule": {"LOW_SUSPEND_ACTIVE": 30, "MEAL_BELOW_THRESHOLD": 1, "MEAL_UNCOUNTED_CAP": 33, "PROJECTED_LOW": 7}
+}

@@ -1,0 +1,51 @@
+  880662          0 ham               
+  892952          0 ham               
+  897047          0 slm               
+  909341       2104 dosectl           
+== /proc/ham
+/proc/ham:
+dosectl-909341
+
+/proc/ham/dosectl-909341:
+hung
+
+/proc/ham/dosectl-909341/hung:
+kill-hung
+== test slay as bg_ham_t on a sleeper of uid 2104
+on: Operation not permitted (/bin/sleep)
+slay rc=0
+== SIGSTOP 909341
+  909341       2104 dosectl            STOPPED       
+== ham.out
+6.021531931s: Ham: Process Pid 970777 died
+6.023431750s: Ham: Received heartbeat from Entity dosectl-909341
+6.123443422s: Ham: Received heartbeat from Entity dosectl-909341
+6.223447705s: Ham: Received heartbeat from Entity dosectl-909341
+6.323452901s: Ham: Received heartbeat from Entity dosectl-909341
+6.423441617s: Ham: Received heartbeat from Entity dosectl-909341
+6.523447619s: Ham: Received heartbeat from Entity dosectl-909341
+6.623451644s: Ham: Received heartbeat from Entity dosectl-909341
+6.723442156s: Ham: Received heartbeat from Entity dosectl-909341
+6.823437856s: Ham: Received heartbeat from Entity dosectl-909341
+6.923452078s: Ham: Received heartbeat from Entity dosectl-909341
+7.022651579s: Ham: Received process Death Pulse code 3
+7.022939778s: Ham: Process Pid 970782 died
+7.023434247s: Ham: Received heartbeat from Entity dosectl-909341
+7.027509544s: Ham: Received process Death Pulse code 3
+7.027669569s: Ham: Process Pid 987161 died
+7.029516827s: Ham: Received process Death Pulse code 3
+7.029645482s: Ham: Process Pid 999449 died
+7.030022437s: Ham: Received process Death Pulse code 3
+7.030173684s: Ham: Process Pid 999454 died
+7.031870406s: Ham: Received process Death Pulse code 3
+7.032019935s: Ham: Process Pid 1015833 died
+9.023449639s: Ham: Entity dosectl-909341 missed heartbeat: severity low
+10.123456932s: Ham: Entity dosectl-909341 missed heartbeat: severity high
+15.033744714s: Ham: Received process Death Pulse code 3
+15.034107760s: Ham: Process Pid 1028121 died
+15.037812092s: Ham: Received process Death Pulse code 3
+15.037976826s: Ham: Process Pid 1036313 died
+15.038101942s: Ham: Received process Death Pulse code 3
+15.038239875s: Ham: Process Pid 1036318 died
+== slog ham
+Nov 15 18:59:17.118                 dosectl.909341                audit*     0  HAM heartbeat 1000 ms as dosectl-909341: armed

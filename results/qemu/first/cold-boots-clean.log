@@ -1,0 +1,30 @@
+== cold boot 1 (fresh image fb5), host 17.97 14.63 9.81
+mode RUNNING  cgm 113 mg/dL  predicted 113  iob 0.00 U  basal 0.30 U/h (prescribed 0.30)  alarms 0
+#1      0.0 min INFO     NONE               Supervisor started; delivery held until the controller connects
+#2      0.0 min INFO     NONE               Controller session a75e0d72 connected (pid 430102)
+#3      0.0 min ACCEPT   NONE               Basal set to 0.3 U/h
+motor      enabled
+dead-man   ok
+stall trips 0, worst motor-tick gap 6 ms, watchdog worst late 1 ms
+Dec 11 16:47:15.522                   pumpd.385045                audit      0  /dev/pump0 ready (dead-man 1000 ms, stall watchdog on, prio 100, 20 ms)
+Startup complete
+== cold boot 2 (fresh image fb6), host 14.05 13.93 9.66
+mode RUNNING  cgm 113 mg/dL  predicted 113  iob 0.00 U  basal 0.30 U/h (prescribed 0.30)  alarms 0
+#1      0.0 min INFO     NONE               Supervisor started; delivery held until the controller connects
+#2      0.0 min INFO     NONE               Controller session a75e0d2a connected (pid 430102)
+#3      0.0 min ACCEPT   NONE               Basal set to 0.3 U/h
+motor      enabled
+dead-man   ok
+stall trips 0, worst motor-tick gap 6 ms, watchdog worst late 1 ms
+Dec 11 16:47:35.513                   pumpd.385045                audit      0  /dev/pump0 ready (dead-man 1000 ms, stall watchdog on, prio 100, 20 ms)
+Startup complete
+== cold boot 3 (fresh image fb7), host 11.19 13.30 9.54
+mode RUNNING  cgm 113 mg/dL  predicted 113  iob 0.00 U  basal 0.30 U/h (prescribed 0.30)  alarms 0
+#1      0.0 min INFO     NONE               Supervisor started; delivery held until the controller connects
+#2      0.0 min INFO     NONE               Controller session a75e0d0c connected (pid 430102)
+#3      0.0 min ACCEPT   NONE               Basal set to 0.3 U/h
+motor      enabled
+dead-man   ok
+stall trips 0, worst motor-tick gap 6 ms, watchdog worst late 1 ms
+Dec 11 16:47:54.521                   pumpd.385045                audit      0  /dev/pump0 ready (dead-man 1000 ms, stall watchdog on, prio 100, 20 ms)
+Startup complete

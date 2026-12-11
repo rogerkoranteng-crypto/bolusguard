@@ -1,0 +1,14 @@
+== Sun Nov 15 03:59:44 PM UTC 2026 host uptime:  15:59:44 up 1 day,  4:39,  1 user,  load average: 8.54, 7.91, 8.91
+== image: tools/make_secure_image_host.sh in fresh ~/bg-qemu/r9c from commit 51d0498
+serial: no 'Undefined type'/error lines
+uid=0(root) gid=0(root) groups=0(root)
+     pid Arguments
+       1 procnto-smp-instr -P 21 -mr -d 0777 -u 0777 
+	inet 10.0.2.15 netmask 0xffffff00 broadcast 10.0.2.255
+   20483         21 slogger2          
+  188426         24 pipe              
+  221197         33 io-sock           
+  290833         38 dhcpcd            
+  319503         47 sshd              
+  831490         47 sshd-session      
+  843794          0 sshd-session      

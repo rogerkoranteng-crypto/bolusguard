@@ -1,0 +1,23 @@
+== Sun Nov 15 04:10:28 PM UTC 2026 host uptime:  16:10:28 up 1 day,  4:50,  1 user,  load average: 4.35, 4.70, 6.31
+/proc/ham
+-- root (user_root_t) probe for comparison
+ham_connect -> 0 (ok)
+ham_detach_name(dosectl) -> -1 (No such file or directory)
+ham_attach -> NULL (No such file or directory)
+== qnxuser (uid 1000, real ssh login)
+uid=1000(qnxuser) gid=1000(qnxuser) groups=1000(qnxuser)
+ham_connect -> -1 (Operation not permitted)
+ham_detach_name(dosectl) -> -1 (Operation not permitted)
+ham_attach -> NULL (Operation not permitted)
+-- write /dev/pump0
+sh: cannot create /dev/pump0: Operation not permitted
+rc=1
+-- read /dev/pump0 (allowed by design)
+motor      enabled
+basal      0.70 U/h
+-- FIFO probes
+bgload: SCHED_FIFO 63 not granted
+prio 63 rc=0
+bgload: SCHED_FIFO 21 not granted
+prio 21 rc=0
+prio 20 rc=0

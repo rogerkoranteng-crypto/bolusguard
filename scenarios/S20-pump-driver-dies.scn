@@ -1,0 +1,10 @@
+# The pump driver process dies.
+name      S20-pump-driver-dies
+title     pumpd killed: delivery treated as stopped, alarm raised
+recall    Design probe: a dead pump driver must stop delivery, not wait for the next poll
+recording 1001_0_20210730
+start     4695
+length    90
+at 30  kill_pump
+expect alarm PUMP_UNREACHABLE
+expect final_mode STOPPED

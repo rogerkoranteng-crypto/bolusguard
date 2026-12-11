@@ -1,0 +1,34 @@
+stack stopped (0 left)
+replay stack started: 11:28:25
+mode RUNNING  cgm 290 mg/dL  predicted 279  iob 0.00 U  basal 0.30 U/h (prescribed 0.30)  alarms 0
+[2m# kill the supervisor itself[0m
+11:28:25.069  SIGKILL bolusguard pid 19451930
+11:28:25.410  slm restarted bolusguard: pid 19628058 (~300 ms)
+#2   1074.4 min INFO     NONE               Controller session c7ec3702 connected (pid 19677212)
+#3   1074.4 min ACCEPT   NONE               Basal set to 0.3 U/h
+#4   1080.0 min ACCEPT   NONE               Delivering 4 U bolus; 4 U on board after
+[2m# freeze the dose controller, the way a hung app would[0m
+11:28:26.434  SIGSTOP dosectl pid 19677212 (controller frozen)
+11:28:27.565  bgwatch killed it; slm started dosectl pid 20111388 (~1000 ms)
+mode RUNNING  cgm 274 mg/dL  predicted 258  iob 3.97 U  basal 0.30 U/h (prescribed 0.30)  alarms 0
+[2m# waiting for qnxuser: bin/bgload --threads 4 --prio 19 (the highest a login may take)[0m
+11:28:37.978  qnxuser spinners on the CPU:
+21512224   1       1000 bgload              10r READY         
+21512224   2       1000 bgload              19f READY         
+21512224   3       1000 bgload              19f RUNNING       
+11:28:38.000  SIGSTOP dosectl pid 20111388 (controller frozen)
+11:28:39.011  bgwatch killed it; slm started dosectl pid 21954588 (~900 ms)
+mode RUNNING  cgm 288 mg/dL  predicted 283  iob 2.59 U  basal 0.40 U/h (prescribed 0.40)  alarms 0
+11:28:42.033  SIGSTOP dosectl pid 21954588 (controller frozen)
+11:28:43.050  bgwatch killed it; slm started dosectl pid 22376476 (~900 ms)
+mode RUNNING  cgm 275 mg/dL  predicted 260  iob 4.87 U  basal 0.40 U/h (prescribed 0.40)  alarms 0x4
+[2m# 3 controller deaths inside a minute: crash loop; basal continues, boluses refused until a person acknowledges[0m
+#24   1325.4 min DELIVERY PUMP_DEADMAN       Pump had stopped on its own; delivery stays stopped
+#25   1325.4 min ALARM    PUMP_DEADMAN       Insulin delivery stopped; clinician must check the patient and acknowledge
+#26   1395.1 min VETO     DELIVERY_LOCKED    Refused basal 0.3 U/h: delivery is stopped until acknowledged
+#27   1440.1 min VETO     DELIVERY_LOCKED    Refused 4 U bolus: delivery is stopped until acknowledged
+#28   1575.0 min VETO     DELIVERY_LOCKED    Refused 2 U bolus: delivery is stopped until acknowledged
+#29   1635.1 min VETO     DELIVERY_LOCKED    Refused basal 0.2 U/h: delivery is stopped until acknowledged
+[2m# the clinician acknowledges[0m
+acknowledged
+mode RUNNING  cgm 173 mg/dL  predicted 159  iob 0.00 U  basal 0.40 U/h (prescribed 0.40)  alarms 0

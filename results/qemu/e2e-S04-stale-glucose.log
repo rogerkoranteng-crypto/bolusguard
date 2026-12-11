@@ -1,0 +1,5 @@
+QNX [host] 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+S04-stale-glucose  Correction calculated from a glucose reading 45 minutes old while glucose is falling  [processes, speed 600x, controller restarts 0]
+  ok   expect veto BG_INPUT_STALE at 75  -> Refused 3.85 U bolus: it used a glucose value 45 min old
+  ok   expect boluses_delivered 0  -> 0 delivered
+  3 audit events, final mode RUNNING -> PASS

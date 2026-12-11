@@ -1,0 +1,30 @@
+/proc/ham
+== running (pid uid type name)
+ 1187862          0 ham               
+ 1200152          0 ham               
+ 1212439          0 slm               
+ 1224730       2101 pumpd             
+ 1224731       2102 bolusguard        
+ 1224732       2103 cgmfeed           
+ 1224733       2104 dosectl           
+ham pid 1187862 type 
+slm pid 1212439 type 
+pumpd pid 1224730 type 
+bolusguard pid 1224731 type 
+dosectl pid 1224733 type 
+== SIGSTOP dosectl 1224733 (hung) at Sun Nov 15 16:01:10 UTC 2026
+/data/bg/tools/ham_hung_secure_qnx.sh[14]: kill: 1224733: Operation not permitted
+== after 7 s (Sun Nov 15 16:01:17 UTC 2026)
+ 1224733       2104 dosectl            NANOSLEEP     
+Nov 15 16:01:05.977             bolusguard.1224731                audit      0  #1 t=0.0min INFO NONE cgm=-1: Supervisor started; delivery held until the controller connects
+Nov 15 16:01:06.077                dosectl.1224733                audit*     0  HAM heartbeat 1000 ms as dosectl-1224733: armed
+Nov 15 16:01:06.077             bolusguard.1224731                audit      0  #2 t=0.0min INFO NONE cgm=113: Controller session 9e643d13 connected (pid 1224733)
+== SIGKILL bolusguard 1224731 at Sun Nov 15 16:01:17 UTC 2026
+/data/bg/tools/ham_hung_secure_qnx.sh[19]: kill: 1224731: Operation not permitted
+== after 4 s
+ 1224731       2102 bolusguard        
+mode RUNNING  cgm 113 mg/dL  predicted 113  iob 0.00 U  basal 0.00 U/h (prescribed 0.00)  alarms 0
+== HAM entities
+dosectl-1224733
+== slm.out
+Nov 15 16:01:06.077                dosectl.1224733                audit*     0  HAM heartbeat 1000 ms as dosectl-1224733: armed

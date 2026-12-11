@@ -1,0 +1,13 @@
+# The decimal-point defect on a bolus the controller labels as a meal without a carb count.
+name      S21-decimal-slip-as-meal
+title     ".3" sent as a 3 U meal bolus with no carb count at about 95 mg/dL
+recall    FDA Z-0591-2024 (Class I, Omnipod 5 App) defect, entered as an uncounted meal
+recording 1003_0_20210831
+start     6285
+length    150
+parser    drop_leading_decimal
+at 30  type_bolus .3 meal                  # 3 U, no grams: above the uncounted-meal cap at this glucose
+at 60  type_bolus 0.5 meal                 # 0.5 U, no grams: within the cap
+expect veto MEAL_UNCOUNTED_CAP at 30
+expect accepted 50 at 60
+expect boluses_delivered 1

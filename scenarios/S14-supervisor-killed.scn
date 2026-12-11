@@ -1,0 +1,13 @@
+# bolusguard itself dies.
+name      S14-supervisor-killed
+title     Supervisor killed for 1.5 s: pump stops itself, supervisor restarts and rebuilds
+recall    Defence in depth: the safety process can fail too
+recording 1001_0_20210730
+start     4695
+length    120
+at 10  bolus 300
+at 30  kill_guard 1500
+expect alarm PUMP_DEADMAN
+expect basal_at 43 off                    # pump's own dead-man stop
+expect basal_at 70 on                     # supervisor back, basal resumed
+expect max_bolus_delivered 300

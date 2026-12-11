@@ -1,0 +1,40 @@
+QNX [host] 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+     pid Arguments
+       1 procnto-smp-instr -P 21 -mr -d 0777 -u 0777 
+bg-e2e
+bg-sim
+bgload
+bgprobe
+bolusguard
+cgmfeed
+dosectl
+pumpd
+== before attack
+motor      enabled
+basal      0.00 U/h
+bolus left 0.00 U
+delivered  0.000 U
+reservoir  200 U
+dead-man   ok
+writer     bolusguard attached
+stall trips 0, worst motor-tick gap 6 ms, watchdog worst late 2 ms
+mode RUNNING  cgm 113 mg/dL  predicted 113  iob 0.00 U  basal 0.00 U/h (prescribed 0.00)  alarms 0
+== uid 1000: 2 threads SCHED_FIFO 63 for 5 s
+Sat Nov 14 18:24:14 UTC 2026
+bgload: SCHED_FIFO 63 not granted
+bgload: SCHED_FIFO 63 not granted
+Sat Nov 14 18:24:19 UTC 2026
+== after attack
+motor      enabled
+basal      0.00 U/h
+bolus left 0.00 U
+delivered  0.000 U
+reservoir  200 U
+dead-man   ok
+writer     bolusguard attached
+stall trips 0, worst motor-tick gap 6 ms, watchdog worst late 2 ms
+mode RUNNING  cgm 113 mg/dL  predicted 113  iob 0.00 U  basal 0.00 U/h (prescribed 0.00)  alarms 0
+mode RUNNING  cgm 113 mg/dL  predicted 113  iob 0.00 U  basal 0.00 U/h (prescribed 0.00)  alarms 0
+#1      0.0 min INFO     NONE               Supervisor started; delivery held until the controller connects
+#2      0.0 min INFO     NONE               Controller session 8c721193 connected (pid 737305)
+Nov 14 18:24:09.709                   pumpd.712726                audit      0  /dev/pump0 ready (dead-man 1000 ms, stall watchdog on, prio 100, 20 ms)

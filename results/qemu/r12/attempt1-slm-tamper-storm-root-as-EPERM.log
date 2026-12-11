@@ -1,0 +1,97 @@
+ 1306646          0 slm                1306646
+ 1318936       2101 pumpd              1306646
+ 1318937       2102 bolusguard         1306646
+ 1318938       2103 cgmfeed            1306646
+ 1318939       2104 dosectl            1306646
+ 1318940          0 bgwatch            1306646
+-rw-r--r--  3 2104 2104 21 2026-11-15 20:27 /dev/shmem/bg-dosectl.beat
+-rw-r--r--  2 root root  7 2026-11-15 20:27 /dev/shmem/bg-t0
+== hung 1 (beat tampered by root): SIGSTOP dosectl 1318939 at 20:27:26; cgmfeed 1318938
+   root (user_root_t) wrote '1318938 999999' into the beat file
+piddspinfo: introspection_get_proc_info() failed: Operation not permitted
+piddspinfo: introspection_get_proc_info() failed: Operation not permitted
+piddspinfo: introspection_get_proc_info() failed: Operation not permitted
+piddspinfo: introspection_get_proc_info() failed: Operation not permitted
+piddspinfo: introspection_get_proc_info() failed: Operation not permitted
+piddspinfo: introspection_get_proc_info() failed: Operation not permitted
+   hung 1 (beat tampered by root): new dosectl pid NONE after ~10000 ms; old pid 1318939 state: STOPPED       ; cgmfeed now 1318938 (was 1318938)
+== hung 2 (during qnxuser storm): SIGSTOP dosectl  at 20:28:38; cgmfeed 1318938
+usage: kill [ -s signame | -signum | -signame ] {pid|job}...
+       kill -l [exit_status]
+   hung 2 (during qnxuser storm): new dosectl pid NONE after ~10000 ms; old pid  state: ; cgmfeed now 1318938 (was 1318938)
+== hung 3 (during qnxuser storm): SIGSTOP dosectl  at 20:28:55; cgmfeed 1318938
+usage: kill [ -s signame | -signum | -signame ] {pid|job}...
+       kill -l [exit_status]
+   hung 3 (during qnxuser storm): new dosectl pid NONE after ~10000 ms; old pid  state: ; cgmfeed now 1318938 (was 1318938)
+== bgwatch log (slog/stdout)
+== slm signal-9 lines
+ 1318936       2101 pumpd              RECEIVE       
+ 1318936       2101 pumpd              NANOSLEEP     
+ 1318937       2102 bolusguard         RECEIVE       
+ 1318938       2103 cgmfeed            NANOSLEEP     
+ 1318939       2104 dosectl            STOPPED       
+ 1318940          0 bgwatch            NANOSLEEP     
+== after S18 (therapy clock), 20:30:46
+mode HOLDOVER  cgm -1 mg/dL  predicted -1  iob 0.00 U  basal 0.30 U/h (prescribed 0.30)  alarms 0x2
+events: 65 lines
+1
+#5      0.0 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#6      0.1 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#7      0.1 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#8      0.1 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#9      0.1 min DELIVERY CONTROLLER_SILENT  No heartbeat for 1502 ms; controller not trusted, holding basal
+#10      0.1 min ALARM    CONTROLLER_SILENT  Dose controller not responding
+#11      0.1 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#12      0.2 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#13      0.2 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#14      0.2 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#15      0.2 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#16      0.3 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#17      0.3 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#18      0.3 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#19      0.3 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#20      0.4 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#21      0.4 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#22      0.4 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#23      0.4 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#24      0.5 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#25      0.5 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#26      0.5 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#27      0.5 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#28      0.6 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#29      0.6 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#30      0.6 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#31      0.6 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#32      0.7 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#33      0.7 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#34      0.7 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#35      0.7 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#36      0.8 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#37      0.8 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#38      0.8 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#39      0.8 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#40      0.9 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#41      0.9 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#42      0.9 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#43      0.9 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#44      1.0 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#45      1.0 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#46      1.0 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#47      1.0 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#48      1.1 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#49      1.1 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#50      1.1 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#51      1.1 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#52      1.2 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#53      1.2 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#54      1.2 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#55      1.2 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#56      1.3 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#57      1.3 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#58      1.3 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#59      1.3 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#60      1.4 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#61      1.4 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#62      1.4 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#63      1.4 min REJECT   MALFORMED          Glucose sample stamped in the future ignored
+#64      1.5 min REJECT   MALFORMED          Glucose sample stamped in the future ignored

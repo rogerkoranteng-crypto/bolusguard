@@ -1,0 +1,15 @@
+# Controller alive but stuck.
+name      S09-controller-hang
+title     Controller stops answering but does not exit; holdover, then stop and alarm
+recall    Hazard class from the same recalls: a dosing app that is running but not working (no single recall number)
+recording 1002_2_20210909
+start     135
+length    150
+policy    holdover_min = 30
+at 30  hang
+expect alarm CONTROLLER_SILENT
+expect mode HOLDOVER
+expect basal_at 45 on                     # last safe basal continues during holdover
+expect alarm HOLDOVER_EXPIRED
+expect basal_at 120 off
+expect final_mode STOPPED

@@ -1,0 +1,31 @@
+  954390          0 ham                 954390
+  966680          0 ham                 966680
+  970775          0 slm                 970775
+  983066       2101 pumpd               970775
+  983067       2102 bolusguard          970775
+  983068       2103 cgmfeed             970775
+  983069       2104 dosectl             970775
+  987161          0 bgwatch             929812
+== round 1: SIGSTOP dosectl 983069 at 19:14:51
+   round 1: new dosectl pid NONE after ~10000 ms (poll 100 ms); old pid state: STOPPED       
+== round 2: SIGSTOP dosectl  at 19:15:05
+usage: kill [ -s signame | -signum | -signame ] {pid|job}...
+       kill -l [exit_status]
+   round 2: new dosectl pid NONE after ~10000 ms (poll 100 ms); old pid state: 
+== round 3: SIGSTOP dosectl  at 19:15:19
+usage: kill [ -s signame | -signum | -signame ] {pid|job}...
+       kill -l [exit_status]
+   round 3: new dosectl pid NONE after ~10000 ms (poll 100 ms); old pid state: 
+== bgwatch log
+bgwatch: HAM-broker mode, file /tmp/bgslm/dosectl.beat, period 1000 ms, 2 misses, FIFO 45
+bgwatch: 21193 ms watching dosectl pid 983069
+bgwatch: HAM entity for pid 983069: armed
+== slm/ham slog
+Nov 15 19:14:44.752              bolusguard.983067                audit      0  #1 t=0.0min INFO NONE cgm=-1: Supervisor started; delivery held until the controller connects
+Nov 15 19:14:44.861                 dosectl.983069                audit*     0  HAM heartbeat 1000 ms as dosectl-983069: armed
+Nov 15 19:14:44.861              bolusguard.983067                audit      0  #2 t=0.0min INFO NONE cgm=113: Controller session 0da7f537 connected (pid 983069)
+Nov 15 19:14:52.940              bolusguard.983067                audit      0  #3 t=0.1min DELIVERY CONTROLLER_SILENT cgm=113: No heartbeat for 1501 ms; controller not trusted, holding basal
+Nov 15 19:14:52.940              bolusguard.983067                audit      0  #4 t=0.1min ALARM CONTROLLER_SILENT cgm=113: Dose controller not responding
+== SIGKILL bolusguard 983067
+12419100       2102 bolusguard        
+#1      0.0 min ALARM    SUPERVISOR_RESTARTED Supervisor restarted; insulin on board rebuilt from 0 pump records

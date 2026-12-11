@@ -1,0 +1,26 @@
+uid=1000(qnxuser) gid=1000(qnxuser) groups=1000(qnxuser)
+ln /tmp/bgslm/dosectl.crashloop -> /etc/passwd rc=0
+ln /tmp/bgslm/dosectl.report -> /etc/passwd rc=0
+ln /tmp/dosectl.crashloop -> /etc/passwd rc=0
+ln /tmp/dosectl.report -> /etc/passwd rc=0
+ln: cannot create symbolic link from '/etc/passwd' to '/data/bg/run/dosectl.crashloop': Permission denied
+ln /data/bg/run/dosectl.crashloop -> /etc/passwd rc=1
+ln: cannot create symbolic link from '/etc/passwd' to '/data/bg/run/dosectl.report': Permission denied
+ln /data/bg/run/dosectl.report -> /etc/passwd rc=1
+ln: cannot create symbolic link from '/etc/passwd' to '/data/bg/run/dosectl/dosectl.crashloop': Permission denied
+ln /data/bg/run/dosectl/dosectl.crashloop -> /etc/passwd rc=1
+ln: cannot create symbolic link from '/etc/passwd' to '/data/bg/run/dosectl/dosectl.report': Permission denied
+ln /data/bg/run/dosectl/dosectl.report -> /etc/passwd rc=1
+ln: cannot create symbolic link from '/etc/passwd' to '/dev/shmem/dosectl.crashloop': Function not implemented
+ln /dev/shmem/dosectl.crashloop -> /etc/passwd rc=1
+ln: cannot create symbolic link from '/etc/passwd' to '/dev/shmem/dosectl.report': Function not implemented
+ln /dev/shmem/dosectl.report -> /etc/passwd rc=1
+ln /tmp/bgslm/dosectl.report -> slm xml rc=0
+
+lrwxrwxrwx  1 qnxuser qnxuser   11 2026-11-15 22:00 /tmp/dosectl.crashloop -> /etc/passwd
+lrwxrwxrwx  1 qnxuser qnxuser   11 2026-11-15 22:00 /tmp/dosectl.report -> /etc/passwd
+
+/tmp/bgslm:
+total 0
+lrwxrwxrwx  1 qnxuser qnxuser 11 2026-11-15 22:00 dosectl.crashloop -> /etc/passwd
+lrwxrwxrwx  1 qnxuser qnxuser 50 2026-11-15 22:00 dosectl.report -> /data/bg/system/slm/bolusguard-slm-qemu-secure.xml

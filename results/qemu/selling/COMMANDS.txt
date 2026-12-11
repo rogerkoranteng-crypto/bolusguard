@@ -1,0 +1,10 @@
+# Selling-features run, 2026-12-10, image built from this tree (pre-selling..HEAD), VM port 2264.
+. ~/qnx800/qnxsdp-env.sh
+for arch in x86_64 aarch64le; do cmake -S . -B out/nto-$arch -DCMAKE_TOOLCHAIN_FILE=cmake/qcc/$arch.cmake -DBG_BUILD_CONSOLE=OFF; cmake --build out/nto-$arch --parallel; done   # qcc-*-build.txt, 0 warnings
+export BG_VM_DIR=<vm dir> BG_VM_PORT=2264 BG_KEY=<key>
+bash tools/make_secure_image_host.sh && bash tools/boot_secure_host.sh
+# boot-stack.log, login-probes.log: the same commands as steps 3 and 4 of tools/demo_all_host.sh
+BG_E2E_EXTRA="--screen yes --board yes" L=results/qemu/selling/scenarios-screen-board.log bash tools/run_scenarios_host.sh
+bash tools/stage_qnx_host.sh    # puts the current tools/recall_board_qnx.sh on the guest
+ssh root@guest "sh /data/bg/tools/recall_board_qnx.sh"            > results/qemu/selling/recall-board.log
+OUT=results/qemu/selling/supervise.log bash tools/demo_supervise_host.sh

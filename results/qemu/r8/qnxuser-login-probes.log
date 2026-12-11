@@ -1,0 +1,15 @@
+== Sun Nov 15 03:13:12 PM UTC 2026 real ssh login as qnxuser via a second sshd (port 2299, started from the root ssh shell), host uptime:  15:13:12 up 1 day,  3:53,  1 user,  load average: 10.22, 8.48, 8.63
+uid=1000(qnxuser) gid=1000(qnxuser) groups=1000(qnxuser)
+sh: sudo: cannot execute - No such file or directory
+sudo_rc=126
+-- prio 63
+bgload: SCHED_FIFO 63 not granted
+rc=0
+-- prio 22
+bgload: SCHED_FIFO 22 not granted
+rc=0
+-- prio 21
+bgload: SCHED_FIFO 21 not granted
+rc=0
+-- prio 20
+rc=0

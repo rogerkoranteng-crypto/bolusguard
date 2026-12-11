@@ -1,0 +1,31 @@
+== Sun Nov 15 03:19:24 PM UTC 2026  host uptime:  15:19:24 up 1 day,  3:59,  1 user,  load average: 19.24, 14.02, 10.93
+== qnxuser ssh login (port 2298): 4 threads SCHED_FIFO 20 for 10 s (Sun Nov 15 03:19:27 PM UTC 2026)
+uid=1000(qnxuser) gid=1000(qnxuser) groups=1000(qnxuser)
+rc=0
+== qnxuser session back (Sun Nov 15 03:19:48 PM UTC 2026)
+== root (bg_harness_t) side
+== pidin at prio 63, t~6s (Sun Nov 15 15:19:46 UTC 2026)
+     pid name                                                                             prio STATE          thread name          cpu 
+ 4562973 data/bg/bin/pumpd                                                                 55f RECEIVE        1                      0 
+ 4562973 data/bg/bin/pumpd                                                                100f NANOSLEEP      2                      1 
+ 4567070 data/bg/bin/bolusguard                                                            50f RECEIVE        1                      1 
+ 4571167 data/bg/bin/cgmfeed                                                               40f NANOSLEEP      1                      0 
+ 4571168 data/bg/bin/dosectl                                                               30f NANOSLEEP      1                      1 
+== pidin at prio 63, t~10s (Sun Nov 15 15:19:50 UTC 2026)
+     pid name                                                                             prio STATE          thread name          cpu 
+ 4562973 data/bg/bin/pumpd                                                                 55f RECEIVE        1                      1 
+ 4562973 data/bg/bin/pumpd                                                                100f NANOSLEEP      2                      0 
+ 4567070 data/bg/bin/bolusguard                                                            50f RECEIVE        1                      0 
+ 4571167 data/bg/bin/cgmfeed                                                               40f NANOSLEEP      1                      1 
+ 4571168 data/bg/bin/dosectl                                                               30f NANOSLEEP      1                      0 
+== pidin at prio 63, t~14s (Sun Nov 15 15:19:54 UTC 2026)
+     pid name                                                                             prio STATE          thread name          cpu 
+bg-e2e rc=0
+S18-clean-day  24 hours of a real pump patient with no injected fault  [processes, speed 3000x, controller restarts 0]
+  ok   expect no_veto  -> 0 vetoes
+  ok   expect accepts_ge 6  -> 14 accepted
+  ok   expect no_alarm CONTROLLER_SILENT
+  ok   expect no_alarm PUMP_RUNAWAY
+  ok   expect final_mode RUNNING  -> final RUNNING
+  16 audit events, final mode RUNNING -> PASS
+Nov 15 15:19:23.822                  pumpd.4562973                audit      0  /dev/pump0 ready (dead-man 1000 ms, stall watchdog on, prio 100, 20 ms)

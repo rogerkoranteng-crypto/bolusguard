@@ -1,0 +1,17 @@
+1001_0_20210730  boluses  29 accepted  26 vetoed   3 | basal changes  44 refused  0 | low-suspends   1 (  120 min)  MEAL_UNCOUNTED_CAP=2  PROJECTED_LOW=1
+1002_0_20210504  boluses  26 accepted  11 vetoed  15 | basal changes  49 refused  0 | low-suspends  28 ( 2671 min)  LOW_SUSPEND_ACTIVE=6  MEAL_UNCOUNTED_CAP=6  PROJECTED_LOW=3
+1002_1_20210521  boluses  19 accepted   7 vetoed  12 | basal changes  39 refused  0 | low-suspends  45 ( 4636 min)  LOW_SUSPEND_ACTIVE=6  MEAL_BELOW_THRESHOLD=1  MEAL_UNCOUNTED_CAP=5
+1002_2_20210909  boluses  11 accepted   2 vetoed   9 | basal changes  23 refused  0 | low-suspends  13 ( 1215 min)  LOW_SUSPEND_ACTIVE=7  MEAL_UNCOUNTED_CAP=2
+1003_0_20210831  boluses  18 accepted   8 vetoed  10 | basal changes  34 refused  0 | low-suspends  34 ( 2640 min)  LOW_SUSPEND_ACTIVE=3  MEAL_UNCOUNTED_CAP=7
+1004_0_20210425  boluses  24 accepted  18 vetoed   6 | basal changes  43 refused  0 | low-suspends   8 (  390 min)  LOW_SUSPEND_ACTIVE=1  MEAL_UNCOUNTED_CAP=5
+1005_0_20210522  boluses  26 accepted  18 vetoed   8 | basal changes  38 refused  0 | low-suspends  32 ( 3345 min)  LOW_SUSPEND_ACTIVE=5  MEAL_UNCOUNTED_CAP=3
+1008_0_20210713  boluses  25 accepted  20 vetoed   5 | basal changes  45 refused  0 | low-suspends   9 (  825 min)  LOW_SUSPEND_ACTIVE=1  MEAL_UNCOUNTED_CAP=2  PROJECTED_LOW=2
+1009_0_20210803  boluses  26 accepted  23 vetoed   3 | basal changes  43 refused  0 | low-suspends   6 (  540 min)  LOW_SUSPEND_ACTIVE=1  MEAL_UNCOUNTED_CAP=1  PROJECTED_LOW=1
+1010_0_20210915  boluses  11 accepted  11 vetoed   0 | basal changes  22 refused  0 | low-suspends   8 (  615 min)
+1011_0_20210622  boluses   2 accepted   2 vetoed   0 | basal changes   5 refused  0 | low-suspends  23 ( 2055 min)
+TIME basal held by low suspend 19052 of 139496 min (13.7%); sensor at or below 70 mg/dL for 9045 of those
+TOTAL boluses 217 vetoed 71 (32.7%) | basal changes 385 refused 0
+  LOW_SUSPEND_ACTIVE 30
+  MEAL_BELOW_THRESHOLD 1
+  MEAL_UNCOUNTED_CAP 33
+  PROJECTED_LOW 7

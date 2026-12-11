@@ -1,0 +1,46 @@
+14.056973620s: Ham: Received process Death Pulse code 3
+14.057171869s: Ham: Process Pid 2637854 died
+14.057326793s: Ham: Received process Death Pulse code 3
+14.057485449s: Ham: Process Pid 2265109 died
+14.057601105s: Ham: Received process Death Pulse code 3
+14.057749760s: Ham: Process Pid 2261012 died
+14.058540636s: Ham: Received process Death Pulse code 3
+14.058700713s: Ham: Process Pid 2261010 died
+14.058899863s: Ham: Received process Death Pulse code 3
+14.059212135s: Ham: Process Pid 2248706 died
+29.740289608s: Ham: Received process Death Pulse code 3
+29.740578526s: Ham: Process Pid 2674706 died
+     pid tid name                         prio STATE          Blocked                     
+ 2351128   1 data/bg/bin/ham               10r RECEIVE        1                           
+ 2351128   2 data/bg/bin/ham               10r RECEIVE        1                           
+ 2351128   3 data/bg/bin/ham              253r RECEIVE        2                           
+ 2351128   4 data/bg/bin/ham              253r RECEIVE        3                           
+ 2351128   5 data/bg/bin/ham               10r RECEIVE        1                           
+ 2351128   6 data/bg/bin/ham               10r RECEIVE        1                           
+ 2351128   7 data/bg/bin/ham               30r RECEIVE        1                           
+ 2351128   8 data/bg/bin/ham               10r RECEIVE        1                           
+ 2367517   1 data/bg/bin/ham               10r RECEIVE        1                           
+     pid name               nT
+ 2351128 ham                 8
+     pid name               nT
+ 2367517 ham                 1
+/proc/ham:
+total 0
+dr-xr-xr-x  1 root root 1 2026-11-15 19:01 dosectl-1191957
+dr-xr-xr-x  1 root root 1 2026-11-15 19:01 dosectl-1601565
+dr-xr-xr-x  1 root root 1 2026-11-15 19:01 dosectl-2125852
+dr-xr-xr-x  1 root root 1 2026-11-15 19:01 dosectl-2547740
+dr-xr-xr-x  1 root root 1 2026-11-15 19:01 dosectl-909341
+
+/proc/ham/dosectl-1191957:
+total 0
+Path         : dosectl-1191957/hung/kill-hung
+Entity Pid   : 1191957
+Action ReArm : OFF
+Execute Line : /system/bin/slay -s KILL -f dosectl
+Path         : dosectl-1601565/hung/kill-hung
+Entity Pid   : 1601565
+Action ReArm : OFF
+Pid    : 1601565
+Signal : 9
+Path         : dosectl-2125852/hung/kill-hung

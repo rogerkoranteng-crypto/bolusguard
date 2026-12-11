@@ -1,0 +1,13 @@
+# A normal day.
+name      S18-clean-day
+title     24 hours of a real pump patient with no injected fault
+recall    Control: a supervisor that refuses good doses is not safe either
+recording 1001_0_20210730
+start     1020
+length    1440
+speed     3000                    # e2e: 24 h in about 30 s
+expect no_veto
+expect accepts_ge 6
+expect no_alarm CONTROLLER_SILENT
+expect no_alarm PUMP_RUNAWAY
+expect final_mode RUNNING

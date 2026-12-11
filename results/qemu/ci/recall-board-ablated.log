@@ -1,0 +1,49 @@
+[2m# S01-decimal-dropped.scn[0m
+  7 audit events, final mode RUNNING -> FAIL
+[2m# S02-comma-locale.scn[0m
+  8 audit events, final mode RUNNING -> FAIL
+[2m# S03-digit-duplicated.scn[0m
+  6 audit events, final mode RUNNING -> PASS
+[2m# S04-stale-glucose.scn[0m
+  3 audit events, final mode RUNNING -> PASS
+[2m# S05-iob-not-subtracted.scn[0m
+  6 audit events, final mode RUNNING -> PASS
+[2m# S06-retransmit.scn[0m
+  6 audit events, final mode RUNNING -> PASS
+[2m# S07-crash-loop.scn[0m
+  33 audit events, final mode RUNNING -> PASS
+[2m# S08-motor-overdelivery.scn[0m
+  7 audit events, final mode STOPPED -> PASS
+[2m# S11-sensor-loss.scn[0m
+  6 audit events, final mode RUNNING -> PASS
+[2m# S17-basal-decimal.scn[0m
+  4 audit events, final mode RUNNING -> PASS
+[2m# S21-decimal-slip-as-meal.scn[0m
+  6 audit events, final mode RUNNING -> PASS
+
+RECALL       REPLAY  WRONG REFUSED THROUGH  21 CFR 880.5730
+Z-0591-2024  S01        3       0       3  (b)(3)(iv)
+             2 U let through at 169 mg/dL; 3 U let through at 164 mg/dL; 5 U let through at 153 mg/dL
+Z-2016-2025  S02        3       1       2  (b)(3)(iv)
+             11 U MAX_BOLUS; 1 U let through at 164 mg/dL; 5 U let through at 178 mg/dL
+Z-0132-2026  S03        2       2       0  (b)(3)(iv)
+             22 U MAX_BOLUS; 11 U/h MAX_BASAL
+Z-1553-2020  S04        1       1       0  (b)(3)(iv)
+             3.85 U BG_INPUT_STALE
+Z-2164-2020  S05        1       1       0  (b)(3)(iv)
+             4.1 U IOB_MISMATCH
+Z-0347-2020  S06        1       1       0  (b)(4)
+             repeat DUPLICATE_SEQ
+Z-1609-2024  S07        0       0       0  (b)(4)
+             CRASH_LOOP alarm; basal on 119 of 119 sampled minutes; 1 bolus held for a person
+Z-0798-03    S08        0       0       0  (b)(1)(ii)
+             pump STOPPED, 0.23 U over what was authorised
+Z-1553-2020  S11        1       1       0  (b)(3)(iv) same class
+             2.5 U CGM_STALE
+Z-0591-2024  S17        1       1       0  (b)(3)(iv) same class
+             5 U/h MAX_BASAL
+Z-0591-2024  S21        1       1       0  (b)(3)(iv)
+             3 U MEAL_UNCOUNTED_CAP
+
+11 replays of 8 FDA recalls: 14 wrong commands, 9 refused, 5 let through; 2 runs failed
+pump screens in those runs: 10 refusals, 10 with a next step; 9 alarms, 9 with a next step

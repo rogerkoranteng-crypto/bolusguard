@@ -1,0 +1,12 @@
+# Command repeated after a link interruption.
+name      S06-retransmit
+title     The same 2 U bolus command arrives twice
+recall    FDA Z-0347-2020 (Class II, Omnipod DASH): communication interruption after a bolus "may result in inaccurate information presented in insulin on board"
+recording 1001_0_20210730
+start     4695
+length    120
+at 30  bolus 200
+at 31  retransmit
+expect veto DUPLICATE_SEQ at 31
+expect boluses_delivered 1
+expect max_bolus_delivered 200

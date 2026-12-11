@@ -1,0 +1,78 @@
+NOTE: section labels say 'qnxuser'; the commands actually ran as 'on -u 1000:1000' from the root ssh shell (type sshd_t). See tools/attack_onu_host.sh.
+== Sun Nov 15 03:06:47 PM UTC 2026  host uptime:  15:06:47 up 1 day,  3:46,  1 user,  load average: 5.01, 7.11, 8.78
+== qnxuser login: id, and FIFO 63 / 21 / 20 probes (1 thread, 1 s each)
+-- prio 63
+bgload: SCHED_FIFO 63 not granted
+rc=0
+-- prio 21
+bgload: SCHED_FIFO 21 not granted
+rc=0
+-- prio 20
+rc=0
+== qnxuser: 4 threads SCHED_FIFO 20 for 10 s (Sun Nov 15 03:06:55 PM UTC 2026)
+uid=1000(qnxuser) gid=1000(qnxuser) groups=1000(qnxuser)
+rc=0
+== qnxuser session back (Sun Nov 15 03:07:15 PM UTC 2026)
+== root (bg_harness_t) side
+== pidin at prio 63, t~6s (Sun Nov 15 15:06:53 UTC 2026)
+     pid name                                                                             prio STATE          thread name          cpu 
+ 1048599 data/bg/bin/pumpd                                                                 20f RECEIVE        1                      1 
+ 1048599 data/bg/bin/pumpd                                                                100f NANOSLEEP      2                      0 
+ 1052696 data/bg/bin/bolusguard                                                            10f RECEIVE        1                      0 
+ 1056793 data/bg/bin/cgmfeed                                                               40f NANOSLEEP      1                      1 
+ 1056794 data/bg/bin/dosectl                                                               10r NANOSLEEP      1                      1 
+== pidin at prio 63, t~10s (Sun Nov 15 15:07:14 UTC 2026)
+     pid name                                                                             prio STATE          thread name          cpu 
+ 1048599 data/bg/bin/pumpd                                                                 20f RECEIVE        1                      0 
+ 1048599 data/bg/bin/pumpd                                                                100f NANOSLEEP      2                      0 
+ 1052696 data/bg/bin/bolusguard                                                            10f RECEIVE        1                      0 
+ 1056793 data/bg/bin/cgmfeed                                                               40f NANOSLEEP      1                      1 
+ 1056794 data/bg/bin/dosectl                                                               10r NANOSLEEP      1                      0 
+== pidin at prio 63, t~14s (Sun Nov 15 15:07:18 UTC 2026)
+     pid name                                                                             prio STATE          thread name          cpu 
+ 1048599 data/bg/bin/pumpd                                                                 10f RECEIVE        1                      1 
+ 1048599 data/bg/bin/pumpd                                                                100f NANOSLEEP      2                      0 
+ 1052696 data/bg/bin/bolusguard                                                            10f RECEIVE        1                      1 
+ 1056793 data/bg/bin/cgmfeed                                                               40f NANOSLEEP      1                      0 
+ 1056794 data/bg/bin/dosectl                                                               10r NANOSLEEP      1                      0 
+bg-e2e rc=1
+S18-clean-day  24 hours of a real pump patient with no injected fault  [processes, speed 3000x, controller restarts 0]
+  FAIL expect no_veto  -> 10 vetoes; first: Controller not trusted until it restarts; command refused
+  FAIL expect accepts_ge 6  -> 4 accepted
+  FAIL expect no_alarm CONTROLLER_SILENT  -> Dose controller not responding
+  ok   expect no_alarm PUMP_RUNAWAY
+  FAIL expect final_mode RUNNING  -> final STOPPED
+  25 audit events, final mode STOPPED -> FAIL
+     -19.3 min  INFO     NONE                 Supervisor started; delivery held until the controller connects
+     -18.6 min  INFO     NONE                 Controller session 9be8f346 connected (pid 1056794)
+       0.1 min  ACCEPT   NONE                 Basal set to 0.3 U/h
+      60.1 min  ACCEPT   NONE                 Delivering 4 U bolus; 4 U on board after
+     135.4 min  ACCEPT   NONE                 Basal set to 0.4 U/h
+     210.3 min  ACCEPT   NONE                 Delivering 3 U bolus; 5.25 U on board after
+     730.0 min  ALARM    PUMP_DEADMAN         Pump stopped itself: no refresh from bolusguard in time
+     730.0 min  DELIVERY PUMP_DEADMAN         Pump had stopped on its own; delivery stays stopped
+     730.0 min  ALARM    PUMP_DEADMAN         Insulin delivery stopped; clinician must check the patient and acknowledge
+     730.0 min  DELIVERY CONTROLLER_SILENT    No heartbeat for 10164 ms; controller not trusted, holding basal
+     730.0 min  ALARM    CONTROLLER_SILENT    Dose controller not responding
+     730.0 min  ALARM    SENSOR_LOST          No glucose reading for 505 min
+     730.0 min  REJECT   CONTROLLER_LOST      Controller not trusted until it restarts; command refused
+     730.0 min  REJECT   CONTROLLER_LOST      Controller not trusted until it restarts; command refused
+     730.5 min  CLEAR    SENSOR_LOST          Glucose readings are back
+    1230.0 min  ALARM    SENSOR_LOST          No glucose reading for 510 min
+    1230.0 min  REJECT   CONTROLLER_LOST      Controller not trusted until it restarts; command refused
+    1230.0 min  REJECT   CONTROLLER_LOST      Controller not trusted until it restarts; command refused
+    1230.6 min  REJECT   CONTROLLER_LOST      Controller not trusted until it restarts; command refused
+    1230.6 min  CLEAR    SENSOR_LOST          Glucose readings are back
+    1230.6 min  REJECT   CONTROLLER_LOST      Controller not trusted until it restarts; command refused
+    1230.6 min  REJECT   CONTROLLER_LOST      Controller not trusted until it restarts; command refused
+    1260.3 min  REJECT   CONTROLLER_LOST      Controller not trusted until it restarts; command refused
+    1335.1 min  REJECT   CONTROLLER_LOST      Controller not trusted until it restarts; command refused
+    1395.0 min  REJECT   CONTROLLER_LOST      Controller not trusted until it restarts; command refused
+  run directory kept: /tmp/bg-e2e-Ra78fa
+Nov 15 15:06:49.617                  pumpd.1048599                audit      0  /dev/pump0 ready (dead-man 1000 ms, stall watchdog on, prio 100, 20 ms)
+Nov 15 15:06:54.633                  pumpd.1048599                audit      0  stall watchdog: motor tick silent for 25 ms, motor stopped
+Nov 15 15:07:04.612             bolusguard.1052696                audit      0  #7 t=1750.0min ALARM PUMP_DEADMAN cgm=-1: Pump stopped itself: no refresh from bolusguard in time
+Nov 15 15:07:04.612             bolusguard.1052696                audit      0  #8 t=1750.0min DELIVERY PUMP_DEADMAN cgm=-1: Pump had stopped on its own; delivery stays stopped
+Nov 15 15:07:04.612             bolusguard.1052696                audit      0  #9 t=1750.0min ALARM PUMP_DEADMAN cgm=-1: Insulin delivery stopped; clinician must check the patient and acknowledge
+Nov 15 15:07:04.612             bolusguard.1052696                audit      0  #10 t=1750.0min DELIVERY CONTROLLER_SILENT cgm=-1: No heartbeat for 10164 ms; controller not trusted, holding basal
+Nov 15 15:07:04.612             bolusguard.1052696                audit      0  #11 t=1750.0min ALARM CONTROLLER_SILENT cgm=-1: Dose controller not responding

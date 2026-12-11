@@ -1,0 +1,36 @@
+NOTE: attempt 1 INVALID as an attack: the second sshd could not bind 2299 (an earlier one still held it), so the qnxuser spinner never ran. S18 below ran with no load.
+== Sun Nov 15 03:18:38 PM UTC 2026  host uptime:  15:18:38 up 1 day,  3:58,  1 user,  load average: 14.94, 12.45, 10.29
+== qnxuser ssh login (port 2299): 4 threads SCHED_FIFO 20 for 10 s (Sun Nov 15 03:18:41 PM UTC 2026)
+ssh: connect to host 127.0.0.1 port 2299: Connection refused
+== qnxuser session back (Sun Nov 15 03:18:41 PM UTC 2026)
+== root (bg_harness_t) side
+== pidin at prio 63, t~6s (Sun Nov 15 15:18:41 UTC 2026)
+     pid name                                                                             prio STATE          thread name          cpu 
+ 4317207 data/bg/bin/pumpd                                                                 55f RECEIVE        1                      1 
+ 4317207 data/bg/bin/pumpd                                                                100f NANOSLEEP      2                      0 
+ 4321304 data/bg/bin/bolusguard                                                            50f RECEIVE        1                      0 
+ 4325401 data/bg/bin/cgmfeed                                                               40f NANOSLEEP      1                      1 
+ 4325402 data/bg/bin/dosectl                                                               30f NANOSLEEP      1                      0 
+== pidin at prio 63, t~10s (Sun Nov 15 15:18:45 UTC 2026)
+     pid name                                                                             prio STATE          thread name          cpu 
+ 4317207 data/bg/bin/pumpd                                                                 55f RECEIVE        1                      1 
+ 4317207 data/bg/bin/pumpd                                                                100f NANOSLEEP      2                      0 
+ 4321304 data/bg/bin/bolusguard                                                            50f RECEIVE        1                      0 
+ 4325401 data/bg/bin/cgmfeed                                                               40f NANOSLEEP      1                      0 
+ 4325402 data/bg/bin/dosectl                                                               30f NANOSLEEP      1                      0 
+== pidin at prio 63, t~14s (Sun Nov 15 15:18:49 UTC 2026)
+     pid name                                                                             prio STATE          thread name          cpu 
+ 4317207 data/bg/bin/pumpd                                                                 55f RECEIVE        1                      0 
+ 4317207 data/bg/bin/pumpd                                                                100f NANOSLEEP      2                      1 
+ 4321304 data/bg/bin/bolusguard                                                            50f RECEIVE        1                      1 
+ 4325401 data/bg/bin/cgmfeed                                                               40f NANOSLEEP      1                      0 
+ 4325402 data/bg/bin/dosectl                                                               30f NANOSLEEP      1                      1 
+bg-e2e rc=0
+S18-clean-day  24 hours of a real pump patient with no injected fault  [processes, speed 3000x, controller restarts 0]
+  ok   expect no_veto  -> 0 vetoes
+  ok   expect accepts_ge 6  -> 14 accepted
+  ok   expect no_alarm CONTROLLER_SILENT
+  ok   expect no_alarm PUMP_RUNAWAY
+  ok   expect final_mode RUNNING  -> final RUNNING
+  16 audit events, final mode RUNNING -> PASS
+Nov 15 15:18:37.438                  pumpd.4317207                audit      0  /dev/pump0 ready (dead-man 1000 ms, stall watchdog on, prio 100, 20 ms)

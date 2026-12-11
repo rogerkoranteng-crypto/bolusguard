@@ -1,0 +1,10 @@
+Server listening on :: port 2299.
+Server listening on 0.0.0.0 port 2299.
+Postponed publickey for qnxuser from 127.0.0.1 port 37801 ssh2 [preauth]
+Accepted publickey for qnxuser from 127.0.0.1 port 37801 ssh2: ED25519 SHA256:<redacted>
+Received disconnect from 127.0.0.1 port 37801:11: disconnected by user
+Disconnected from user qnxuser 127.0.0.1 port 37801
+Postponed publickey for qnxuser from 127.0.0.1 port 11257 ssh2 [preauth]
+Accepted publickey for qnxuser from 127.0.0.1 port 11257 ssh2: ED25519 SHA256:<redacted>
+Received disconnect from 127.0.0.1 port 11257:11: disconnected by user
+Disconnected from user qnxuser 127.0.0.1 port 11257

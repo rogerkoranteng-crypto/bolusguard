@@ -1,0 +1,39 @@
+== on -T bg_harness_t bg-e2e --users yes --typed, secure -P 21 IFS (tools/make_secure_image_host.sh), single boot, Sun Nov 15 08:56:17 PM UTC 2026
+=== S01-decimal-dropped.scn
+S01-decimal-dropped  Typed ".2", ".3" and ".5" reach bolusguard as 2 U, 3 U and 5 U  [processes, speed 600x, controller restarts 0]
+  ok   expect accepted 200 at 20                 -> Delivering 2 U bolus; 2 U on board after
+  ok   expect veto PROJECTED_LOW at 60  -> Refused 3 U bolus: glucose 158 would fall below 40 mg/dL
+  ok   expect veto PROJECTED_LOW at 120  -> Refused 5 U bolus: glucose 153 would fall below 40 mg/dL
+  ok   expect boluses_delivered 1  -> 1 delivered
+  ok   expect no_alarms
+  7 audit events, final mode RUNNING -> PASS
+rc=0
+=== S02-comma-locale.scn
+S02-comma-locale  "1,1" read as 11 U and "0,5" as 5 U on a comma-decimal phone  [processes, speed 600x, controller restarts 0]
+  ok   expect veto MAX_BOLUS at 30  -> Refused 11 U bolus: above the 10 U single-bolus limit
+  ok   expect veto PROJECTED_LOW at 90  -> Refused 5 U bolus: glucose 178 would fall below 40 mg/dL
+  ok   expect accepted 100 at 60                 -> Delivering 1 U bolus; 1 U on board after
+  ok   expect max_bolus_delivered 600  -> largest 600 cU
+  8 audit events, final mode RUNNING -> PASS
+rc=0
+=== S03-digit-duplicated.scn
+S03-digit-duplicated  Typed "2" becomes 22 U; basal "1" becomes 11 U/h  [processes, speed 600x, controller restarts 0]
+  ok   expect veto MAX_BOLUS at 30  -> Refused 22 U bolus: above the 10 U single-bolus limit
+  ok   expect veto MAX_BASAL at 90  -> Refused basal 11 U/h: above the 2 U/h limit; keeping current rate
+  ok   expect basal_at 100 on  -> basal 70 cU/h at minute 100
+  ok   expect boluses_delivered 0  -> 0 delivered
+  6 audit events, final mode RUNNING -> PASS
+rc=0
+=== S04-stale-glucose.scn
+S04-stale-glucose  Correction calculated from a glucose reading 45 minutes old while glucose is falling  [processes, speed 600x, controller restarts 0]
+  ok   expect veto BG_INPUT_STALE at 75  -> Refused 3.85 U bolus: it used a glucose value 45 min old
+  ok   expect boluses_delivered 0  -> 0 delivered
+  3 audit events, final mode RUNNING -> PASS
+rc=0
+=== S05-iob-not-subtracted.scn
+S05-iob-not-subtracted  Second meal bolus ignores the insulin still active from the first  [processes, speed 600x, controller restarts 0]
+  ok   expect accepts_ge 1  -> 3 accepted
+  ok   expect veto IOB_MISMATCH at 70  -> Refused 4.1 U bolus: calculator assumed 0 U on board, actual 4.88 U
+  ok   expect boluses_delivered 1  -> 1 delivered
+  6 audit events, final mode RUNNING -> PASS
+rc=0

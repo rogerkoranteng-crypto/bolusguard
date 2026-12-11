@@ -1,0 +1,11 @@
+1:0.000000539s: Ham: Started: (11405137406)
+2:0.000116828s: Ham: Log timestamp started:1970/01/01 00:00:11:405161381
+3:0.000131849s: Ham: Couldn't dispatch_create: Operation not permitted
+4:0.000000397s: Ham: Started: (11126717951)
+5:0.000102600s: Ham: Log timestamp started:1970/01/01 00:00:11:126743839
+210:9.021293057s: Ham: Entity dosectl-hb missed heartbeat: severity low
+301:10.021299012s: Ham: Entity dosectl-864285 missed heartbeat: severity low
+302:10.021429035s: Ham: Entity dosectl-hb missed heartbeat: severity high
+393:11.021309007s: Ham: Entity dosectl-864285 missed heartbeat: severity high
+/dev/hd0t179              128352     81216     47136      64%  /data/          
+3362 /tmp/ham.log

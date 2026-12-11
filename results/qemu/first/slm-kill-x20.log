@@ -1,0 +1,42 @@
+motor      enabled
+basal      0.30 U/h
+== kill 1
+RESULT writer_gone_ms=3.0 supervisor_back_ms=307.0 motor_stopped_ms=-1.0 delivered_after_kill_mU=0 motor_running_at_end=1
+== kill 2
+RESULT writer_gone_ms=2.4 supervisor_back_ms=306.4 motor_stopped_ms=-1.0 delivered_after_kill_mU=0 motor_running_at_end=1
+== kill 3
+RESULT writer_gone_ms=3.0 supervisor_back_ms=309.0 motor_stopped_ms=-1.0 delivered_after_kill_mU=0 motor_running_at_end=1
+== kill 4
+RESULT writer_gone_ms=2.3 supervisor_back_ms=308.3 motor_stopped_ms=-1.0 delivered_after_kill_mU=0 motor_running_at_end=1
+== kill 5
+RESULT writer_gone_ms=2.3 supervisor_back_ms=306.3 motor_stopped_ms=-1.0 delivered_after_kill_mU=1 motor_running_at_end=1
+== kill 6
+RESULT writer_gone_ms=2.9 supervisor_back_ms=306.9 motor_stopped_ms=-1.0 delivered_after_kill_mU=0 motor_running_at_end=1
+== kill 7
+RESULT writer_gone_ms=2.5 supervisor_back_ms=306.4 motor_stopped_ms=-1.0 delivered_after_kill_mU=0 motor_running_at_end=1
+== kill 8
+RESULT writer_gone_ms=2.4 supervisor_back_ms=308.4 motor_stopped_ms=-1.0 delivered_after_kill_mU=0 motor_running_at_end=1
+== kill 9
+RESULT writer_gone_ms=2.4 supervisor_back_ms=309.5 motor_stopped_ms=-1.0 delivered_after_kill_mU=0 motor_running_at_end=1
+== kill 10
+RESULT writer_gone_ms=2.3 supervisor_back_ms=306.3 motor_stopped_ms=-1.0 delivered_after_kill_mU=1 motor_running_at_end=1
+== kill 11
+RESULT writer_gone_ms=3.1 supervisor_back_ms=308.9 motor_stopped_ms=-1.0 delivered_after_kill_mU=0 motor_running_at_end=1
+== kill 12
+RESULT writer_gone_ms=3.0 supervisor_back_ms=307.0 motor_stopped_ms=-1.0 delivered_after_kill_mU=1 motor_running_at_end=1
+== kill 13
+RESULT writer_gone_ms=2.5 supervisor_back_ms=308.5 motor_stopped_ms=-1.0 delivered_after_kill_mU=0 motor_running_at_end=1
+== kill 14
+RESULT writer_gone_ms=2.6 supervisor_back_ms=307.6 motor_stopped_ms=-1.0 delivered_after_kill_mU=0 motor_running_at_end=1
+== kill 15
+RESULT writer_gone_ms=2.5 supervisor_back_ms=306.5 motor_stopped_ms=-1.0 delivered_after_kill_mU=0 motor_running_at_end=1
+== kill 16
+RESULT writer_gone_ms=2.3 supervisor_back_ms=311.2 motor_stopped_ms=-1.0 delivered_after_kill_mU=0 motor_running_at_end=1
+== kill 17
+RESULT writer_gone_ms=2.4 supervisor_back_ms=308.4 motor_stopped_ms=-1.0 delivered_after_kill_mU=1 motor_running_at_end=1
+== kill 18
+RESULT writer_gone_ms=2.6 supervisor_back_ms=308.4 motor_stopped_ms=-1.0 delivered_after_kill_mU=0 motor_running_at_end=1
+== kill 19
+RESULT writer_gone_ms=2.7 supervisor_back_ms=305.7 motor_stopped_ms=-1.0 delivered_after_kill_mU=0 motor_running_at_end=1
+== kill 20
+RESULT writer_gone_ms=2.8 supervisor_back_ms=308.8 motor_stopped_ms=-1.0 delivered_after_kill_mU=0 motor_running_at_end=1
